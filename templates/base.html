@@ -1,0 +1,173 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Lake Naivasha Boat Rides and Safaris | {{ business.public_name }}{% endblock %}</title>
+  <meta name="description" content="{% block meta_description %}{{ business.supporting_text }}{% endblock %}">
+  <meta name="robots" content="{% if noindex_page or not allow_indexing %}noindex, nofollow{% else %}{% block robots %}index, follow{% endblock %}{% endif %}">
+  <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock %}">
+  <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
+  <meta name="theme-color" content="#131218">
+  <meta property="og:site_name" content="{{ business.public_name }}">
+  <meta property="og:type" content="{% block og_type %}website{% endblock %}">
+  <meta property="og:title" content="{% block og_title %}Lake Naivasha Boat Rides and Safaris | {{ business.public_name }}{% endblock %}">
+  <meta property="og:description" content="{% block og_description %}{{ business.supporting_text }}{% endblock %}">
+  <meta property="og:url" content="{{ canonical_url }}">
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/bricolage-grotesque-600-latin.woff2' %}" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="{% static 'fonts/ibm-plex-sans-400-latin.woff2' %}" crossorigin>
+  <link rel="stylesheet" href="{% static 'css/sunfish-bundle.min.css' %}?v={{ asset_version }}">
+  {% block extra_head %}{% endblock %}
+  <script type="application/ld+json">{{ base_schema_json|safe }}</script>
+  {% if page_schema_json %}<script type="application/ld+json">{{ page_schema_json|safe }}</script>{% endif %}
+  <script src="{% static 'js/vendor/htmx.min.js' %}" defer></script>
+  <script src="{% static 'js/vendor/alpine.min.js' %}" defer></script>
+</head>
+<body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
+<a href="#main-content" class="skip-link">Skip to main content</a>
+
+<header class="sf-header{% if is_home_hero %} sf-header--hero{% endif %}">
+  <div class="sf-container sf-header__inner">
+    <a href="{% url 'core:home' %}" class="sf-brand" aria-label="{{ business.public_name }} — Home">
+      <span class="sf-brand__text">
+        <span class="sf-brand__wordmark">sunfish.</span>
+        <span class="sf-brand__sub">BOAT RIDES</span>
+      </span>
+      <svg width="34" height="30" viewBox="0 0 44 36" fill="none" aria-hidden="true">
+        <g stroke="#C8F04A" stroke-width="2.4" stroke-linecap="round">
+          <line x1="22" y1="3" x2="22" y2="7"/>
+          <line x1="11" y1="7" x2="14" y2="10"/>
+          <line x1="33" y1="7" x2="30" y2="10"/>
+          <line x1="6" y1="16" x2="10" y2="16"/>
+          <line x1="38" y1="16" x2="34" y2="16"/>
+        </g>
+        <path d="M14 20a8 8 0 0 1 16 0" stroke="#C8F04A" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M4 26c4-2.5 8-2.5 12 0s8 2.5 12 0 8-2.5 12 0" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        <path d="M8 32c3.5-2 7-2 10.5 0s7 2 10.5 0 7-2 10.5 0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
+      </svg>
+    </a>
+
+    <nav class="sf-nav" aria-label="Primary navigation">
+      <a href="{% url 'catalogue:experience_list' %}"{% if request.path == '/experiences/' %} aria-current="page"{% endif %}>Boat Rides</a>
+      <a href="{% url 'core:crescent_island' %}"{% if request.path == '/crescent-island/' %} aria-current="page"{% endif %}>Crescent Island</a>
+      <a href="{% url 'core:prices' %}"{% if request.path == '/prices/' %} aria-current="page"{% endif %}>Prices</a>
+      <a href="{% url 'core:lake_guide' %}"{% if request.path == '/lake-guide/' %} aria-current="page"{% endif %}>Lake Guide</a>
+      <a href="{% url 'core:about' %}"{% if request.path == '/about/' %} aria-current="page"{% endif %}>About</a>
+      <a href="{% url 'core:contact' %}"{% if request.path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+    </nav>
+
+    <div class="sf-header__actions">
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
+         class="sf-btn sf-btn--lime sf-header__book"
+         data-sf-track="whatsapp_direct_clicked" data-sf-loc="header">Book a Ride</a>
+
+      <details class="sf-mobile-menu">
+        <summary aria-controls="mobile-nav-panel">Menu</summary>
+        <nav id="mobile-nav-panel" class="sf-mobile-menu__panel" aria-label="Mobile navigation">
+          <ul class="sf-mobile-menu__links">
+            <li><a href="{% url 'catalogue:experience_list' %}">Boat Rides &amp; Experiences</a></li>
+            <li><a href="{% url 'core:crescent_island' %}">Crescent Island</a></li>
+            <li><a href="{% url 'core:prices' %}">Prices &amp; Estimator</a></li>
+            <li><a href="{% url 'pickup:pickup_list' %}">Hotel Pickup Directory</a></li>
+            <li><a href="{% url 'core:lake_guide' %}">Lake Guide</a></li>
+            <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a></li>
+            <li><a href="{% url 'editorial:captain_list' %}">Meet the Captains</a></li>
+            <li><a href="{% url 'core:about' %}">About {{ business.public_name }}</a></li>
+            <li><a href="{% url 'core:contact' %}">Contact &amp; Directions</a></li>
+            {% if features.B2B_AGENCY_PAGE %}
+            <li><a href="{% url 'partners:agency_landing' %}">Travel Agency Partnerships</a></li>
+            {% endif %}
+          </ul>
+          <div class="sf-mobile-menu__ctas">
+            <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
+               class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_menu">Chat on WhatsApp</a>
+            <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--white">Plan Your Ride</a>
+          </div>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main-content" tabindex="-1">{% block content %}{% endblock %}</main>
+
+<footer class="sf-footer">
+  <div class="sf-container">
+    <div class="sf-footer__grid">
+      <div>
+        <a href="{% url 'core:home' %}" class="sf-brand" aria-label="{{ business.public_name }}">
+          <span class="sf-brand__text">
+            <span class="sf-brand__wordmark">sunfish.</span>
+            <span class="sf-brand__sub">BOAT RIDES</span>
+          </span>
+        </a>
+        <p style="margin:14px 0 8px;font-weight:700;color:#FFFFFF;">{{ business.public_name }}</p>
+        <p style="margin:0 0 10px;color:rgba(255,255,255,0.78);font-size:0.9rem;">
+          Specialist Lake Naivasha boat safaris, Crescent Island crossings, private charters &amp; wildlife outings with local captains.
+        </p>
+        <p style="margin:0;color:rgba(255,255,255,0.68);font-size:0.84rem;">
+          Lake Naivasha, Nakuru County, Kenya &middot; Africa/Nairobi (EAT)
+        </p>
+      </div>
+
+      <div>
+        <h2>Experiences</h2>
+        <ul>
+          <li><a href="{% url 'catalogue:experience_list' %}">All Boat Rides</a></li>
+          <li><a href="{% url 'core:crescent_island' %}">Crescent Island Hub</a></li>
+          <li><a href="{% url 'core:prices' %}">Prices &amp; Trip Estimator</a></li>
+          <li><a href="{% url 'bookings:plan_your_ride' %}">Plan Your Ride</a></li>
+          <li><a href="{% url 'pickup:pickup_list' %}">Hotel Pickup Directory</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Discover &amp; Team</h2>
+        <ul>
+          <li><a href="{% url 'core:lake_guide' %}">Lake Guide</a></li>
+          <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a></li>
+          <li><a href="{% url 'editorial:captain_list' %}">Captains Peter &amp; James</a></li>
+          <li><a href="{% url 'core:gallery' %}">Gallery</a></li>
+          <li><a href="{% url 'core:faqs' %}">FAQs</a></li>
+          <li><a href="{% url 'core:about' %}">About Sunfish</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h2>Contact &amp; Trade</h2>
+        <ul>
+          <li><a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" data-sf-track="whatsapp_direct_clicked" data-sf-loc="footer" style="color:#C8F04A;font-weight:700;">WhatsApp Reservations &rarr;</a></li>
+          <li><a href="{{ business.tel_url }}" data-sf-track="phone_clicked" data-sf-loc="footer">{{ business.phone_display }}</a></li>
+          <li><a href="{% url 'core:contact' %}">Directions &amp; Contact</a></li>
+          {% if features.B2B_AGENCY_PAGE %}
+          <li><a href="{% url 'partners:agency_landing' %}">Travel Agency Partnerships</a></li>
+          {% endif %}
+          <li><a href="{% url 'sitemap' %}">XML Sitemap</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="sf-footer__bottom">
+      <p style="margin:0;">&copy; {% now 'Y' %} {{ business.public_name }}. Availability, exact jetty &amp; final rates confirmed directly before departure.</p>
+      <div style="display:flex;gap:18px;flex-wrap:wrap;">
+        <a href="{% url 'core:privacy' %}">Privacy Notice</a>
+        <a href="{% url 'core:terms' %}">Terms</a>
+        <a href="{% url 'core:booking_policy' %}">Booking &amp; Weather Policy</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<aside class="sf-sticky-bar" data-sf-sticky-bar aria-label="Quick booking actions">
+  <a href="{% url 'core:prices' %}" class="sf-btn sf-btn--white">Check prices</a>
+  <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
+     class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_sticky">WhatsApp / Book</a>
+</aside>
+
+<script src="{% static 'js/sunfish-bundle.min.js' %}?v={{ asset_version }}" defer></script>
+{% if features.PREMIUM_MOTION %}
+<script src="{% static 'js/sunfish-motion.min.js' %}?v={{ asset_version }}" defer></script>
+{% endif %}
+{% block extra_js %}{% endblock %}
+</body>
+</html>

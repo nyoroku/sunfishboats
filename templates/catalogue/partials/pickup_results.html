@@ -1,0 +1,22 @@
+<div class="sf-grid-3">
+  {% for p in pickups %}
+  <article class="sf-panel">
+    <span class="sf-chip">{{ p.get_status_display }}</span>
+    <h3 style="margin-top:8px;">{{ p.name }}</h3>
+    <p class="sf-muted" style="font-size:0.88rem;margin:0 0 8px;">{{ p.location_area }}</p>
+    <p style="font-size:0.9rem;margin:0 0 12px;">{{ p.instructions }}</p>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+      {% if p.is_indexable_detail %}
+      <a href="{{ p.get_absolute_url }}" class="sf-link-arrow">Property details &rarr;</a>
+      {% endif %}
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-link-arrow" data-sf-track="whatsapp_direct_clicked" data-sf-loc="pickup_card">Confirm on WhatsApp &rarr;</a>
+    </div>
+  </article>
+  {% empty %}
+  <div class="sf-panel" style="grid-column:1 / -1;">
+    <h3>Hotel not listed?</h3>
+    <p>Send us your hotel name on WhatsApp and our captains will check the nearest boarding jetty.</p>
+    <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">Ask on WhatsApp &rarr;</a>
+  </div>
+  {% endfor %}
+</div>

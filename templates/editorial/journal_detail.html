@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load sunfish_media %}
+{% block title %}{{ article.seo_title|default:article.title }}{% endblock %}
+{% block meta_description %}{{ article.meta_description|default:article.excerpt }}{% endblock %}
+{% block og_type %}article{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb">
+      <ol class="sf-breadcrumbs">
+        <li><a href="{% url 'core:home' %}">Home</a> /</li>
+        <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a> /</li>
+        <li aria-current="page">{{ article.title }}</li>
+      </ol>
+    </nav>
+    <p class="sf-eyebrow" style="color:#C8F04A;">{{ article.get_cluster_display }} &middot; Reviewed {{ article.last_reviewed_at }}</p>
+    <h1>{{ article.title }}</h1>
+    <p>By {{ article.public_byline }} &middot; {{ article.reading_minutes }} min read</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container" style="max-width:840px;">
+    <div class="sf-panel sf-panel--lavender" style="margin-bottom:24px;">
+      <p class="sf-eyebrow">Quick Answer</p>
+      <p style="margin:0;font-weight:500;">{{ article.direct_answer }}</p>
+    </div>
+
+    <div style="border-radius:16px;overflow:hidden;margin-bottom:24px;">
+      {% sunfish_picture article.hero_photo_key 'editorial_16_10' '(max-width: 840px) 94vw, 800px' '' True %}
+    </div>
+
+    <div style="font-size:1.05rem;line-height:1.75;white-space:pre-line;margin-bottom:28px;">{{ article.body }}</div>
+
+    {% if article.related_experience %}
+    <div class="sf-panel" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
+      <div>
+        <p class="sf-eyebrow">Related Experience</p>
+        <h3 style="margin-bottom:4px;">{{ article.related_experience.title }}</h3>
+        <p class="sf-muted" style="margin:0;">{{ article.related_experience.duration_display }} &middot; {{ article.related_experience.capacity_display }}</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{{ article.related_experience.get_absolute_url }}" class="sf-btn sf-btn--violet">View Experience &rarr;</a>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">WhatsApp Us</a>
+      </div>
+    </div>
+    {% endif %}
+
+    {% if article.sources.all %}
+    <div class="sf-panel" style="font-size:0.88rem;">
+      <h3 style="font-size:1rem;">Fact Provenance &amp; Review</h3>
+      <ul style="margin:0;padding-left:18px;">
+        {% for src in article.sources.all %}
+        <li><strong>{{ src.source_name }}</strong> (verified {{ src.verified_at }}): {{ src.claim_supported }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}

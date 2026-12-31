@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}Hotel Pickup &amp; Launch Directory | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Hotel Pickup</li></ol></nav>
+    <h1>Lake Naivasha Hotel Pickup &amp; Launch Directory</h1>
+    <p>Search your hotel or lodge below. Status <strong>Arrangement Requires Confirmation</strong> means shoreline depth and hotel permission must be verified with our team before promising direct jetty pickup.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <form method="get" action="{% url 'pickup:pickup_list' %}"
+          hx-get="{% url 'pickup:pickup_list' %}"
+          hx-target="#pickup-results"
+          hx-trigger="keyup changed delay:300ms from:input, submit"
+          class="sf-panel sf-panel--lavender" style="margin-bottom:24px;display:flex;gap:12px;flex-wrap:wrap;">
+      <label for="pickup-q" class="sr-only">Search Lake Naivasha hotel</label>
+      <input id="pickup-q" type="search" name="q" value="{{ query }}" placeholder="Type hotel or lodge name (e.g. Sopa, Enashipai, Sawela)..." class="sf-input" style="flex:1;min-width:220px;">
+      <button type="submit" class="sf-btn sf-btn--violet">Search</button>
+    </form>
+    <div id="pickup-results" aria-live="polite">
+      {% include 'catalogue/partials/pickup_results.html' %}
+    </div>
+  </div>
+</section>
+{% endblock %}

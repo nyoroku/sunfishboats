@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% load sunfish_media %}
+{% block title %}Lake Naivasha Photo Gallery | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Gallery</li></ol></nav>
+    <h1>Lake Naivasha Scenery &amp; Wildlife Gallery</h1>
+    <p>Authentic Lake Naivasha shoreline, birdlife, hippo resting bays, and Crescent Island wildlife imagery served in responsive AVIF and WebP formats.</p>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-grid-3">
+      {% for item in gallery_items %}
+      <figure class="sf-card" style="margin:0;">
+        <div class="sf-card__media">
+          {% sunfish_picture item.key 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px' %}
+        </div>
+        <figcaption class="sf-card__body">
+          <p style="margin:0;font-weight:600;">{{ item.alt }}</p>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,99 @@
+<div id="enquiry-form-container">
+  {% if error_banner %}<div class="sf-alert sf-alert--error">{{ error_banner }}</div>{% endif %}
+  {% if conflict_error %}<div class="sf-alert sf-alert--warn">{{ conflict_error }}</div>{% endif %}
+
+  <form method="post" action="{% url 'bookings:booking_request' %}"
+        hx-post="{% url 'bookings:booking_request' %}"
+        hx-target="#enquiry-form-container"
+        hx-swap="outerHTML"
+        data-sf-submit-guard>
+    {% csrf_token %}
+    {{ form.submission_key }}
+    {{ form.segment }}
+    <div class="sr-only" aria-hidden="true">{{ form.website_hp }}</div>
+
+    {% if form.non_field_errors %}
+    <div class="sf-alert sf-alert--error">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div class="sf-grid-2">
+      <div class="sf-field">
+        <label for="{{ form.experience.id_for_label }}">Experience</label>
+        {{ form.experience }}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.intent_type.id_for_label }}">Request Type</label>
+        {{ form.intent_type }}
+      </div>
+    </div>
+
+    <div class="sf-grid-3">
+      <div class="sf-field">
+        <label for="{{ form.preferred_date.id_for_label }}">Preferred Date</label>
+        {{ form.preferred_date }}
+        {% if form.preferred_date.errors %}<span style="color:var(--sf-danger);font-size:0.84rem;">{{ form.preferred_date.errors.0 }}</span>{% endif %}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.adults.id_for_label }}">Adults</label>
+        {{ form.adults }}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.children.id_for_label }}">Children</label>
+        {{ form.children }}
+      </div>
+    </div>
+
+    <div class="sf-grid-2">
+      <div class="sf-field">
+        <label for="{{ form.visitor_category.id_for_label }}">Visitor Category (for attraction fees)</label>
+        {{ form.visitor_category }}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.pickup.id_for_label }}">Hotel Pickup / Starting Point</label>
+        {{ form.pickup }}
+      </div>
+    </div>
+
+    <div class="sf-grid-3">
+      <div class="sf-field">
+        <label for="{{ form.contact_name.id_for_label }}">Your Name *</label>
+        {{ form.contact_name }}
+        {% if form.contact_name.errors %}<span style="color:var(--sf-danger);font-size:0.84rem;">{{ form.contact_name.errors.0 }}</span>{% endif %}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.contact_phone.id_for_label }}">Phone / WhatsApp (international format)</label>
+        {{ form.contact_phone }}
+        {% if form.contact_phone.errors %}<span style="color:var(--sf-danger);font-size:0.84rem;">{{ form.contact_phone.errors.0 }}</span>{% endif %}
+      </div>
+      <div class="sf-field">
+        <label for="{{ form.contact_email.id_for_label }}">Email (optional if phone provided)</label>
+        {{ form.contact_email }}
+      </div>
+    </div>
+
+    <div class="sf-field">
+      <label for="{{ form.private_notes.id_for_label }}">Notes / Questions (kept private; never placed in links or logs)</label>
+      {{ form.private_notes }}
+    </div>
+
+    <div style="margin-bottom:10px;">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.92rem;">
+        {{ form.consent_enquiry_reply }}
+        <span>{{ form.consent_enquiry_reply.label }}</span>
+      </label>
+      {% if form.consent_enquiry_reply.errors %}<div style="color:var(--sf-danger);font-size:0.84rem;">{{ form.consent_enquiry_reply.errors.0 }}</div>{% endif %}
+    </div>
+
+    <div style="margin-bottom:18px;">
+      <label style="display:flex;gap:10px;align-items:flex-start;font-size:0.88rem;color:var(--sf-muted-ink);">
+        {{ form.consent_marketing }}
+        <span>{{ form.consent_marketing.label }}</span>
+      </label>
+    </div>
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      <button type="submit" class="sf-btn sf-btn--violet" data-pending-label="Recording enquiry…">Send Enquiry (No Boat Reserved Yet)</button>
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="form_fallback">Or Chat Directly on WhatsApp &rarr;</a>
+    </div>
+  </form>
+</div>

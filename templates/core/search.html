@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% load sunfish_media %}
+{% block title %}Find a Boat Ride | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <h1>Matching Lake Naivasha Rides</h1>
+    <p>Showing planning matches{% if requested_date %} for {{ requested_date }}{% endif %}{% if requested_guests %} ({{ requested_guests }} guests){% endif %}. Live availability is confirmed directly with our team.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-grid-3">
+      {% for exp in results %}
+      <article class="sf-card">
+        <a href="{{ exp.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
+          {% sunfish_picture exp.hero_photo_key 'card_4_3' '(max-width: 640px) 92vw, 410px' %}
+        </a>
+        <div class="sf-card__body">
+          <h3><a href="{{ exp.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ exp.title }}</a></h3>
+          <p class="sf-muted">{{ exp.summary }}</p>
+          <a href="{{ exp.get_absolute_url }}" class="sf-link-arrow">View experience &rarr;</a>
+        </div>
+      </article>
+      {% empty %}
+      <div class="sf-panel">
+        <h3>No exact match found</h3>
+        <p>Chat with us directly on WhatsApp or browse all Lake Naivasha experiences.</p>
+        <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--violet">View all experiences</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

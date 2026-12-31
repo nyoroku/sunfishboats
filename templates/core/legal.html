@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block title %}{{ page_title }} | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">{{ page_title }}</li></ol></nav>
+    <h1>{{ page_title }}</h1>
+    <p>{{ business.public_name }} &middot; Policy version: {{ business.booking_policy_version }}</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-panel" style="max-width:860px;">
+      {% if page_slug == 'privacy' %}
+      <h2>Privacy &amp; Minimal Data Collection</h2>
+      <p>Direct WhatsApp and telephone links do not require creating an account or submitting personal details on our website. We collect minimal contact details (name plus phone/WhatsApp or email) only when you explicitly submit a website enquiry requesting a staff reply.</p>
+      <p>Optional marketing consent is always separate and unchecked by default. Private notes and guest phone/email details are never included in third-party analytics events or public URLs.</p>
+      {% elif page_slug == 'booking-policy' %}
+      <h2>Enquiries, Quotes, Weather &amp; Cancellations</h2>
+      <ul>
+        <li><strong>Enquiry &amp; Quote Semantics:</strong> Website requests and issued quotations do not reserve or hold a boat. A booking is confirmed only after explicit guest or agency confirmation and operational verification by {{ business.public_name }}.</li>
+        <li><strong>Weather Safety:</strong> If wind, rain, or lake conditions make open water unsafe, departures are delayed or rescheduled without weather penalty.</li>
+        <li><strong>Third-Party Fees:</strong> Crescent Island Game Sanctuary and Kenya Wildlife Service park fees are independent external charges governed by those authorities.</li>
+      </ul>
+      {% else %}
+      <h2>Terms of Service</h2>
+      <p>All Lake Naivasha boat rides are operated subject to passenger safety briefings, mandatory life-jacket wear on open water, approved vessel capacity limits (every rider including infants counts toward boat capacity), and responsible wildlife viewing distances.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ captain.public_name }} | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb">
+      <ol class="sf-breadcrumbs">
+        <li><a href="{% url 'core:home' %}">Home</a> /</li>
+        <li><a href="{% url 'editorial:captain_list' %}">Captains</a> /</li>
+        <li aria-current="page">{{ captain.public_name }}</li>
+      </ol>
+    </nav>
+    <h1>{{ captain.public_name }}</h1>
+    <p>{{ captain.role_title }} &middot; Languages: {{ captain.languages }}</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container" style="max-width:820px;">
+    <div class="sf-panel">
+      <p>{{ captain.bio }}</p>
+      <p><strong>Route specialties:</strong> {{ captain.route_specialties }}</p>
+      {% if captain.credential_summary %}<p><strong>Verified credentials:</strong> {{ captain.credential_summary }}</p>{% endif %}
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">Book a Ride with Our Team &rarr;</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

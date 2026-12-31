@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Quotation {{ quote.enquiry.reference }} Rev {{ quote.revision_number }} | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <h1>Quotation {{ quote.enquiry.reference }} — Rev {{ quote.revision_number }}</h1>
+    <p>Quote only — valid until {{ quote.valid_until|date:"d M Y H:i" }} EAT. No boat is held or reserved until explicit confirmation.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container" style="max-width:840px;">
+    <div class="sf-panel">
+      <pre style="white-space:pre-wrap;font-family:var(--sf-font-body);margin:0 0 18px;">{{ shareable_text }}</pre>
+      <button type="button" class="sf-btn sf-btn--violet" onclick="window.print()">Print / Save as PDF</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Boat Rides from {{ pickup.name }} | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li><a href="{% url 'pickup:pickup_list' %}">Hotel Pickup</a> /</li><li aria-current="page">{{ pickup.name }}</li></ol></nav>
+    <h1>Lake Naivasha Boat Rides from {{ pickup.name }}</h1>
+    <p>Status: {{ pickup.get_status_display }} &middot; Area: {{ pickup.location_area }}</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-panel" style="max-width:760px;">
+      <p>{{ pickup.instructions }}</p>
+      {% if pickup.access_terms %}<p><strong>Access notes:</strong> {{ pickup.access_terms }}</p>{% endif %}
+      <a href="{{ pickup_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">Check Boarding from {{ pickup.name }} on WhatsApp &rarr;</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

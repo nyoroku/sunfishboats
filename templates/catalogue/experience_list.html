@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Lake Naivasha Boat Safari Experiences | {{ business.public_name }}{% endblock %}
+{% block meta_description %}Browse all approved Lake Naivasha boat rides, Crescent Island safaris, sunset cruises, private charters and birdwatching tours with transparent price units.{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Experiences</li></ol></nav>
+    <h1>Lake Naivasha Boat Safari Experiences</h1>
+    <p>Filter by experience category, private or shared format, duration, and party size. Mixed per-boat and per-person fares are never sorted as equivalent.</p>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <form method="get" action="{% url 'catalogue:experience_list' %}"
+          hx-get="{% url 'catalogue:experience_list' %}"
+          hx-target="#experience-grid"
+          hx-push-url="true"
+          class="sf-panel sf-panel--lavender" style="margin-bottom:28px;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;align-items:end;">
+        <div class="sf-field" style="margin:0;">
+          <label for="f-cat">Category</label>
+          <select id="f-cat" name="category" class="sf-select">
+            {% for code, label in categories %}
+            <option value="{{ code }}"{% if current_category == code %} selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="sf-field" style="margin:0;">
+          <label for="f-mode">Trip format</label>
+          <select id="f-mode" name="mode" class="sf-select">
+            <option value="">Any format</option>
+            <option value="PRIVATE"{% if current_mode == 'PRIVATE' %} selected{% endif %}>Private Boat</option>
+            <option value="SHARED"{% if current_mode == 'SHARED' %} selected{% endif %}>Shared Seat</option>
+            <option value="GROUP"{% if current_mode == 'GROUP' %} selected{% endif %}>Group / Multi-Boat</option>
+          </select>
+        </div>
+        <div class="sf-field" style="margin:0;">
+          <label for="f-guests">Party size</label>
+          <input id="f-guests" type="number" name="guests" value="{{ current_guests }}" min="1" max="60" placeholder="e.g. 4" class="sf-input">
+        </div>
+        <div class="sf-field" style="margin:0;">
+          <label for="f-sort">Sort</label>
+          <select id="f-sort" name="sort" class="sf-select">
+            <option value="">Recommended order</option>
+            <option value="party_total"{% if sort_by == 'party_total' %} selected{% endif %}>Calculated party total (requires party size)</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="submit" class="sf-btn sf-btn--violet" style="flex:1;">Filter</button>
+          {% if has_filters %}<a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--white">Reset</a>{% endif %}
+        </div>
+      </div>
+    </form>
+
+    <div id="experience-grid" aria-live="polite">
+      {% include 'catalogue/partials/experience_grid.html' %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block title %}Meet Captains Peter &amp; James | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Captains</li></ol></nav>
+    <h1>Meet Our Local Lake Naivasha Captains</h1>
+    <p>Every {{ business.public_name }} outing is guided by experienced local captains committed to calm-water pacing, mandatory life jackets, and respectful wildlife distances.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container sf-grid-2">
+    {% for cap in captains %}
+    <article class="sf-panel">
+      <p class="sf-eyebrow">{{ cap.role_title }}</p>
+      <h2><a href="{{ cap.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ cap.public_name }}</a></h2>
+      <p class="sf-muted">{{ cap.bio }}</p>
+      <p><strong>Languages:</strong> {{ cap.languages }}</p>
+      <p><strong>Route Specialties:</strong> {{ cap.route_specialties }}</p>
+      <a href="{{ cap.get_absolute_url }}" class="sf-link-arrow">View captain profile &rarr;</a>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

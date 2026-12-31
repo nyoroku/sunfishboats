@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Enquiry {{ enquiry.reference }} | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <h1>Enquiry Received: {{ enquiry.reference }}</h1>
+    <p>Our team will review your request and reply shortly. No boat is reserved or held yet.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container" style="max-width:780px;">
+    {% include 'bookings/partials/booking_receipt.html' %}
+    <div class="sf-panel">
+      <h2>Recorded Trip Context</h2>
+      <p><strong>Reference:</strong> {{ enquiry.reference }}</p>
+      <p><strong>Status:</strong> {{ enquiry.get_stage_display }}</p>
+      <p><strong>Experience:</strong> {% if enquiry.experience %}{{ enquiry.experience.title }}{% else %}Custom Lake Naivasha Trip{% endif %}</p>
+      <p><strong>Party:</strong> {{ enquiry.party_summary }}</p>
+      {% if enquiry.preferred_date %}<p><strong>Preferred Date:</strong> {{ enquiry.preferred_date }} ({{ enquiry.preferred_time_window }})</p>{% endif %}
+      <p style="margin-bottom:0;" class="sf-muted">This confirmation link is private and not indexed by search engines. We never send WhatsApp messages automatically on your behalf.</p>
+    </div>
+  </div>
+</section>
+{% endblock %}

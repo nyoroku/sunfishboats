@@ -1,0 +1,23 @@
+/* Sunfish Selective 7-Pillar Progressive Motion (PRD §3.1, <= 25 KB gz budget)
+   Content is 100% visible on static HTML; motion activates ONLY when JS adds .sf-motion-ready
+   and prefers-reduced-motion is NOT reduce. */
+@media (prefers-reduced-motion: no-preference) {
+  .sf-motion-ready [data-sf-reveal] {
+    opacity: 0;
+    transform: translateY(var(--sf-reveal-y));
+    transition: opacity var(--sf-dur-reveal) var(--sf-ease), transform var(--sf-dur-reveal) var(--sf-ease);
+  }
+  .sf-motion-ready [data-sf-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .sf-motion-ready [data-sf-parallax] {
+    will-change: transform;
+  }
+}
+@media print {
+  .sf-motion-ready [data-sf-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

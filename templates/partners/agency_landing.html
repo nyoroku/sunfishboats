@@ -1,0 +1,115 @@
+{% extends 'base.html' %}
+{% block title %}Lake Naivasha Boat Rides for Travel Agencies &amp; Tour Operators | Sunfish{% endblock %}
+{% block meta_description %}Direct Lake Naivasha boat operator for travel agencies, DMCs, tour operators and hotel concierges. Private wildlife cruises, Crescent Island crossings, net group quotes on request with explicit no-hold discipline.{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Travel Agency Partnerships</li></ol></nav>
+    <p class="sf-eyebrow" style="color:#C8F04A;">Direct Lake Naivasha Boat Operator &middot; Trade &amp; DMC Desk</p>
+    <h1>Lake Naivasha Boat Rides for Travel Agencies &amp; Tour Operators</h1>
+    <p>Reliable private wildlife cruises, official Crescent Island return transfers, combined walking itineraries, and multi-boat group charters—with itemized operator vs sanctuary quotes, separate KES/USD totals, and strict no-hold discipline until your clients decide.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;">
+      <a href="{{ agency_wa_url }}" target="_blank" rel="noopener"
+         class="sf-btn sf-btn--lime" data-sf-track="agency_whatsapp_clicked" data-sf-loc="agency_hero" data-sf-segment="b2b">
+        Request an Agency Quote on WhatsApp &rarr;
+      </a>
+      <a href="#agency-composer" class="sf-btn sf-btn--ghost-dark">Prepare Agency Request (No Hold)</a>
+      <a href="{{ business.tel_url }}" class="sf-btn sf-btn--ghost-dark" data-sf-track="phone_clicked" data-sf-loc="agency_hero" data-sf-segment="b2b">Call {{ business.phone_display }}</a>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <h2>Supplier Scope &amp; Operational Clarity</h2>
+    <div class="sf-grid-3">
+      <div class="sf-panel">
+        <h3>Direct Boat Operations</h3>
+        <p class="sf-muted">Sunfish Boat Rides Naivasha operates private wildlife safaris, Crescent Island transfers, combined lake + island trips, photography boats, and coordinated multi-boat charters directly with local captains (English &amp; Swahili) and fitted adult/child life jackets.</p>
+      </div>
+      <div class="sf-panel">
+        <h3>Third-Party Services Separated</h3>
+        <p class="sf-muted">Crescent Island Game Sanctuary entry fees, official sanctuary walking guides, KWS park charges, and road vehicles are clearly separated by currency (KES vs USD) and recipient—never silently bundled or misrepresented as Sunfish-operated.</p>
+      </div>
+      <div class="sf-panel">
+        <h3>Quote-Only &amp; No-Hold Guarantee</h3>
+        <p class="sf-muted">Request net group quotations freely without triggering a boat hold, deposit prompt, or guest contact capture. We respect your agency relationship and confirm capacity only when you send explicit booking confirmation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section sf-section--lavender" id="agency-composer">
+  <div class="sf-container" style="max-width:880px;">
+    <h2>Optional Agency Quote Composer</h2>
+    <p class="sf-muted" style="margin-bottom:20px;">Need a written quote with an opaque reference? Submit below—defaults strictly to <strong>QUOTE_ONLY / No boat reserved</strong>. No guest names or guest phone numbers are required.</p>
+
+    <div class="sf-panel">
+      <form method="post" action="{% url 'bookings:booking_request' %}" data-sf-submit-guard>
+        {% csrf_token %}
+        {{ form.submission_key }}
+        <input type="hidden" name="segment" value="B2B_AGENCY">
+        <div class="sr-only" aria-hidden="true">{{ form.website_hp }}</div>
+
+        {% if form.errors %}
+        <div class="sf-alert sf-alert--error">Please review the highlighted fields below.</div>
+        {% endif %}
+
+        <div class="sf-grid-2">
+          <div class="sf-field"><label for="{{ form.agency_name_raw.id_for_label }}">Agency / Operator Name</label>{{ form.agency_name_raw }}</div>
+          <div class="sf-field"><label for="{{ form.agent_reference.id_for_label }}">Your File / Quote Reference (optional)</label>{{ form.agent_reference }}</div>
+        </div>
+        <div class="sf-grid-3">
+          <div class="sf-field"><label for="{{ form.contact_name.id_for_label }}">Agent Contact Name *</label>{{ form.contact_name }}</div>
+          <div class="sf-field"><label for="{{ form.contact_phone.id_for_label }}">Agent Phone / WhatsApp</label>{{ form.contact_phone }}</div>
+          <div class="sf-field"><label for="{{ form.contact_email.id_for_label }}">Agent Email</label>{{ form.contact_email }}</div>
+        </div>
+        <div class="sf-grid-2">
+          <div class="sf-field"><label for="{{ form.experience.id_for_label }}">Base Experience</label>{{ form.experience }}</div>
+          <div class="sf-field"><label for="{{ form.intent_type.id_for_label }}">Instruction (No Hold by Default)</label>{{ form.intent_type }}</div>
+        </div>
+        <div class="sf-grid-4">
+          <div class="sf-field"><label for="{{ form.preferred_date.id_for_label }}">Travel Date</label>{{ form.preferred_date }}</div>
+          <div class="sf-field"><label for="{{ form.preferred_time_window.id_for_label }}">Time Window</label>{{ form.preferred_time_window }}</div>
+          <div class="sf-field"><label for="{{ form.adults.id_for_label }}">Adults</label>{{ form.adults }}</div>
+          <div class="sf-field"><label for="{{ form.visitor_category.id_for_label }}">Fee Category</label>{{ form.visitor_category }}</div>
+        </div>
+        <fieldset style="border:1px solid var(--sf-border);border-radius:12px;padding:14px;margin-bottom:16px;">
+          <legend style="font-weight:700;padding-inline:6px;">Requested Itinerary Components</legend>
+          <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;">
+            <label style="display:flex;gap:8px;align-items:center;">{{ form.itinerary_scenic_cruise }} <span>Private scenic wildlife cruise</span></label>
+            <label style="display:flex;gap:8px;align-items:center;">{{ form.itinerary_island_landing }} <span>Official Crescent Island landing</span></label>
+            <label style="display:flex;gap:8px;align-items:center;">{{ form.itinerary_same_jetty_return }} <span>Return to same jetty</span></label>
+            <label style="display:flex;gap:8px;align-items:center;">{{ form.itinerary_walk_wait }} <span>Include wait during walk</span></label>
+          </div>
+        </fieldset>
+        <div class="sf-field">
+          <label for="{{ form.private_notes.id_for_label }}">Special Requirements (captain language, pickup jetty, overtime/tax questions — kept private)</label>
+          {{ form.private_notes }}
+        </div>
+        <label style="display:flex;gap:10px;align-items:flex-start;margin-bottom:16px;font-size:0.9rem;">
+          {{ form.consent_enquiry_reply }}
+          <span>I confirm Sunfish Boat Rides Naivasha may reply to my agency with a written quotation (no boat will be reserved).</span>
+        </label>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;">
+          <button type="submit" class="sf-btn sf-btn--violet" data-pending-label="Recording agency request…">Request quotation — no boat reserved</button>
+          <a href="{{ agency_wa_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="agency_whatsapp_clicked" data-sf-loc="agency_form_escape" data-sf-segment="b2b">Or Open Agency WhatsApp Directly &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <h2>Travel Agency FAQs</h2>
+    {% for faq in agency_faqs %}
+    <details class="sf-faq-item">
+      <summary>{{ faq.question }}</summary>
+      <div class="sf-faq-item__body">{{ faq.answer }}</div>
+    </details>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

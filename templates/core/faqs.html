@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Lake Naivasha Boat Ride FAQs | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">FAQs</li></ol></nav>
+    <h1>Frequently Asked Questions</h1>
+    <p>Direct, honest answers on pricing units, Crescent Island entry fees, weather safety, hotel pickups, booking confirmation, and travel agency quotations.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    {% for grp in faq_groups %}
+    <div style="margin-bottom:32px;">
+      <h2>{{ grp.label }}</h2>
+      {% for faq in grp.items %}
+      <details class="sf-faq-item">
+        <summary>{{ faq.question }}</summary>
+        <div class="sf-faq-item__body">{{ faq.answer }}</div>
+      </details>
+      {% endfor %}
+    </div>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}

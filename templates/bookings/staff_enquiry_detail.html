@@ -1,0 +1,121 @@
+{% extends 'base.html' %}
+{% block title %}Lead {{ enquiry.reference }} — Quote Desk | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'bookings:staff_inbox' %}">Staff Inbox</a> /</li><li>{{ enquiry.reference }}</li></ol></nav>
+    <h1>{{ enquiry.reference }} — {{ enquiry.contact_name }}</h1>
+    <p>
+      Segment: <strong>{{ enquiry.get_segment_display }}</strong> &middot;
+      Intent: <strong>{{ enquiry.get_intent_type_display }}</strong> &middot;
+      Hold Permission: <strong>{{ enquiry.get_hold_permission_display }}</strong> &middot;
+      Booking Consent: <strong>{{ enquiry.get_booking_permission_display }}</strong>
+    </p>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container sf-grid-2" style="align-items:start;">
+    <div>
+      {% if enquiry.is_no_hold_locked %}
+      <div class="sf-alert sf-alert--warn">
+        <strong>SERVER-SIDE NO-HOLD GUARD ACTIVE:</strong> This enquiry is locked as <code>QUOTE_ONLY / NO_HOLD</code>. Creating holds, confirming bookings, issuing vouchers, or requesting deposits is blocked server-side until a new explicit consent instruction is audited.
+      </div>
+      {% endif %}
+
+      <div class="sf-panel" style="margin-bottom:20px;">
+        <h2>Copyable Human-Reviewed WhatsApp Quote</h2>
+        {% if latest_quote %}
+          {% if latest_quote.pending_items %}
+          <div class="sf-alert sf-alert--warn">
+            <strong>Pending / Unanswered Items (Not All-Inclusive):</strong> {{ latest_quote.pending_items|join:", " }}
+          </div>
+          {% endif %}
+          <textarea id="copy-quote-box" class="sf-textarea" rows="13" readonly>{{ shareable_quote_text }}</textarea>
+          <div style="display:flex;gap:10px;margin-top:10px;flex-wrap:wrap;">
+            <button type="button" class="sf-btn sf-btn--lime" data-sf-copy-target="#copy-quote-box">Copy Complete Quote for WhatsApp</button>
+            <a href="{% url 'bookings:private_quote_share' share_token=latest_quote.share_token %}" class="sf-btn sf-btn--white" target="_blank">Print / Preview Quote</a>
+          </div>
+        {% else %}
+          <p class="sf-muted">No quote revision drafted yet. Use the form on the right to draft or issue an immutable quote revision.</p>
+        {% endif %}
+      </div>
+
+      <div class="sf-panel">
+        <h2>Transition Stage (Optimistic Lock v{{ enquiry.version }})</h2>
+        <form method="post" action="{% url 'bookings:staff_transition' enquiry_id=enquiry.pk %}">
+          {% csrf_token %}
+          <input type="hidden" name="version" value="{{ enquiry.version }}">
+          <div class="sf-grid-2">
+            <div class="sf-field">
+              <label for="st-stage">New Stage</label>
+              <select id="st-stage" name="new_stage" class="sf-select">
+                {% for code, label in stage_choices %}
+                <option value="{{ code }}"{% if enquiry.stage == code %} selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="sf-field">
+              <label for="st-lost">Lost / Closed Reason (required if Lost/Closed)</label>
+              <select id="st-lost" name="lost_reason" class="sf-select">
+                {% for code, label in lost_reasons %}
+                <option value="{{ code }}">{{ label }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+          <div class="sf-field">
+            <label for="st-note">Staff Note</label>
+            <input id="st-note" type="text" name="note" class="sf-input" placeholder="Summary of substantive reply or next step">
+          </div>
+          <label style="display:flex;gap:8px;margin-bottom:14px;">
+            <input type="checkbox" name="mark_meaningful_reply" value="1">
+            <span>Record as first meaningful human reply (never check for auto-greetings)</span>
+          </label>
+          <button type="submit" class="sf-btn sf-btn--violet">Update Stage</button>
+        </form>
+      </div>
+    </div>
+
+    <div>
+      <div class="sf-panel" style="margin-bottom:20px;">
+        <h2>Draft / Issue Immutable Quote Revision</h2>
+        <form method="post" action="{% url 'bookings:staff_create_quote' enquiry_id=enquiry.pk %}">
+          {% csrf_token %}
+          <div class="sf-field"><label>Scope Summary</label><input name="scope_summary" class="sf-input" value="Private Lake Naivasha scenic cruise & Crescent Island landing"></div>
+          <div class="sf-grid-2">
+            <div class="sf-field"><label>Operator Amount</label><input name="operator_amount" type="number" step="0.01" class="sf-input" required></div>
+            <div class="sf-field"><label>Operator Currency</label><select name="operator_currency" class="sf-select"><option value="KES">KES</option><option value="USD">USD</option></select></div>
+          </div>
+          <div class="sf-grid-2">
+            <div class="sf-field"><label>Separate Sanctuary Fee (optional)</label><input name="external_amount" type="number" step="0.01" class="sf-input"></div>
+            <div class="sf-field"><label>External Currency</label><select name="external_currency" class="sf-select"><option value="USD">USD</option><option value="KES">KES</option></select></div>
+          </div>
+          <div class="sf-grid-3">
+            <div class="sf-field"><label>Boating (min)</label><input name="boating_minutes" type="number" value="60" class="sf-input"></div>
+            <div class="sf-field"><label>Walk/Wait (min)</label><input name="walking_waiting_minutes" type="number" value="120" class="sf-input"></div>
+            <div class="sf-field"><label>Elapsed (min)</label><input name="expected_elapsed_minutes" type="number" value="180" class="sf-input"></div>
+          </div>
+          <div class="sf-field"><label>Overtime Status</label>
+            <select name="overtime_status" class="sf-select"><option value="PENDING">Pending Confirmation (Not Assumed Free)</option><option value="VERIFIED">Verified Rate</option></select>
+          </div>
+          <label style="display:flex;gap:8px;margin-bottom:14px;">
+            <input type="checkbox" name="issue_immediately" value="1" checked>
+            <span>Issue revision immediately (creates internal review task only; allocates 0 inventory)</span>
+          </label>
+          <button type="submit" class="sf-btn sf-btn--violet">Create Quote Revision</button>
+        </form>
+      </div>
+
+      <div class="sf-panel">
+        <h2>Audit Activity Log</h2>
+        <ul style="padding-left:18px;margin:0;display:grid;gap:8px;font-size:0.88rem;">
+          {% for act in enquiry.activities.all %}
+          <li><strong>{{ act.created_at|date:"d M H:i" }} [{{ act.kind }}]</strong> ({{ act.actor }}): {{ act.summary }}</li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

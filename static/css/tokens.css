@@ -1,0 +1,59 @@
+/* Locked Electric Design System Tokens — Sunfish Boat Rides Naivasha (PRD v2.0 §3) */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('../fonts/bricolage-grotesque-600-latin.woff2') format('woff2');
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  src: url('../fonts/ibm-plex-sans-400-latin.woff2') format('woff2');
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Approved Electric Palette (LOCKED) */
+  --sf-obsidian: #131218;
+  --sf-ultraviolet: #6750E8;
+  --sf-acid-lime: #C8F04A;
+  --sf-ice-lavender: #EEF1FF;
+  --sf-white: #FFFFFF;
+  --sf-muted-ink: #515266;
+  --sf-border: #DDE1EB;
+  --sf-accessible-violet: #5138C9;
+  --sf-success: #16734B;
+  --sf-warning: #945700;
+  --sf-danger: #B42318;
+
+  /* Typography */
+  --sf-font-display: 'Bricolage Grotesque', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --sf-font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Fluid Type Scale (PRD §3) */
+  --sf-h1: clamp(2.25rem, 1.5rem + 3vw, 4.5rem);
+  --sf-h2: clamp(1.75rem, 1.35rem + 1.5vw, 2.75rem);
+  --sf-h3: clamp(1.25rem, 1.1rem + 0.45vw, 1.55rem);
+  --sf-body: clamp(1rem, 0.96rem + 0.15vw, 1.1rem);
+  --sf-meta: 0.875rem;
+
+  /* Grid, Spacing & Radii */
+  --sf-max-w: 1360px;
+  --sf-gutter: clamp(16px, 2.5vw, 32px);
+  --sf-sec-y: clamp(44px, 5vw, 84px);
+  --sf-radius-card: 16px;
+  --sf-radius-lg: 22px;
+  --sf-radius-pill: 9999px;
+  --sf-shadow-float: 0 18px 42px rgba(19, 18, 24, 0.14);
+  --sf-shadow-card: 0 4px 16px rgba(19, 18, 24, 0.05);
+
+  /* Selective Motion Tokens (PRD §3.1) */
+  --sf-dur-instant: 140ms;
+  --sf-dur-ui: 210ms;
+  --sf-dur-page: 240ms;
+  --sf-dur-reveal: 380ms;
+  --sf-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sf-reveal-y: 16px;
+}

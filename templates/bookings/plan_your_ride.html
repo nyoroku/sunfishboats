@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Plan Your Lake Naivasha Boat Ride | {{ business.public_name }}{% endblock %}
+{% block meta_description %}Optional 3-step Lake Naivasha boat trip planner. Choose your ride, party and date, then open WhatsApp directly without entering contact details—or send an optional web enquiry.{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Plan Your Ride</li></ol></nav>
+    <h1>Plan Your Lake Naivasha Boat Ride</h1>
+    <p>Optional 3-step planner. You can open direct WhatsApp at any step without entering a phone number or email—or submit an explicit web enquiry if you prefer a staff reply.</p>
+    <div style="margin-top:18px;">
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="planner_top_escape">Skip Planner — Open WhatsApp Directly &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    {% if guided_enabled %}
+    <div class="sf-panel sf-panel--lavender" style="margin-bottom:32px;"
+         x-data="{
+           step: 1,
+           expTitle: '{% if selected_experience %}{{ selected_experience.title|escapejs }}{% else %}Classic Lake Naivasha Boat Ride{% endif %}',
+           date: '',
+           adults: 2,
+           children: 0,
+           pickup: '',
+           waHref() {
+             const parts = [
+               'Hello {{ business.public_name|escapejs }}!',
+               'I would like to plan ' + this.expTitle + '.',
+               'Party: ' + this.adults + ' adult(s)' + (this.children > 0 ? ', ' + this.children + ' child(ren)' : '') + '.',
+               this.date ? ('Preferred date: ' + this.date + '.') : 'Date: flexible.',
+               this.pickup ? ('Pickup / hotel: ' + this.pickup + '.') : '',
+               'Please confirm availability, meeting point and final price.'
+             ].filter(Boolean).join(' ');
+             return 'https://wa.me/{{ business.whatsapp_digits }}?text=' + encodeURIComponent(parts);
+           }
+         }">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;">
+        <h2 style="margin:0;">Optional 3-Step Guided Plan (Zero Contact Capture)</h2>
+        <span class="sf-chip" x-text="'Step ' + step + ' of 3'">Step 1 of 3</span>
+      </div>
+
+      <div x-show="step === 1">
+        <h3>1. Choose your experience</h3>
+        <div class="sf-field">
+          <label for="gp-exp">Lake Naivasha Experience</label>
+          <select id="gp-exp" class="sf-select" x-model="expTitle">
+            {% for exp in experiences %}
+            <option value="{{ exp.title }}">{{ exp.title }} ({{ exp.duration_display }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="sf-btn sf-btn--violet" @click="step = 2">Next: Party &amp; Date &rarr;</button>
+          <a :href="waHref()" href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_guided_clicked" data-sf-loc="planner_step1">Chat on WhatsApp Now &rarr;</a>
+        </div>
+      </div>
+
+      <div x-show="step === 2" x-cloak>
+        <h3>2. Party size, flexible date &amp; pickup</h3>
+        <div class="sf-grid-3">
+          <div class="sf-field">
+            <label for="gp-adults">Adults</label>
+            <input id="gp-adults" type="number" min="1" max="50" class="sf-input" x-model.number="adults">
+          </div>
+          <div class="sf-field">
+            <label for="gp-children">Children</label>
+            <input id="gp-children" type="number" min="0" max="30" class="sf-input" x-model.number="children">
+          </div>
+          <div class="sf-field">
+            <label for="gp-date">Preferred date (optional)</label>
+            <input id="gp-date" type="date" class="sf-input" x-model="date">
+          </div>
+        </div>
+        <div class="sf-field">
+          <label for="gp-pickup">Hotel / starting point (optional)</label>
+          <input id="gp-pickup" type="text" class="sf-input" x-model="pickup" placeholder="e.g. Lake Naivasha Sopa Resort or self-drive">
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="sf-btn sf-btn--white" @click="step = 1">&larr; Back</button>
+          <button type="button" class="sf-btn sf-btn--violet" @click="step = 3">Next: Review &amp; Chat &rarr;</button>
+          <a :href="waHref()" href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_guided_clicked" data-sf-loc="planner_step2">Open WhatsApp &rarr;</a>
+        </div>
+      </div>
+
+      <div x-show="step === 3" x-cloak>
+        <h3>3. Review &amp; open WhatsApp directly</h3>
+        <div class="sf-panel" style="margin-bottom:14px;">
+          <p style="margin:0 0 6px;"><strong>Experience:</strong> <span x-text="expTitle"></span></p>
+          <p style="margin:0 0 6px;"><strong>Party:</strong> <span x-text="adults + ' adult(s)' + (children > 0 ? ', ' + children + ' child(ren)' : '')"></span></p>
+          <p style="margin:0;"><strong>Date:</strong> <span x-text="date || 'Flexible (not live availability)'"></span></p>
+        </div>
+        <p class="sf-muted" style="font-size:0.86rem;">No phone number or email is collected here. Your message opens in WhatsApp for you to review and send yourself.</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <button type="button" class="sf-btn sf-btn--white" @click="step = 2">&larr; Edit</button>
+          <a :href="waHref()" href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_guided_clicked" data-sf-loc="planner_step3">Open Pre-Filled WhatsApp &rarr;</a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="sf-panel" id="web-enquiry">
+      <h2>Or Send an Explicit Website Enquiry (For Written Staff Reply)</h2>
+      <p class="sf-muted" style="margin-bottom:18px;">Complete this optional form only if you want our team to follow up with you. Submitting records an enquiry reference (SF-XXXXX); <strong>no boat is reserved yet</strong>.</p>
+      {% include 'bookings/partials/enquiry_form.html' %}
+    </div>
+  </div>
+</section>
+{% endblock %}

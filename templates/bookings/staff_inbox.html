@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}Staff Lead Inbox | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;">
+      <div>
+        <h1>Sunfish Staff Lead Inbox</h1>
+        <p>Human-led reservations queue. Track response SLAs, B2C/B2B leads, no-hold guardrails, and failed outbox alerts.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a href="{% url 'bookings:staff_dashboard' %}" class="sf-btn sf-btn--lime">Commercial Dashboard</a>
+        <a href="/admin/bookings/enquiry/add/" class="sf-btn sf-btn--white">+ Log Phone / WA Lead</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-grid-4" style="margin-bottom:24px;">
+      <div class="sf-panel"><div class="sf-eyebrow">Total Enquiries</div><strong style="font-size:1.8rem;">{{ metrics.total_enquiries }}</strong></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Unanswered Queue</div><strong style="font-size:1.8rem;color:var(--sf-warning);">{{ metrics.unanswered_count }}</strong></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Active Issued Quotes</div><strong style="font-size:1.8rem;">{{ metrics.latest_issued_quote_count }}</strong></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Confirmed Bookings</div><strong style="font-size:1.8rem;color:var(--sf-success);">{{ metrics.confirmed_bookings_count }}</strong></div>
+    </div>
+
+    <div class="sf-table-wrap">
+      <table class="sf-table">
+        <thead>
+          <tr><th>Reference</th><th>Segment &amp; Intent</th><th>Contact</th><th>Trip &amp; Date</th><th>Stage / Awaiting</th><th>Owner</th><th>Action</th></tr>
+        </thead>
+        <tbody>
+          {% for enq in enquiries %}
+          <tr>
+            <td><strong>{{ enq.reference }}</strong><br><span class="sf-muted" style="font-size:0.8rem;">{{ enq.created_at|date:"d M H:i" }}</span></td>
+            <td><span class="sf-chip">{{ enq.get_segment_display }}</span><br><span style="font-size:0.8rem;">{% if enq.is_no_hold_locked %}<strong style="color:var(--sf-danger);">NO HOLD / QUOTE ONLY</strong>{% else %}{{ enq.get_intent_type_display }}{% endif %}</span></td>
+            <td>{{ enq.contact_name }}<br><span class="sf-muted" style="font-size:0.82rem;">{{ enq.contact_phone|default:enq.contact_email }}</span></td>
+            <td>{% if enq.experience %}{{ enq.experience.card_title }}{% else %}Custom{% endif %}<br><span class="sf-muted" style="font-size:0.82rem;">{{ enq.preferred_date|default:"Flexible" }} &middot; {{ enq.party_summary }}</span></td>
+            <td><strong>{{ enq.get_stage_display }}</strong><br><span class="sf-muted" style="font-size:0.8rem;">Owes reply: {{ enq.get_awaiting_party_display }}</span></td>
+            <td>{{ enq.assigned_to|default:"Unassigned" }}</td>
+            <td><a href="{% url 'bookings:staff_enquiry_detail' enquiry_id=enq.pk %}" class="sf-link-arrow">Open Desk &rarr;</a></td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="7">No enquiries recorded yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

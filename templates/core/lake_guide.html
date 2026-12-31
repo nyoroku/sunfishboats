@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load sunfish_media %}
+{% block title %}Lake Naivasha Travel &amp; Boat Ride Guide | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Lake Guide</li></ol></nav>
+    <h1>Lake Naivasha Practical Planning Guide</h1>
+    <p>Everything you need to plan a smooth Lake Naivasha boat outing: wildlife viewing etiquette, morning vs sunset weather, Nairobi road timing, hotel pickup checks, and separated park fees.</p>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-sec-head">
+      <h2>Essential Captain's Journal Guides</h2>
+      <a href="{% url 'editorial:journal_list' %}" class="sf-link-arrow">All articles &rarr;</a>
+    </div>
+    <div class="sf-grid-3">
+      {% for art in guides %}
+      <article class="sf-card">
+        <a href="{{ art.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
+          {% sunfish_picture art.hero_photo_key 'card_4_3' '(max-width: 640px) 92vw, 410px' %}
+        </a>
+        <div class="sf-card__body">
+          <span class="sf-chip">{{ art.get_cluster_display }}</span>
+          <h3><a href="{{ art.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ art.title }}</a></h3>
+          <p class="sf-muted" style="margin:0 0 8px;">{{ art.excerpt }}</p>
+          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read guide &rarr;</a>
+        </div>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+<div class="sf-tabular">
+  {% if evaluation.errors %}
+    <div class="sf-alert sf-alert--error">
+      {% for err in evaluation.errors %}<div>{{ err }}</div>{% endfor %}
+    </div>
+  {% else %}
+    <p class="sf-eyebrow" style="margin-bottom:6px;">Status: {{ evaluation.status }}</p>
+    {% if evaluation.lines %}
+      <ul style="list-style:none;padding:0;margin:0 0 12px;display:grid;gap:8px;">
+        {% for ln in evaluation.lines %}
+        <li style="padding:10px 12px;border:1px solid var(--sf-border);border-radius:10px;background:#fff;">
+          <div style="display:flex;justify-content:space-between;gap:8px;">
+            <strong>{{ ln.label }}</strong>
+            <strong>{{ ln.currency }} {{ ln.amount|floatformat:2 }}</strong>
+          </div>
+          <div class="sf-muted" style="font-size:0.82rem;">{{ ln.unit_basis }} &middot; Paid to: {{ ln.recipient }}</div>
+        </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if evaluation.is_complete %}
+      <div class="sf-alert sf-alert--success">
+        <strong>Estimated Total: {{ evaluation.currency }} {{ evaluation.complete_total|floatformat:2 }}</strong><br>
+        <span style="font-size:0.84rem;">Subject to staff confirmation of availability &amp; exact boarding point.</span>
+      </div>
+    {% elif evaluation.subtotals_by_currency %}
+      <div class="sf-alert sf-alert--warn">
+        <strong>Partial Estimate — Final total to be confirmed</strong><br>
+        {% for curr, amt in evaluation.subtotals_by_currency.items %}
+        <div>Known {{ curr }} subtotal: <strong>{{ curr }} {{ amt }}</strong></div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="sf-alert sf-alert--info">
+        <strong>Manual Quote Required</strong>
+        {% if evaluation.planning_boats %}<div>Planning estimate: ~{{ evaluation.planning_boats }} boat(s) (not fleet allocation).</div>{% endif %}
+      </div>
+    {% endif %}
+
+    {% for m in evaluation.missing_items %}
+      <p style="font-size:0.84rem;color:var(--sf-warning);margin:4px 0;">&bull; {{ m }}</p>
+    {% endfor %}
+    {% for w in evaluation.warnings %}
+      <p style="font-size:0.83rem;color:var(--sf-muted-ink);margin:4px 0;">&bull; {{ w }}</p>
+    {% endfor %}
+
+    {% if whatsapp_url %}
+    <div style="margin-top:12px;">
+      <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" style="width:100%;"
+         data-sf-track="whatsapp_direct_clicked" data-sf-loc="estimate_result">Confirm This Estimate on WhatsApp &rarr;</a>
+    </div>
+    {% endif %}
+  {% endif %}
+</div>

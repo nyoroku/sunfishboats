@@ -1,0 +1,13 @@
+<div class="sf-alert sf-alert--success" role="status" aria-live="polite">
+  <h3 style="margin-bottom:6px;">Enquiry received. Your reference is <strong>{{ enquiry.reference }}</strong>.</h3>
+  <p style="margin:0 0 10px;">Our team will check availability, weather, departure point, and final pricing. <strong>No boat is reserved yet.</strong></p>
+  <p style="margin:0 0 14px;font-size:0.88rem;">
+    Request mode: <strong>{{ enquiry.get_intent_type_display }}</strong> &middot;
+    Party: {{ enquiry.party_summary }}
+    {% if enquiry.preferred_date %} &middot; Preferred date: {{ enquiry.preferred_date }}{% endif %}
+  </p>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    <a href="{{ whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="enquiry_receipt">Continue on WhatsApp with Ref {{ enquiry.reference }} &rarr;</a>
+    <a href="{{ business.tel_url }}" class="sf-btn sf-btn--white">Call {{ business.phone_display }}</a>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}Crescent Island Boat Ride and Walking Safari Guide | {{ business.public_name }}{% endblock %}
+{% block meta_description %}Compare Crescent Island return boat transfers, combined scenic wildlife cruises and private boat charters on Lake Naivasha with separate sanctuary admission guidance.{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Crescent Island</li></ol></nav>
+    <h1>Crescent Island Boat Ride &amp; Walking Safari Hub</h1>
+    <p>Understand the exact difference between a scenic cruise only, a direct return boat transfer, and a combined Lake Naivasha wildlife safari + Crescent Island Game Sanctuary walk—with separate admission, waiting limits, and overtime rules disclosed upfront.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+      <a href="{{ island_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="crescent_hub">Ask About Crescent Island on WhatsApp &rarr;</a>
+      <a href="{% url 'core:prices' %}#trip-estimator" class="sf-btn sf-btn--ghost-dark">Estimate Total Trip Cost</a>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <h2>Compare Private Lake &amp; Crescent Island Options</h2>
+    <p class="sf-muted" style="margin-bottom:22px;">Sunfish Boat Rides Naivasha operates the boat crossing and scenic lake cruise independently; Crescent Island Game Sanctuary manages island landing, admission fees, and sanctuary walking rules.</p>
+    <div class="sf-table-wrap">
+      <table class="sf-table">
+        <thead>
+          <tr>
+            <th>Package Scope</th>
+            <th>Boating vs Walk/Wait</th>
+            <th>Elapsed Trip Time</th>
+            <th>Same-Jetty Return</th>
+            <th>Overtime &amp; Sanctuary Entry</th>
+            <th>Explore</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exp in comparison_experiences %}
+          {% with opt=exp.options.first %}
+          <tr>
+            <td><strong>{{ exp.title }}</strong><br><span class="sf-muted" style="font-size:0.86rem;">{{ opt.name }} ({{ opt.get_mode_display }}, up to {{ opt.max_guests }} riders)</span></td>
+            <td>{{ opt.boating_minutes }} min boating{% if opt.walking_minutes %} + {{ opt.walking_minutes }} min walk/wait{% endif %}</td>
+            <td>~{{ opt.expected_elapsed_minutes }} min (excl. road transport)</td>
+            <td>{% if opt.boarding_return_same_jetty %}Yes (same jetty){% else %}By arrangement{% endif %}</td>
+            <td>Overtime: {{ opt.overtime_display }}<br>Sanctuary fee: {% if opt.sanctuary_landing_included %}Separate at gate{% else %}Not required{% endif %}</td>
+            <td><a href="{{ exp.get_absolute_url }}" class="sf-link-arrow">View &rarr;</a></td>
+          </tr>
+          {% endwith %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section sf-section--lavender">
+  <div class="sf-container">
+    <h2>Sanctuary Admission &amp; Timing Notes</h2>
+    <div class="sf-grid-2">
+      <div class="sf-panel">
+        <h3>Key Logistics</h3>
+        <ul>
+          <li><strong>No automatic affiliation claim:</strong> Combining a lake cruise with landing at Crescent Island does not mean Sunfish is the sanctuary authority.</li>
+          <li><strong>Walking guide:</strong> Arranged through the official sanctuary on arrival unless explicitly stated in writing.</li>
+          <li><strong>Safe return cutoffs:</strong> Plan arrival well before late-afternoon last-entry and return-boarding deadlines so wind and dusk never cut your walk short.</li>
+        </ul>
+      </div>
+      <div class="sf-panel">
+        <h3>FAQs</h3>
+        {% for faq in island_faqs %}
+        <details class="sf-faq-item">
+          <summary>{{ faq.question }}</summary>
+          <div class="sf-faq-item__body">{{ faq.answer }}</div>
+        </details>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}Commercial Operations Dashboard | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'bookings:staff_inbox' %}">Staff Inbox</a> /</li><li>Dashboard</li></ol></nav>
+    <h1>Commercial &amp; Response Dashboard</h1>
+    <p>Strictly separates clicks, qualified enquiries, active operator pipeline (latest quote only; excludes third-party fees), confirmed bookings, and verified settled revenue.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container">
+    <div class="sf-grid-4" style="margin-bottom:24px;">
+      <div class="sf-panel"><div class="sf-eyebrow">Enquiries (Verified)</div><strong style="font-size:1.8rem;">{{ metrics.total_enquiries }}</strong></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Operator Pipeline (Latest Quotes)</div><strong style="font-size:1.25rem;">{{ metrics.operator_pipeline_by_currency|default:"None" }}</strong></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Confirmed Bookings</div><strong style="font-size:1.8rem;color:var(--sf-success);">{{ metrics.confirmed_bookings_count }}</strong><div class="sf-muted">{{ metrics.confirmed_operator_value_by_currency }}</div></div>
+      <div class="sf-panel"><div class="sf-eyebrow">Settled Operator Revenue</div><strong style="font-size:1.25rem;">{{ metrics.settled_revenue_by_currency|default:"None" }}</strong></div>
+    </div>
+    <div class="sf-grid-2">
+      <div class="sf-panel">
+        <h3>Response SLA &amp; Outbox Reliability</h3>
+        <p><strong>Median first meaningful human reply:</strong> {{ metrics.median_first_reply_minutes|default:"N/A" }} min</p>
+        <p><strong>p90 first meaningful human reply:</strong> {{ metrics.p90_first_reply_minutes|default:"N/A" }} min</p>
+        <p><strong>Dead-letter notification alerts:</strong> {{ metrics.dead_letter_alerts }}</p>
+      </div>
+      <div class="sf-panel">
+        <h3>Third-Party Context &amp; Attribution</h3>
+        <p><strong>Third-party fees (excluded from operator revenue/pipeline):</strong> {{ metrics.third_party_fee_context_by_currency|default:"None" }}</p>
+        <p><strong>Segment split:</strong> {{ metrics.by_segment }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

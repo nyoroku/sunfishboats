@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}About {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">About</li></ol></nav>
+    <h1>About {{ business.public_name }}</h1>
+    <p>An independent specialist Lake Naivasha boat-ride operator focused on safe local navigation, honest pricing, respectful wildlife viewing, and human-led reservations.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container sf-grid-2">
+    <div class="sf-panel">
+      <h2>How We Operate</h2>
+      <p>Every ride with <strong>{{ business.public_name }}</strong> starts with clear communication: whether you want a 1-hour classic lake safari, a Crescent Island walking transfer, a sunrise photography outing, or a travel agency group charter, we confirm duration, capacity, weather readiness, meeting point, and exact operator vs third-party fees before you board.</p>
+      <ul>
+        <li>Fitted marine life jackets for adults and children on every boat.</li>
+        <li>Responsible wildlife distances—never crowding hippos or nesting waterbirds.</li>
+        <li>Direct WhatsApp reservations with real human confirmation—no automated fake bookings.</li>
+      </ul>
+    </div>
+    <div class="sf-panel sf-panel--lavender">
+      <h2>Meet Captains Peter &amp; James</h2>
+      {% for cap in captains %}
+      <div style="margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--sf-border);">
+        <h3 style="margin-bottom:4px;"><a href="{{ cap.get_absolute_url }}">{{ cap.public_name }}</a></h3>
+        <p class="sf-muted" style="margin:0 0 6px;">{{ cap.role_title }} &middot; Languages: {{ cap.languages }}</p>
+        <p style="margin:0;font-size:0.93rem;">{{ cap.bio }}</p>
+      </div>
+      {% endfor %}
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="about">Chat with our team &rarr;</a>
+    </div>
+  </div>
+</section>
+{% endblock %}

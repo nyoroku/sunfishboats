@@ -1,0 +1,41 @@
+{% load sunfish_media %}
+<div class="sf-grid-3">
+  {% for exp in experiences %}
+  {% with tariff=exp.starting_public_tariff %}
+  <article class="sf-card">
+    <a href="{{ exp.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
+      {% sunfish_picture exp.hero_photo_key 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 410px' %}
+    </a>
+    <div class="sf-card__body">
+      <div class="sf-card__meta">
+        <span class="sf-chip">{{ exp.get_category_display }}</span>
+        <span>{{ exp.duration_display }}</span>
+        <span>{{ exp.capacity_display }}</span>
+      </div>
+      <h3><a href="{{ exp.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ exp.title }}</a></h3>
+      <p class="sf-muted" style="margin:0;">{{ exp.summary }}</p>
+      <div class="sf-card__price">
+        <div class="sf-tabular">
+          {% if tariff %}
+          <strong>{{ tariff.currency }} {{ tariff.amount|floatformat:0 }}</strong>
+          <span class="sf-muted" style="font-size:0.82rem;display:block;">{{ tariff.option.unit_label }}</span>
+          {% else %}
+          <strong>Request a quote</strong>
+          {% endif %}
+        </div>
+        <a href="{{ exp.get_absolute_url }}" class="sf-link-arrow">View experience &rarr;</a>
+      </div>
+    </div>
+  </article>
+  {% endwith %}
+  {% empty %}
+  <div class="sf-panel" style="grid-column:1 / -1;">
+    <h3>No experiences match those filters</h3>
+    <p class="sf-muted">Try resetting filters or message our team directly on WhatsApp for a tailored Lake Naivasha boat charter.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--white">Reset filters</a>
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">Ask on WhatsApp &rarr;</a>
+    </div>
+  </div>
+  {% endfor %}
+</div>

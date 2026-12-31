@@ -1,0 +1,154 @@
+{% extends 'base.html' %}
+{% block title %}Lake Naivasha Boat Ride Prices &amp; Trip Estimator | {{ business.public_name }}{% endblock %}
+{% block meta_description %}Compare Lake Naivasha boat ride prices per boat and per person, separate Crescent Island admission fees, and run an instant server-calculated estimate.{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Prices &amp; Estimator</li></ol></nav>
+    <h1>Transparent Lake Naivasha boat ride prices</h1>
+    <p>Compare whole-boat private charters vs shared per-person options side by side. Third-party sanctuary and park admission fees are always itemized separately by currency and payee.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:20px;">
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="prices_hero">Confirm Price on WhatsApp &rarr;</a>
+      <a href="#trip-estimator" class="sf-btn sf-btn--ghost-dark">Jump to Trip Estimator</a>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <h2>Boat Ride Rates Overview</h2>
+    <p class="sf-muted" style="margin-bottom:20px;">All estimates require confirmation of availability, exact jetty, and applicable external fees before booking. Per-boat rates cover the full vessel up to the approved rider limit.</p>
+    <div class="sf-table-wrap">
+      <table class="sf-table sf-tabular">
+        <thead>
+          <tr>
+            <th>Experience</th>
+            <th>Option &amp; Format</th>
+            <th>Duration</th>
+            <th>Party Limit</th>
+            <th>Price Basis</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for exp in experiences %}
+            {% for opt in exp.options.all %}
+            {% if opt.is_active %}
+            <tr>
+              <td><a href="{{ exp.get_absolute_url }}"><strong>{{ exp.title }}</strong></a></td>
+              <td>{{ opt.name }} <span class="sf-chip">{{ opt.get_mode_display }}</span></td>
+              <td>{{ opt.boating_minutes }}m boating{% if opt.walking_minutes %} + {{ opt.walking_minutes }}m walk/wait{% endif %}</td>
+              <td>{{ opt.min_guests }}–{{ opt.max_guests }} riders{% if opt.equipment_max_guests %} (max {{ opt.equipment_max_guests }} w/ gear){% endif %}</td>
+              <td>
+                {% with t=opt.tariffs.first %}
+                {% if t and t.approval_status == 'APPROVED' and t.channel == 'PUBLIC_RETAIL' and not opt.quote_only %}
+                  <strong>{{ t.currency }} {{ t.amount|floatformat:0 }}</strong> {{ opt.unit_label }}
+                {% else %}
+                  <strong>Request a quote</strong>
+                {% endif %}
+                {% endwith %}
+              </td>
+              <td><a href="{{ exp.get_absolute_url }}" class="sf-link-arrow">Details &rarr;</a></td>
+            </tr>
+            {% endif %}
+            {% endfor %}
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{# Interactive Server-Side Trip Estimator (POST /estimate/ via HTMX + native POST fallback) #}
+<section class="sf-section sf-section--lavender" id="trip-estimator" aria-labelledby="estimator-heading">
+  <div class="sf-container">
+    <h2 id="estimator-heading">Live Server-Calculated Trip Estimator</h2>
+    <p class="sf-muted" style="margin-bottom:24px;">All totals are computed server-side in decimal money. Mixed KES and USD charges are shown separately and never added together.</p>
+
+    <div class="sf-grid-2" style="align-items:start;">
+      <form method="post" action="{% url 'pricing:estimate' %}"
+            hx-post="{% url 'pricing:estimate' %}"
+            hx-target="#estimate-output"
+            hx-swap="innerHTML"
+            hx-sync="this:replace"
+            class="sf-panel">
+        {% csrf_token %}
+        <div class="sf-field">
+          <label for="est-exp">Experience</label>
+          <select id="est-exp" name="experience" class="sf-select" required>
+            {% for exp in experiences %}
+            <option value="{{ exp.slug }}">{{ exp.title }} ({{ exp.duration_display }})</option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="sf-grid-2">
+          <div class="sf-field">
+            <label for="est-adults">Adults</label>
+            <input id="est-adults" type="number" name="adults" value="2" min="1" max="50" class="sf-input">
+          </div>
+          <div class="sf-field">
+            <label for="est-children">Children</label>
+            <input id="est-children" type="number" name="children" value="0" min="0" max="30" class="sf-input">
+          </div>
+        </div>
+        <div class="sf-grid-2">
+          <div class="sf-field">
+            <label for="est-visitor">Visitor category (for attraction fees)</label>
+            <select id="est-visitor" name="visitor_category" class="sf-select">
+              <option value="CITIZEN">Kenyan Citizen</option>
+              <option value="RESIDENT">Kenya Resident</option>
+              <option value="NON_RESIDENT">Non-Resident / International</option>
+            </select>
+          </div>
+          <div class="sf-field">
+            <label for="est-date">Preferred date (Africa/Nairobi)</label>
+            <input id="est-date" type="date" name="service_date" class="sf-input">
+          </div>
+        </div>
+        <div class="sf-field">
+          <label for="est-pickup">Hotel pickup / boarding (optional)</label>
+          <select id="est-pickup" name="pickup" class="sf-select">
+            <option value="">Meet at approved launch point</option>
+            {% for p in pickups %}
+            <option value="{{ p.slug }}">{{ p.name }} — {{ p.get_status_display }}</option>
+            {% endfor %}
+          </select>
+        </div>
+        <button type="submit" class="sf-btn sf-btn--violet" style="width:100%;">Calculate Server Estimate &rarr;</button>
+      </form>
+
+      <div id="estimate-output" class="sf-panel" aria-live="polite">
+        <h3>Your Transparent Breakdown</h3>
+        <p class="sf-muted">Select your experience and party details, then click <strong>Calculate Server Estimate</strong> to see operator vs third-party subtotals.</p>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="estimator_default">Or ask directly on WhatsApp &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container">
+    <h2>Separate Third-Party Attraction Fees</h2>
+    <p class="sf-muted" style="margin-bottom:18px;">Paid directly to the sanctuary or conservation authority—never silently bundled into boat fares.</p>
+    <div class="sf-table-wrap">
+      <table class="sf-table sf-tabular">
+        <thead>
+          <tr><th>Provider &amp; Service</th><th>Visitor Category</th><th>Adult</th><th>Child</th><th>Verified</th></tr>
+        </thead>
+        <tbody>
+          {% for fee in external_fees %}
+          <tr>
+            <td><strong>{{ fee.provider_name }}</strong><br><span class="sf-muted" style="font-size:0.85rem;">{{ fee.service_name }}</span></td>
+            <td>{{ fee.get_visitor_category_display }}</td>
+            <td>{{ fee.currency }} {{ fee.adult_amount|floatformat:0 }}</td>
+            <td>{% if fee.child_amount is not None %}{{ fee.currency }} {{ fee.child_amount|floatformat:0 }}{% else %}Confirm{% endif %}</td>
+            <td>{{ fee.last_verified_at|default:"Pending" }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

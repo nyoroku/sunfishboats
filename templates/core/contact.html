@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}Contact &amp; Launch Directions | {{ business.public_name }}{% endblock %}
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Contact</li></ol></nav>
+    <h1>Contact {{ business.public_name }}</h1>
+    <p>The fastest way to check availability or ask a question is direct WhatsApp or phone. Prefer a written reply? Send an optional web enquiry below.</p>
+  </div>
+</section>
+<section class="sf-section">
+  <div class="sf-container sf-grid-2" style="align-items:start;">
+    <div class="sf-panel sf-panel--lavender">
+      <h2>Direct Reservations</h2>
+      <p><strong>WhatsApp &amp; Phone:</strong> <a href="{{ business.tel_url }}" data-sf-track="phone_clicked" data-sf-loc="contact">{{ business.phone_display }}</a></p>
+      <p><strong>Operating Hours:</strong> {{ business.departure_hours|default:"Daily daylight departures (EAT)" }}</p>
+      {% if primary_launch %}
+      <p><strong>Launch &amp; Directions:</strong> {{ primary_launch.name }}<br><span class="sf-muted">{{ primary_launch.directions_summary }}</span></p>
+      {% if primary_launch.maps_url %}
+      <p><a href="{{ primary_launch.maps_url }}" target="_blank" rel="noopener" class="sf-link-arrow">Open Lake Naivasha Directions in Maps &rarr;</a></p>
+      {% endif %}
+      {% endif %}
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:18px;">
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="contact_direct">Chat on WhatsApp Now &rarr;</a>
+        <a href="{{ business.tel_url }}" class="sf-btn sf-btn--white" data-sf-track="phone_clicked" data-sf-loc="contact_call">Call {{ business.phone_display }}</a>
+      </div>
+      {% if features.B2B_AGENCY_PAGE %}
+      <hr style="margin:24px 0;border:0;border-top:1px solid var(--sf-border);">
+      <p style="margin:0;"><strong>Travel agency or tour operator?</strong> <a href="{% url 'partners:agency_landing' %}">Visit Travel Agency Partnerships &rarr;</a></p>
+      {% endif %}
+    </div>
+
+    <div class="sf-panel">
+      <h2>Optional Web Enquiry</h2>
+      <p class="sf-muted" style="margin-bottom:16px;">Only fill out this form if you would like our team to reply to you. Submitting creates an enquiry reference—no boat is reserved until confirmed.</p>
+      {% include 'bookings/partials/enquiry_form.html' %}
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,1882 @@
+{
+  "shoreline": {
+    "alt": "Golden evening light over water and acacia trees on the lake shore",
+    "source_sha256": "f5e2336e1c3f591b06f15633095704c7eb1fdf653d93c677cbbb401d4425239a",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "hero_desktop": {
+        "avif": [
+          {
+            "file": "shoreline-hero_desktop-960w.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 53685
+          },
+          {
+            "file": "shoreline-hero_desktop-1280w.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 82907
+          },
+          {
+            "file": "shoreline-hero_desktop-1600w.avif",
+            "width": 1600,
+            "height": 900,
+            "bytes": 118072
+          }
+        ],
+        "webp": [
+          {
+            "file": "shoreline-hero_desktop-960w.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 75370
+          },
+          {
+            "file": "shoreline-hero_desktop-1280w.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 119226
+          },
+          {
+            "file": "shoreline-hero_desktop-1600w.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 170874
+          }
+        ]
+      },
+      "hero_mobile": {
+        "avif": [
+          {
+            "file": "shoreline-hero_mobile-360w.avif",
+            "width": 360,
+            "height": 450,
+            "bytes": 20507
+          },
+          {
+            "file": "shoreline-hero_mobile-480w.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 33342
+          },
+          {
+            "file": "shoreline-hero_mobile-640w.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 54147
+          }
+        ],
+        "webp": [
+          {
+            "file": "shoreline-hero_mobile-360w.webp",
+            "width": 360,
+            "height": 450,
+            "bytes": 29368
+          },
+          {
+            "file": "shoreline-hero_mobile-480w.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 49078
+          },
+          {
+            "file": "shoreline-hero_mobile-640w.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 77014
+          }
+        ]
+      },
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "shoreline-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 8856
+          },
+          {
+            "file": "shoreline-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 18861
+          },
+          {
+            "file": "shoreline-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 31689
+          },
+          {
+            "file": "shoreline-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 47184
+          }
+        ],
+        "webp": [
+          {
+            "file": "shoreline-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 12884
+          },
+          {
+            "file": "shoreline-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 27902
+          },
+          {
+            "file": "shoreline-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 45792
+          },
+          {
+            "file": "shoreline-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 67732
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "shoreline-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 16506
+          },
+          {
+            "file": "shoreline-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 37873
+          },
+          {
+            "file": "shoreline-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 62405
+          }
+        ],
+        "webp": [
+          {
+            "file": "shoreline-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 23824
+          },
+          {
+            "file": "shoreline-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 55246
+          },
+          {
+            "file": "shoreline-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 90908
+          }
+        ]
+      }
+    }
+  },
+  "hippos": {
+    "alt": "Hippos resting together on the lake shoreline",
+    "source_sha256": "cc58d58c975f02919936b60915e70130f63b22a3a3c7ab6dc11d90861a8eb1af",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "hero_desktop": {
+        "avif": [
+          {
+            "file": "hippos-hero_desktop-960w.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 71040
+          },
+          {
+            "file": "hippos-hero_desktop-1280w.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 101533
+          },
+          {
+            "file": "hippos-hero_desktop-1600w.avif",
+            "width": 1600,
+            "height": 900,
+            "bytes": 137291
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-hero_desktop-960w.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 95768
+          },
+          {
+            "file": "hippos-hero_desktop-1280w.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 141852
+          },
+          {
+            "file": "hippos-hero_desktop-1600w.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 196324
+          }
+        ]
+      },
+      "hero_mobile": {
+        "avif": [
+          {
+            "file": "hippos-hero_mobile-360w.avif",
+            "width": 360,
+            "height": 450,
+            "bytes": 25820
+          },
+          {
+            "file": "hippos-hero_mobile-480w.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 38603
+          },
+          {
+            "file": "hippos-hero_mobile-640w.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 57583
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-hero_mobile-360w.webp",
+            "width": 360,
+            "height": 450,
+            "bytes": 34678
+          },
+          {
+            "file": "hippos-hero_mobile-480w.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 53440
+          },
+          {
+            "file": "hippos-hero_mobile-640w.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 79882
+          }
+        ]
+      },
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "hippos-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 15024
+          },
+          {
+            "file": "hippos-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 29612
+          },
+          {
+            "file": "hippos-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 46306
+          },
+          {
+            "file": "hippos-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 64957
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 19216
+          },
+          {
+            "file": "hippos-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 39648
+          },
+          {
+            "file": "hippos-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 63672
+          },
+          {
+            "file": "hippos-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 87646
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "hippos-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 27163
+          },
+          {
+            "file": "hippos-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 55835
+          },
+          {
+            "file": "hippos-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 84059
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 35004
+          },
+          {
+            "file": "hippos-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 74484
+          },
+          {
+            "file": "hippos-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 115006
+          }
+        ]
+      }
+    }
+  },
+  "zebras": {
+    "alt": "Three zebras grazing in lakeside grassland",
+    "source_sha256": "0935f2f4a30cb0a5e040e1175c511436ab71269b718daecb8b23c22529c64bd0",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "hero_desktop": {
+        "avif": [
+          {
+            "file": "zebras-hero_desktop-960w.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 51094
+          },
+          {
+            "file": "zebras-hero_desktop-1280w.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 69446
+          },
+          {
+            "file": "zebras-hero_desktop-1600w.avif",
+            "width": 1600,
+            "height": 900,
+            "bytes": 90869
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebras-hero_desktop-960w.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 72778
+          },
+          {
+            "file": "zebras-hero_desktop-1280w.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 102136
+          },
+          {
+            "file": "zebras-hero_desktop-1600w.webp",
+            "width": 1600,
+            "height": 900,
+            "bytes": 135110
+          }
+        ]
+      },
+      "hero_mobile": {
+        "avif": [
+          {
+            "file": "zebras-hero_mobile-360w.avif",
+            "width": 360,
+            "height": 450,
+            "bytes": 21630
+          },
+          {
+            "file": "zebras-hero_mobile-480w.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 31388
+          },
+          {
+            "file": "zebras-hero_mobile-640w.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 45097
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebras-hero_mobile-360w.webp",
+            "width": 360,
+            "height": 450,
+            "bytes": 29862
+          },
+          {
+            "file": "zebras-hero_mobile-480w.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 44542
+          },
+          {
+            "file": "zebras-hero_mobile-640w.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 63852
+          }
+        ]
+      },
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "zebras-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 14660
+          },
+          {
+            "file": "zebras-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 26204
+          },
+          {
+            "file": "zebras-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 38924
+          },
+          {
+            "file": "zebras-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 52235
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebras-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 19312
+          },
+          {
+            "file": "zebras-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 36412
+          },
+          {
+            "file": "zebras-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 53744
+          },
+          {
+            "file": "zebras-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 73512
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "zebras-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 23159
+          },
+          {
+            "file": "zebras-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 43197
+          },
+          {
+            "file": "zebras-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 63422
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebras-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 31628
+          },
+          {
+            "file": "zebras-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 61062
+          },
+          {
+            "file": "zebras-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 89414
+          }
+        ]
+      }
+    }
+  },
+  "sunset": {
+    "alt": "Boat passengers in life jackets silhouetted against a golden sunset",
+    "source_sha256": "094d4877accf4e303bf7fdc13319789d0e320b5ac17110c78897dc88fcf74391",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "sunset-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 10337
+          },
+          {
+            "file": "sunset-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 19164
+          },
+          {
+            "file": "sunset-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 28386
+          },
+          {
+            "file": "sunset-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 37597
+          }
+        ],
+        "webp": [
+          {
+            "file": "sunset-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 13872
+          },
+          {
+            "file": "sunset-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 26474
+          },
+          {
+            "file": "sunset-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 39118
+          },
+          {
+            "file": "sunset-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 53192
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "sunset-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 16080
+          },
+          {
+            "file": "sunset-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 29843
+          },
+          {
+            "file": "sunset-editorial_16_10-841w.avif",
+            "width": 841,
+            "height": 526,
+            "bytes": 34374
+          }
+        ],
+        "webp": [
+          {
+            "file": "sunset-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 21658
+          },
+          {
+            "file": "sunset-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 41122
+          },
+          {
+            "file": "sunset-editorial_16_10-841w.webp",
+            "width": 841,
+            "height": 526,
+            "bytes": 46266
+          }
+        ]
+      }
+    }
+  },
+  "jetty": {
+    "alt": "Visitors walking toward boats at a Lake Naivasha landing",
+    "source_sha256": "c45755bff2a1f2910e0563b64ab7e9e0dc58a21a3ccdcb8cf3f841a0bf3f7622",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "hero_desktop": {
+        "avif": [
+          {
+            "file": "jetty-hero_desktop-960w.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 49007
+          },
+          {
+            "file": "jetty-hero_desktop-1280w.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 66987
+          }
+        ],
+        "webp": [
+          {
+            "file": "jetty-hero_desktop-960w.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 63816
+          },
+          {
+            "file": "jetty-hero_desktop-1280w.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 83844
+          }
+        ]
+      },
+      "hero_mobile": {
+        "avif": [
+          {
+            "file": "jetty-hero_mobile-360w.avif",
+            "width": 360,
+            "height": 450,
+            "bytes": 19384
+          },
+          {
+            "file": "jetty-hero_mobile-480w.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 26459
+          },
+          {
+            "file": "jetty-hero_mobile-640w.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 35359
+          }
+        ],
+        "webp": [
+          {
+            "file": "jetty-hero_mobile-360w.webp",
+            "width": 360,
+            "height": 450,
+            "bytes": 24066
+          },
+          {
+            "file": "jetty-hero_mobile-480w.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 33526
+          },
+          {
+            "file": "jetty-hero_mobile-640w.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 46560
+          }
+        ]
+      },
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "jetty-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 14208
+          },
+          {
+            "file": "jetty-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 24395
+          },
+          {
+            "file": "jetty-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 34233
+          },
+          {
+            "file": "jetty-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 43609
+          }
+        ],
+        "webp": [
+          {
+            "file": "jetty-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 16662
+          },
+          {
+            "file": "jetty-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 29674
+          },
+          {
+            "file": "jetty-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 43534
+          },
+          {
+            "file": "jetty-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 56558
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "jetty-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 22985
+          },
+          {
+            "file": "jetty-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 40340
+          },
+          {
+            "file": "jetty-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 54514
+          }
+        ],
+        "webp": [
+          {
+            "file": "jetty-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 27914
+          },
+          {
+            "file": "jetty-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 51330
+          },
+          {
+            "file": "jetty-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 72580
+          }
+        ]
+      }
+    }
+  },
+  "fish-eagles": {
+    "alt": "Two African fish eagles perched on a branch above the lake",
+    "source_sha256": "101cb1c2a32519c9d48fce651c7313a1979cd2fdc2dcb742c2dec8d10459c230",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "fish-eagles-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 9591
+          },
+          {
+            "file": "fish-eagles-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 15428
+          },
+          {
+            "file": "fish-eagles-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 21140
+          }
+        ],
+        "webp": [
+          {
+            "file": "fish-eagles-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 13076
+          },
+          {
+            "file": "fish-eagles-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 21624
+          },
+          {
+            "file": "fish-eagles-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 29482
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "fish-eagles-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 14215
+          },
+          {
+            "file": "fish-eagles-editorial_16_10-720w.avif",
+            "width": 720,
+            "height": 450,
+            "bytes": 23168
+          }
+        ],
+        "webp": [
+          {
+            "file": "fish-eagles-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 20110
+          },
+          {
+            "file": "fish-eagles-editorial_16_10-720w.webp",
+            "width": 720,
+            "height": 450,
+            "bytes": 33832
+          }
+        ]
+      }
+    }
+  },
+  "fish-eagle-flight": {
+    "alt": "African fish eagle flying low above the water",
+    "source_sha256": "77db0497dd9442253f58dd9dcfa74992938f30b0cc7e465d3042cc6238e0b9a3",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "fish-eagle-flight-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 4272
+          },
+          {
+            "file": "fish-eagle-flight-card_4_3-421w.avif",
+            "width": 421,
+            "height": 316,
+            "bytes": 5814
+          }
+        ],
+        "webp": [
+          {
+            "file": "fish-eagle-flight-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 5260
+          },
+          {
+            "file": "fish-eagle-flight-card_4_3-421w.webp",
+            "width": 421,
+            "height": 316,
+            "bytes": 7576
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "fish-eagle-flight-editorial_16_10-474w.avif",
+            "width": 474,
+            "height": 296,
+            "bytes": 5862
+          }
+        ],
+        "webp": [
+          {
+            "file": "fish-eagle-flight-editorial_16_10-474w.webp",
+            "width": 474,
+            "height": 296,
+            "bytes": 7746
+          }
+        ]
+      }
+    }
+  },
+  "pelican": {
+    "alt": "A pelican floating on blue water beside the Naivasha shoreline",
+    "source_sha256": "ea24bcc7e432e4492514d45878d7175a6c60161899196e7b88349fc422daf9ac",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "pelican-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 12985
+          },
+          {
+            "file": "pelican-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 22767
+          },
+          {
+            "file": "pelican-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 32911
+          },
+          {
+            "file": "pelican-card_4_3-764w.avif",
+            "width": 764,
+            "height": 573,
+            "bytes": 45850
+          }
+        ],
+        "webp": [
+          {
+            "file": "pelican-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 18986
+          },
+          {
+            "file": "pelican-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 35642
+          },
+          {
+            "file": "pelican-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 52282
+          },
+          {
+            "file": "pelican-card_4_3-764w.webp",
+            "width": 764,
+            "height": 573,
+            "bytes": 66454
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "pelican-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 19506
+          },
+          {
+            "file": "pelican-editorial_16_10-764w.avif",
+            "width": 764,
+            "height": 478,
+            "bytes": 36121
+          }
+        ],
+        "webp": [
+          {
+            "file": "pelican-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 29618
+          },
+          {
+            "file": "pelican-editorial_16_10-764w.webp",
+            "width": 764,
+            "height": 478,
+            "bytes": 54774
+          }
+        ]
+      }
+    }
+  },
+  "giraffes": {
+    "alt": "Giraffes browsing among green acacia branches",
+    "source_sha256": "7d0a61b488ef923f4d10c4513cca2327b2591488739cfea4818cc379abe9e9b4",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "giraffes-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 22579
+          },
+          {
+            "file": "giraffes-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 43519
+          },
+          {
+            "file": "giraffes-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 63606
+          },
+          {
+            "file": "giraffes-card_4_3-720w.avif",
+            "width": 720,
+            "height": 540,
+            "bytes": 78563
+          }
+        ],
+        "webp": [
+          {
+            "file": "giraffes-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 26228
+          },
+          {
+            "file": "giraffes-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 52564
+          },
+          {
+            "file": "giraffes-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 81082
+          },
+          {
+            "file": "giraffes-card_4_3-720w.webp",
+            "width": 720,
+            "height": 540,
+            "bytes": 97282
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "giraffes-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 36938
+          },
+          {
+            "file": "giraffes-editorial_16_10-720w.avif",
+            "width": 720,
+            "height": 450,
+            "bytes": 61551
+          }
+        ],
+        "webp": [
+          {
+            "file": "giraffes-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 44476
+          },
+          {
+            "file": "giraffes-editorial_16_10-720w.webp",
+            "width": 720,
+            "height": 450,
+            "bytes": 79196
+          }
+        ]
+      }
+    }
+  },
+  "waterbuck": {
+    "alt": "Two young waterbuck resting on green grass",
+    "source_sha256": "c0979defa96dc4c337c0b842542d1ac6075caf2b34ab808b9f4ddca0fbc0bac7",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "waterbuck-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 17562
+          },
+          {
+            "file": "waterbuck-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 36020
+          },
+          {
+            "file": "waterbuck-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 60727
+          },
+          {
+            "file": "waterbuck-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 91280
+          }
+        ],
+        "webp": [
+          {
+            "file": "waterbuck-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 22168
+          },
+          {
+            "file": "waterbuck-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 47100
+          },
+          {
+            "file": "waterbuck-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 78292
+          },
+          {
+            "file": "waterbuck-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 118546
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "waterbuck-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 29452
+          },
+          {
+            "file": "waterbuck-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 66641
+          },
+          {
+            "file": "waterbuck-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 110429
+          }
+        ],
+        "webp": [
+          {
+            "file": "waterbuck-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 37978
+          },
+          {
+            "file": "waterbuck-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 87760
+          },
+          {
+            "file": "waterbuck-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 146922
+          }
+        ]
+      }
+    }
+  },
+  "wildebeest": {
+    "alt": "Wildebeest grazing in open grassland",
+    "source_sha256": "9f80d5555848728b42448bcf00655d1c500104934ddc4c64d584f8adfbb242e3",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "wildebeest-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 7062
+          },
+          {
+            "file": "wildebeest-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 11105
+          },
+          {
+            "file": "wildebeest-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 15516
+          }
+        ],
+        "webp": [
+          {
+            "file": "wildebeest-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 9412
+          },
+          {
+            "file": "wildebeest-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 15318
+          },
+          {
+            "file": "wildebeest-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 20096
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "wildebeest-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 10467
+          },
+          {
+            "file": "wildebeest-editorial_16_10-720w.avif",
+            "width": 720,
+            "height": 450,
+            "bytes": 16179
+          }
+        ],
+        "webp": [
+          {
+            "file": "wildebeest-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 14232
+          },
+          {
+            "file": "wildebeest-editorial_16_10-720w.webp",
+            "width": 720,
+            "height": 450,
+            "bytes": 23404
+          }
+        ]
+      }
+    }
+  },
+  "hippo-calf": {
+    "alt": "A young hippo beside resting adults on the shoreline",
+    "source_sha256": "2596c8a489e5aebc65c5cb27758f321072c71720460c688af92f8e6dba4341ec",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "hero_desktop": {
+        "avif": [
+          {
+            "file": "hippo-calf-hero_desktop-960w.avif",
+            "width": 960,
+            "height": 540,
+            "bytes": 23782
+          },
+          {
+            "file": "hippo-calf-hero_desktop-1280w.avif",
+            "width": 1280,
+            "height": 720,
+            "bytes": 32332
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-calf-hero_desktop-960w.webp",
+            "width": 960,
+            "height": 540,
+            "bytes": 35946
+          },
+          {
+            "file": "hippo-calf-hero_desktop-1280w.webp",
+            "width": 1280,
+            "height": 720,
+            "bytes": 51308
+          }
+        ]
+      },
+      "hero_mobile": {
+        "avif": [
+          {
+            "file": "hippo-calf-hero_mobile-360w.avif",
+            "width": 360,
+            "height": 450,
+            "bytes": 9443
+          },
+          {
+            "file": "hippo-calf-hero_mobile-480w.avif",
+            "width": 480,
+            "height": 600,
+            "bytes": 12574
+          },
+          {
+            "file": "hippo-calf-hero_mobile-640w.avif",
+            "width": 640,
+            "height": 800,
+            "bytes": 16914
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-calf-hero_mobile-360w.webp",
+            "width": 360,
+            "height": 450,
+            "bytes": 13744
+          },
+          {
+            "file": "hippo-calf-hero_mobile-480w.webp",
+            "width": 480,
+            "height": 600,
+            "bytes": 19164
+          },
+          {
+            "file": "hippo-calf-hero_mobile-640w.webp",
+            "width": 640,
+            "height": 800,
+            "bytes": 26938
+          }
+        ]
+      },
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "hippo-calf-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 7769
+          },
+          {
+            "file": "hippo-calf-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 12792
+          },
+          {
+            "file": "hippo-calf-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 17651
+          },
+          {
+            "file": "hippo-calf-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 22566
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-calf-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 10410
+          },
+          {
+            "file": "hippo-calf-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 18186
+          },
+          {
+            "file": "hippo-calf-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 25438
+          },
+          {
+            "file": "hippo-calf-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 34284
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "hippo-calf-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 12406
+          },
+          {
+            "file": "hippo-calf-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 20616
+          },
+          {
+            "file": "hippo-calf-editorial_16_10-1024w.avif",
+            "width": 1024,
+            "height": 640,
+            "bytes": 28062
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-calf-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 17056
+          },
+          {
+            "file": "hippo-calf-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 31016
+          },
+          {
+            "file": "hippo-calf-editorial_16_10-1024w.webp",
+            "width": 1024,
+            "height": 640,
+            "bytes": 43322
+          }
+        ]
+      }
+    }
+  },
+  "hippo-shore": {
+    "alt": "Hippos beside the lake and flooded tree trunks",
+    "source_sha256": "3fdac25d1001d39dff8bf158a3532c04a5bd3627d7e5ded7d3aa15b312df91c1",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "hippo-shore-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 7754
+          },
+          {
+            "file": "hippo-shore-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 11306
+          },
+          {
+            "file": "hippo-shore-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 14836
+          },
+          {
+            "file": "hippo-shore-card_4_3-715w.avif",
+            "width": 715,
+            "height": 536,
+            "bytes": 16693
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-shore-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 9780
+          },
+          {
+            "file": "hippo-shore-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 15144
+          },
+          {
+            "file": "hippo-shore-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 20378
+          },
+          {
+            "file": "hippo-shore-card_4_3-715w.webp",
+            "width": 715,
+            "height": 536,
+            "bytes": 21254
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "hippo-shore-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 8013
+          },
+          {
+            "file": "hippo-shore-editorial_16_10-715w.avif",
+            "width": 715,
+            "height": 447,
+            "bytes": 11437
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippo-shore-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 10548
+          },
+          {
+            "file": "hippo-shore-editorial_16_10-715w.webp",
+            "width": 715,
+            "height": 447,
+            "bytes": 15122
+          }
+        ]
+      }
+    }
+  },
+  "hippos-grazing": {
+    "alt": "Three hippos grazing on a green shoreline",
+    "source_sha256": "5abbfb4f78a0b625d0036d4c8c552e5bb7a528ed7fdfdbaf9233b203129875a5",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "hippos-grazing-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 4722
+          },
+          {
+            "file": "hippos-grazing-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 7319
+          },
+          {
+            "file": "hippos-grazing-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 9924
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-grazing-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 5892
+          },
+          {
+            "file": "hippos-grazing-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 9670
+          },
+          {
+            "file": "hippos-grazing-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 11614
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "hippos-grazing-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 7025
+          },
+          {
+            "file": "hippos-grazing-editorial_16_10-720w.avif",
+            "width": 720,
+            "height": 450,
+            "bytes": 10977
+          }
+        ],
+        "webp": [
+          {
+            "file": "hippos-grazing-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 8952
+          },
+          {
+            "file": "hippos-grazing-editorial_16_10-720w.webp",
+            "width": 720,
+            "height": 450,
+            "bytes": 14082
+          }
+        ]
+      }
+    }
+  },
+  "zebra-pair": {
+    "alt": "Two zebras standing in green woodland",
+    "source_sha256": "eec891396a3e8591f9b56fa23fa4f395d2ba8cb7667d9a1143688bd3cbe029e7",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "zebra-pair-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 20658
+          },
+          {
+            "file": "zebra-pair-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 46418
+          },
+          {
+            "file": "zebra-pair-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 77053
+          },
+          {
+            "file": "zebra-pair-card_4_3-720w.avif",
+            "width": 720,
+            "height": 540,
+            "bytes": 92772
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebra-pair-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 25226
+          },
+          {
+            "file": "zebra-pair-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 56790
+          },
+          {
+            "file": "zebra-pair-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 95806
+          },
+          {
+            "file": "zebra-pair-card_4_3-720w.webp",
+            "width": 720,
+            "height": 540,
+            "bytes": 115886
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "zebra-pair-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 37832
+          },
+          {
+            "file": "zebra-pair-editorial_16_10-720w.avif",
+            "width": 720,
+            "height": 450,
+            "bytes": 74186
+          }
+        ],
+        "webp": [
+          {
+            "file": "zebra-pair-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 46358
+          },
+          {
+            "file": "zebra-pair-editorial_16_10-720w.webp",
+            "width": 720,
+            "height": 450,
+            "bytes": 94654
+          }
+        ]
+      }
+    }
+  },
+  "lake-wildlife": {
+    "alt": "A hippo and giraffes on a green lakeside margin",
+    "source_sha256": "805b58d0704409f712b80427eecc97331b874f8b180d69de9ba1934a2dbfe75d",
+    "provenance": "Owner-supplied 29 Oct 2026 Lake Naivasha scenery set \u2014 staging reuse pending final production sign-off",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "lake-wildlife-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 14513
+          },
+          {
+            "file": "lake-wildlife-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 29083
+          },
+          {
+            "file": "lake-wildlife-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 46047
+          },
+          {
+            "file": "lake-wildlife-card_4_3-715w.avif",
+            "width": 715,
+            "height": 536,
+            "bytes": 44873
+          }
+        ],
+        "webp": [
+          {
+            "file": "lake-wildlife-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 16388
+          },
+          {
+            "file": "lake-wildlife-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 33432
+          },
+          {
+            "file": "lake-wildlife-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 52558
+          },
+          {
+            "file": "lake-wildlife-card_4_3-715w.webp",
+            "width": 715,
+            "height": 536,
+            "bytes": 42284
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "lake-wildlife-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 24334
+          },
+          {
+            "file": "lake-wildlife-editorial_16_10-715w.avif",
+            "width": 715,
+            "height": 447,
+            "bytes": 40061
+          }
+        ],
+        "webp": [
+          {
+            "file": "lake-wildlife-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 27648
+          },
+          {
+            "file": "lake-wildlife-editorial_16_10-715w.webp",
+            "width": 715,
+            "height": 447,
+            "bytes": 35916
+          }
+        ]
+      }
+    }
+  }
+}

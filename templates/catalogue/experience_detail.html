@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load sunfish_media %}
+{% block title %}{{ experience.seo_title|default:experience.title }}{% endblock %}
+{% block meta_description %}{{ experience.meta_description|default:experience.summary }}{% endblock %}
+
+{% block content %}
+<section class="sf-page-hero">
+  <div class="sf-container">
+    <nav aria-label="Breadcrumb">
+      <ol class="sf-breadcrumbs">
+        <li><a href="{% url 'core:home' %}">Home</a> /</li>
+        <li><a href="{% url 'catalogue:experience_list' %}">Experiences</a> /</li>
+        <li aria-current="page">{{ experience.title }}</li>
+      </ol>
+    </nav>
+    <h1>{{ experience.title }}</h1>
+    <p>{{ experience.direct_answer|default:experience.summary }}</p>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:16px;font-size:0.92rem;color:rgba(255,255,255,0.88);">
+      <span><strong>Duration:</strong> {{ experience.duration_display }}</span>
+      <span>&middot;</span>
+      <span><strong>Capacity:</strong> {{ experience.capacity_display }}</span>
+      <span>&middot;</span>
+      <span><strong>Best for:</strong> {{ experience.best_for }}</span>
+    </div>
+  </div>
+</section>
+
+<section class="sf-section">
+  <div class="sf-container sf-detail-layout">
+    <div>
+      {# Main gallery #}
+      <div style="border-radius:18px;overflow:hidden;margin-bottom:24px;border:1px solid var(--sf-border);">
+        {% sunfish_picture experience.hero_photo_key 'editorial_16_10' '(max-width: 1024px) 94vw, 820px' '' True %}
+      </div>
+
+      <h2>About this experience</h2>
+      <p style="white-space:pre-line;">{{ experience.body }}</p>
+
+      <div class="sf-grid-2" style="margin-block:24px;">
+        <div class="sf-panel">
+          <h3>What's Included</h3>
+          <ul>{% for item in inclusions %}<li>{{ item.text }}</li>{% endfor %}</ul>
+        </div>
+        <div class="sf-panel">
+          <h3>Excluded / Separate</h3>
+          <ul>{% for item in exclusions %}<li>{{ item.text }}</li>{% endfor %}</ul>
+        </div>
+      </div>
+
+      {% if itinerary %}
+      <h2>Typical Route Sequence</h2>
+      <ol style="padding-left:20px;">
+        {% for step in itinerary %}
+        <li style="margin-bottom:10px;"><strong>{{ step.title }}:</strong> {{ step.description }}</li>
+        {% endfor %}
+      </ol>
+      {% endif %}
+
+      <div class="sf-panel sf-panel--lavender" style="margin-block:24px;">
+        <h3>Responsible Wildlife, Safety &amp; Policies</h3>
+        <p><strong>Wildlife expectation:</strong> {{ experience.wildlife_note }}</p>
+        <p><strong>Meeting point:</strong> {{ experience.meeting_instructions }}</p>
+        <p><strong>Children &amp; accessibility:</strong> {{ experience.child_policy }} {{ experience.accessibility_notes }}</p>
+        <p style="margin-bottom:0;"><strong>Weather &amp; cancellation:</strong> {{ experience.weather_policy }} {{ experience.cancellation_policy }}</p>
+      </div>
+
+      {% if faqs %}
+      <h2>Experience FAQs</h2>
+      {% for faq in faqs %}
+      <details class="sf-faq-item">
+        <summary>{{ faq.question }}</summary>
+        <div class="sf-faq-item__body">{{ faq.answer }}</div>
+      </details>
+      {% endfor %}
+      {% endif %}
+    </div>
+
+    {# Concise Sticky Decision & Server-Side Estimator Panel #}
+    <aside class="sf-detail-sticky">
+      <div class="sf-panel">
+        <p class="sf-eyebrow">Transparent Decision Panel</p>
+        {% with start=experience.starting_public_tariff %}
+        <div class="sf-tabular" style="margin-bottom:14px;">
+          {% if start %}
+          <div style="font-family:var(--sf-font-display);font-size:1.85rem;font-weight:800;">
+            {{ start.currency }} {{ start.amount|floatformat:0 }}
+            <span style="font-size:0.95rem;font-weight:600;color:var(--sf-muted-ink);">{{ start.option.unit_label }}</span>
+          </div>
+          {% else %}
+          <div style="font-family:var(--sf-font-display);font-size:1.5rem;font-weight:800;">Custom Quote on Request</div>
+          {% endif %}
+          <p class="sf-muted" style="font-size:0.84rem;margin:4px 0 0;">Availability, jetty &amp; final price confirmed directly by staff—no boat is reserved online.</p>
+        </div>
+        {% endwith %}
+
+        {# Immediate 1-tap contextual WhatsApp (ZERO form gate!) #}
+        <a href="{{ contextual_whatsapp_url }}" target="_blank" rel="noopener"
+           class="sf-btn sf-btn--lime" style="width:100%;margin-bottom:10px;"
+           data-sf-track="whatsapp_direct_clicked" data-sf-loc="tour_detail_primary" data-sf-exp="{{ experience.code }}">
+          Chat on WhatsApp Now &rarr;
+        </a>
+        <a href="{% url 'bookings:plan_your_ride' %}?experience={{ experience.slug }}" class="sf-btn sf-btn--white" style="width:100%;margin-bottom:18px;">
+          Optional: Plan &amp; Send Web Enquiry
+        </a>
+
+        <hr style="border:0;border-top:1px solid var(--sf-border);margin:16px 0;">
+
+        <form method="post" action="{% url 'pricing:estimate' %}"
+              hx-post="{% url 'pricing:estimate' %}"
+              hx-target="#detail-estimate"
+              hx-swap="innerHTML"
+              hx-sync="this:replace">
+          {% csrf_token %}
+          <input type="hidden" name="experience" value="{{ experience.slug }}">
+          <div class="sf-field">
+            <label for="opt-select">Option</label>
+            <select id="opt-select" name="option" class="sf-select">
+              {% for opt in options %}
+              <option value="{{ opt.code }}">{{ opt.name }} ({{ opt.get_mode_display }}, {{ opt.min_guests }}–{{ opt.max_guests }} riders)</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="sf-grid-2">
+            <div class="sf-field">
+              <label for="det-adults">Adults</label>
+              <input id="det-adults" type="number" name="adults" value="2" min="1" max="50" class="sf-input">
+            </div>
+            <div class="sf-field">
+              <label for="det-children">Children</label>
+              <input id="det-children" type="number" name="children" value="0" min="0" max="30" class="sf-input">
+            </div>
+          </div>
+          <div class="sf-field">
+            <label for="det-visitor">Visitor category</label>
+            <select id="det-visitor" name="visitor_category" class="sf-select">
+              <option value="CITIZEN">Kenyan Citizen</option>
+              <option value="RESIDENT">Kenya Resident</option>
+              <option value="NON_RESIDENT">Non-Resident (International)</option>
+            </select>
+          </div>
+          <div class="sf-field">
+            <label for="det-date">Preferred date</label>
+            <input id="det-date" type="date" name="service_date" class="sf-input">
+          </div>
+          <button type="submit" class="sf-btn sf-btn--violet" style="width:100%;">Update Server Estimate</button>
+        </form>
+
+        <div id="detail-estimate" style="margin-top:16px;" aria-live="polite">
+          {% include 'pricing/partials/estimate_result.html' with evaluation=default_evaluation whatsapp_url=contextual_whatsapp_url %}
+        </div>
+      </div>
+    </aside>
+  </div>
+</section>
+{% endblock %}
