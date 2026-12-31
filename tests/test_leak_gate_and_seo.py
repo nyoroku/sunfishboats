@@ -253,7 +253,41 @@ class LeakGateSeoAndCraftTests(TestCase):
                 resp = self.client.get(art.get_absolute_url())
                 self.assertEqual(resp.status_code, 200)
                 text = resp.content.decode('utf-8')
-                self.assertIn('<h2>', text)
+                self.assertIn('<h2 id="', text)
+                self.assertIn('THE SHORT ANSWER', text)
+                self.assertIn('IN THIS GUIDE', text)
+                self.assertIn('WRITTEN BY SUNFISH CAPTAIN', text)
+                self.assertIn('KEEP EXPLORING', text)
                 self.assertIn('&copy; 2027 Sunfish Boat Rides Naivasha', text)
                 for rx in FORBIDDEN_BRAND_PATTERNS:
                     self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} in guide {art.slug}')
+
+    def test_logo_naivasha_phone_0742410325_and_equal_10_10_captain_split(self):
+        from apps.editorial.models import Captain, EditorialArticle
+
+        home = self.client.get('/').content.decode('utf-8')
+        self.assertIn('BOAT RIDES NAIVASHA', home)
+        self.assertIn('+254 742 410 325', home)
+        self.assertIn('wa.me/254742410325', home)
+        self.assertIn('Meet Captain Peter &amp; Captain James', home)
+
+        peter = Captain.objects.get(slug='captain-peter')
+        james = Captain.objects.get(slug='captain-james')
+        self.assertEqual(peter.photo_key, 'captain-peter')
+        self.assertEqual(james.photo_key, 'captain-james')
+
+        peter_count = EditorialArticle.objects.published().filter(author_captain=peter, captain_review_consent=True).count()
+        james_count = EditorialArticle.objects.published().filter(author_captain=james, captain_review_consent=True).count()
+        self.assertEqual(peter_count, 10)
+        self.assertEqual(james_count, 10)
+
+        for slug, expected_name in (('captain-peter', 'Captain Peter'), ('captain-james', 'Captain James')):
+            cap_resp = self.client.get(f'/captains/{slug}/')
+            self.assertEqual(cap_resp.status_code, 200)
+            cap_html = cap_resp.content.decode('utf-8')
+            self.assertIn(f'Field Guides by {expected_name} (10)', cap_html)
+            self.assertIn(f'{slug}-card_4_3', cap_html)
+
+            j_resp = self.client.get(f'/journal/?captain={slug}')
+            self.assertEqual(j_resp.status_code, 200)
+            self.assertEqual(len(j_resp.context['articles']), 10)

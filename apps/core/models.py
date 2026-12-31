@@ -16,9 +16,9 @@ class BusinessProfile(models.Model):
         default='Wildlife encounters, Crescent Island escapes and private boat safaris on Lake Naivasha with local captains.',
     )
     canonical_domain = models.CharField(max_length=150, default='localhost:8000')
-    phone_display = models.CharField(max_length=50, default='+254 700 000 000')
-    phone_e164 = models.CharField(max_length=30, default='+254700000000')
-    whatsapp_digits = models.CharField(max_length=30, default='254700000000')
+    phone_display = models.CharField(max_length=50, default='+254 742 410 325')
+    phone_e164 = models.CharField(max_length=30, default='+254742410325')
+    whatsapp_digits = models.CharField(max_length=30, default='254742410325')
     email = models.EmailField(default='reservations@sunfish-staging.invalid')
 
     office_hours = models.CharField(max_length=120, blank=True, default='')

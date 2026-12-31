@@ -1,22 +1,38 @@
 {% extends 'base.html' %}
-{% load sunfish_media %}
-{% block title %}Captain's Journal — Lake Naivasha Guides | {{ business.public_name }}{% endblock %}
+{% load i18n sunfish_media %}
+{% block title %}{% if active_captain_obj %}Guides by {{ active_captain_obj.public_name }}{% else %}Captain's Journal — Lake Naivasha Guides{% endif %} | {{ business.public_name }}{% endblock %}
 {% block content %}
 <section class="sf-page-hero">
   <div class="sf-container">
-    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">Captain's Journal</li></ol></nav>
-    <h1>Captain's Journal</h1>
-    <p>Original, fact-checked Lake Naivasha planning guides covering transparent boat pricing, Crescent Island logistics, wildlife viewing, morning vs sunset light, and family safety.</p>
+    <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">{% trans "Captain's Journal" %}</li></ol></nav>
+    <p class="sf-eyebrow" style="color:#C8F04A;">{{ business.public_name|upper }} &middot; FIELD GUIDES</p>
+    <h1>{% if active_captain_obj %}Field Guides by {{ active_captain_obj.public_name }}{% else %}{% trans "Captain's Journal" %}{% endif %}</h1>
+    <p>
+      {% if active_captain_obj %}
+      {{ active_captain_obj.role_title }} &mdash; {{ active_captain_obj.route_specialties }}.
+      {% else %}
+      20 original, fact-checked Lake Naivasha guides split equally between Captain Peter (pricing, Crescent Island, family &amp; Nairobi logistics) and Captain James (wildlife, birding, sunrise/sunset light &amp; lake safety).
+      {% endif %}
+    </p>
   </div>
 </section>
 <section class="sf-section">
   <div class="sf-container">
-    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;">
-      {% for code, label in clusters %}
-      <a href="{% url 'editorial:journal_list' %}{% if code %}?cluster={{ code }}{% endif %}"
-         class="sf-btn {% if current_cluster == code %}sf-btn--violet{% else %}sf-btn--white{% endif %}" style="min-height:40px;padding:6px 14px;font-size:0.86rem;">{{ label }}</a>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
+      <strong style="font-size:0.84rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--sf-muted-ink);margin-right:4px;">Filter by Captain:</strong>
+      <a href="{% url 'editorial:journal_list' %}" class="sf-btn {% if not current_captain %}sf-btn--lime{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">All Captains ({{ paginator.count }})</a>
+      {% for cap in captains %}
+      <a href="{% url 'editorial:journal_list' %}?captain={{ cap.slug }}" class="sf-btn {% if current_captain == cap.slug %}sf-btn--lime{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">{{ cap.public_name }} ({{ cap.guide_count }})</a>
       {% endfor %}
     </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;">
+      {% for code, label in clusters %}
+      <a href="{% url 'editorial:journal_list' %}{% if code %}?cluster={{ code }}{% endif %}"
+         class="sf-btn {% if current_cluster == code and not current_captain %}sf-btn--violet{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.84rem;">{{ label }}</a>
+      {% endfor %}
+    </div>
+
     <div class="sf-grid-3">
       {% for art in articles %}
       <article class="sf-card">
@@ -29,8 +45,9 @@
             <span>{{ art.reading_minutes }} min read</span>
           </div>
           <h3><a href="{{ art.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ art.title }}</a></h3>
-          <p class="sf-muted" style="margin:0 0 10px;">{{ art.excerpt }}</p>
-          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read article &rarr;</a>
+          <p class="sf-muted" style="margin:0 0 10px;font-size:0.9rem;">{{ art.excerpt|truncatechars:140 }}</p>
+          <p class="sf-muted" style="margin:0 0 12px;font-size:0.82rem;">By <strong style="color:var(--sf-obsidian);">{{ art.public_byline }}</strong></p>
+          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read expert guide &rarr;</a>
         </div>
       </article>
       {% endfor %}

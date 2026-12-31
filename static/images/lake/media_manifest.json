@@ -1878,5 +1878,213 @@
         ]
       }
     }
+  },
+  "captain-peter": {
+    "alt": "Captain Peter \u2014 Lead Lake Safari & Crescent Island Captain at Sunfish Boat Rides Naivasha",
+    "source_sha256": "c01d28e8688a808174f09f2d9c2c378af509ea00e35f8afda8f72c8f24ed4aba",
+    "provenance": "CC0 StockSnap portrait requested by Sunfish product owner (31 Dec 2026) \u2014 replace with real captain photography when ready",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "captain-peter-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 5777
+          },
+          {
+            "file": "captain-peter-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 8467
+          },
+          {
+            "file": "captain-peter-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 11242
+          },
+          {
+            "file": "captain-peter-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 14098
+          }
+        ],
+        "webp": [
+          {
+            "file": "captain-peter-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 7018
+          },
+          {
+            "file": "captain-peter-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 11392
+          },
+          {
+            "file": "captain-peter-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 16068
+          },
+          {
+            "file": "captain-peter-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 20996
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "captain-peter-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 7891
+          },
+          {
+            "file": "captain-peter-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 12530
+          },
+          {
+            "file": "captain-peter-editorial_16_10-960w.avif",
+            "width": 960,
+            "height": 600,
+            "bytes": 15725
+          }
+        ],
+        "webp": [
+          {
+            "file": "captain-peter-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 10430
+          },
+          {
+            "file": "captain-peter-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 18330
+          },
+          {
+            "file": "captain-peter-editorial_16_10-960w.webp",
+            "width": 960,
+            "height": 600,
+            "bytes": 24274
+          }
+        ]
+      }
+    }
+  },
+  "captain-james": {
+    "alt": "Captain James \u2014 Senior Wildlife, Birding & Sunset Captain at Sunfish Boat Rides Naivasha",
+    "source_sha256": "ae4691f081809b105656a70caea3474435627055a340cccfad3e38887e65b82e",
+    "provenance": "CC0 StockSnap portrait requested by Sunfish product owner (31 Dec 2026) \u2014 replace with real captain photography when ready",
+    "rights_confirmed_for_staging": true,
+    "presets": {
+      "card_4_3": {
+        "avif": [
+          {
+            "file": "captain-james-card_4_3-320w.avif",
+            "width": 320,
+            "height": 240,
+            "bytes": 6797
+          },
+          {
+            "file": "captain-james-card_4_3-480w.avif",
+            "width": 480,
+            "height": 360,
+            "bytes": 11123
+          },
+          {
+            "file": "captain-james-card_4_3-640w.avif",
+            "width": 640,
+            "height": 480,
+            "bytes": 16098
+          },
+          {
+            "file": "captain-james-card_4_3-800w.avif",
+            "width": 800,
+            "height": 600,
+            "bytes": 21062
+          }
+        ],
+        "webp": [
+          {
+            "file": "captain-james-card_4_3-320w.webp",
+            "width": 320,
+            "height": 240,
+            "bytes": 8844
+          },
+          {
+            "file": "captain-james-card_4_3-480w.webp",
+            "width": 480,
+            "height": 360,
+            "bytes": 15924
+          },
+          {
+            "file": "captain-james-card_4_3-640w.webp",
+            "width": 640,
+            "height": 480,
+            "bytes": 24072
+          },
+          {
+            "file": "captain-james-card_4_3-800w.webp",
+            "width": 800,
+            "height": 600,
+            "bytes": 32516
+          }
+        ]
+      },
+      "editorial_16_10": {
+        "avif": [
+          {
+            "file": "captain-james-editorial_16_10-480w.avif",
+            "width": 480,
+            "height": 300,
+            "bytes": 9666
+          },
+          {
+            "file": "captain-james-editorial_16_10-768w.avif",
+            "width": 768,
+            "height": 480,
+            "bytes": 17425
+          },
+          {
+            "file": "captain-james-editorial_16_10-960w.avif",
+            "width": 960,
+            "height": 600,
+            "bytes": 23803
+          }
+        ],
+        "webp": [
+          {
+            "file": "captain-james-editorial_16_10-480w.webp",
+            "width": 480,
+            "height": 300,
+            "bytes": 13568
+          },
+          {
+            "file": "captain-james-editorial_16_10-768w.webp",
+            "width": 768,
+            "height": 480,
+            "bytes": 25980
+          },
+          {
+            "file": "captain-james-editorial_16_10-960w.webp",
+            "width": 960,
+            "height": 600,
+            "bytes": 36286
+          }
+        ]
+      }
+    }
   }
 }

@@ -1,10 +1,10 @@
 {% extends 'base.html' %}
 {% load static i18n sunfish_media %}
-{% block title %}Lake Naivasha Boat Rides and Safaris | {{ business.public_name }}{% endblock %}
-{% block meta_description %}Explore Lake Naivasha with {{ business.public_name }}. Compare private whole-boat &amp; shared boat rides, Crescent Island walking safaris, 2027 prices, timings, hotel pickups &amp; direct WhatsApp booking with Captains Peter and James.{% endblock %}
+{% block title %}Lake Naivasha Boat Rides &amp; Safaris | {{ business.public_name }}{% endblock %}
+{% block meta_description %}Book a Lake Naivasha boat ride with {{ business.public_name }}. Private whole-boat charters from KES 5,000, shared seats from KES 2,000, Crescent Island walking safaris, optimal boat timings, and hotel jetty departures with Captains Peter &amp; James.{% endblock %}
 
 {% block content %}
-{# 1. Cinematic Electric Hero (Matches Approved Concept + 1-Tap Direct WhatsApp) #}
+{# 1. Cinematic Electric Hero (Vela + Nova Copywriting Spin inside Electric Visual System) #}
 <section class="sf-hero" aria-labelledby="hero-title">
   <div data-sf-parallax>
     {% sunfish_hero_picture 'shoreline' 'Lake Naivasha shoreline, calm water and acacia trees for Sunfish Boat Rides Naivasha' %}
@@ -12,17 +12,17 @@
   <div class="sf-hero__scrim" aria-hidden="true"></div>
   <div class="sf-container sf-hero__content">
     <div class="sf-hero__copy">
-      <p class="sf-eyebrow" style="color:#C8F04A;margin-bottom:10px;">{{ business.public_name|upper }} &middot; LAKE NAIVASHA, KENYA</p>
-      <h1 id="hero-title">Lake Naivasha.<br>A different kind<br>of <span class="sf-lime-accent">adventure.</span></h1>
-      <p class="sf-hero__lead">Guided Lake Naivasha boat rides past hippo pods and African fish eagles, Crescent Island walking-safari crossings, and private sunset charters with local captains Peter and James.</p>
+      <p class="sf-eyebrow" style="color:#C8F04A;margin-bottom:10px;">{{ business.public_name|upper }} &middot; LAKE NAIVASHA BOAT SAFARIS</p>
+      <h1 id="hero-title">Lake Naivasha Boat Rides.<br>A different kind of <span class="sf-lime-accent">adventure.</span></h1>
+      <p class="sf-hero__lead">
+        Experience Lake Naivasha from the water with local captains Peter and James. Glide past resident hippo pods and swooping African fish eagles, cross to Crescent Island for a walking safari among giraffes, or unwind on a private golden-hour cruise—with private whole boats from <strong>KES 5,000</strong>, shared seats from <strong>KES 2,000</strong>, zero general lake entrance fee, and confirmed hotel or Moi South Lake Road boarding.
+      </p>
       <div class="sf-hero__actions">
         <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
            class="sf-btn sf-btn--lime"
            data-sf-track="whatsapp_direct_clicked" data-sf-loc="hero_primary">{% trans 'WhatsApp to Book' %} &rarr;</a>
-        <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--white">{% trans 'Explore boat rides' %}</a>
-        {% if features.GUIDED_PLANNER %}
-        <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--ghost-dark">{% trans 'Plan your visit' %}</a>
-        {% endif %}
+        <a href="#experiences" class="sf-btn sf-btn--white">{% trans 'Explore boat rides' %}</a>
+        <a href="#best-time" class="sf-btn sf-btn--ghost-dark">Boat timing guide</a>
       </div>
     </div>
   </div>
@@ -57,11 +57,11 @@
     </div>
     <button type="submit" class="sf-btn sf-btn--violet sf-btn--pill">{% trans 'Find a ride' %} &rarr;</button>
   </form>
-  <p class="sf-search-note">Date and party selections filter planning options; live boat availability and final 2027 rates are confirmed directly with {{ business.public_name }}.</p>
+  <p class="sf-search-note">Date and party selections filter planning options; live boat availability, boarding pin, and final 2027 rates are confirmed directly with {{ business.public_name }} ({{ business.phone_display }}).</p>
 </div>
 
 {# 3. Ice Lavender Assurance Strip #}
-<section class="sf-assurance" aria-label="Why ride with Sunfish Boat Rides Naivasha">
+<section class="sf-assurance" aria-label="Sunfish Boat Rides Naivasha operating standards">
   <div class="sf-container">
     <div class="sf-assurance__grid">
       <div class="sf-assurance__item">
@@ -69,171 +69,210 @@
         <span>Local captains Peter &amp; James</span>
       </div>
       <div class="sf-assurance__item">
-        <span class="sf-assurance__icon" aria-hidden="true">&#128737;</span>
+        <span class="sf-assurance__icon" aria-hidden="true">&#9825;</span>
         <span>Fitted adult &amp; child life jackets</span>
       </div>
       <div class="sf-assurance__item">
-        <span class="sf-assurance__icon" aria-hidden="true">&#9788;</span>
-        <span>Private whole-boat &amp; shared rides</span>
+        <span class="sf-assurance__icon" aria-hidden="true">&#9737;</span>
+        <span>Hotel jetty &amp; Moi South Lake boarding</span>
       </div>
       <div class="sf-assurance__item">
         <span class="sf-assurance__icon" aria-hidden="true">&#9733;</span>
-        <span>Clear pricing &amp; separated fees</span>
+        <span>Clear per-boat &amp; separated gate fees</span>
       </div>
     </div>
   </div>
 </section>
 
-{# 4. AEO/GEO Quick Facts Answer Box + Collapsible Hotel Jetty Checker #}
-<section class="sf-section sf-section--tight" aria-label="Lake Naivasha quick planning facts">
+{# 4. Hotel-First Convenience Prompt + 2027 Quick Facts Answer Box (Vela + Nova AEO Spin) #}
+<section class="sf-section sf-section--tight" id="hotel-departures" aria-label="Lake Naivasha quick planning facts and hotel access">
   <div class="sf-container">
     <div class="sf-answer-box" style="margin-bottom:20px;">
       <p class="sf-eyebrow" style="margin-bottom:6px;">Lake Naivasha Boat Ride Quick Facts (2027)</p>
       <p style="margin:0 0 12px;">
-        <strong>{{ business.public_name }}</strong> runs guided wildlife boat safaris, Crescent Island crossings, sunrise birding outings, and private whole-boat charters across Lake Naivasha daily during calm daylight hours (typically <strong>06:30–18:00 EAT</strong>, weather permitting). There is <strong>no general Lake Naivasha entrance fee</strong>; optional third-party stops such as Crescent Island Game Sanctuary and Hell’s Gate National Park charge separate gate fees paid directly by visitor category.
+        A guided Lake Naivasha boat ride with <strong>{{ business.public_name }}</strong> starts from <strong>KES 2,000 per person</strong> on shared 1-hour wildlife cruises or from <strong>KES 5,000 per private whole boat</strong> (up to 7 riders for 60 minutes; KES 6,500 for 90 minutes). Boats launch daily in daylight between <strong>06:30 and 18:00 EAT</strong> (latest safe sunset launch ~17:15 EAT, weather permitting) from Moi South Lake Road and confirmed lakeside hotel jetties. There is <strong>no general Lake Naivasha entrance fee</strong>; optional stops such as Crescent Island Game Sanctuary and Hell’s Gate National Park charge separate gate fees by visitor category.
       </p>
       <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.9rem;">
-        <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">Compare all experiences &rarr;</a>
-        <a href="{% url 'core:prices' %}" class="sf-link-arrow">Full price &amp; fee table &rarr;</a>
-        <a href="#home-estimator" class="sf-link-arrow">Calculate trip estimate &rarr;</a>
-        <a href="{% url 'pickup:pickup_list' %}" class="sf-link-arrow">Hotel pickup directory &rarr;</a>
+        <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">Compare all {{ all_experiences|length }} boat rides &rarr;</a>
+        <a href="{% url 'core:prices' %}" class="sf-link-arrow">Full 2027 price &amp; fee table &rarr;</a>
+        <a href="#home-estimator" class="sf-link-arrow">Instant trip cost estimator &rarr;</a>
+        <a href="{% url 'pickup:pickup_list' %}" class="sf-link-arrow">Hotel jetty departures &rarr;</a>
       </div>
     </div>
 
     <details class="sf-faq-item" style="margin-bottom:0;">
       <summary>
-        <span>Staying at a Lake Naivasha hotel? Check jetty boarding or nearest launch point</span>
+        <span>Staying at a Lake Naivasha hotel? Check direct jetty boarding or nearest launch point</span>
       </summary>
       <div class="sf-faq-item__body">
+        <p class="sf-muted" style="margin:0 0 12px;font-size:0.92rem;">Skip unnecessary road transfers. Where lake levels permit and hotel access is confirmed, {{ business.public_name }} coordinates jetty boarding or guides you to the closest launch point along Moi South Lake Road.</p>
         <form method="get" action="{% url 'pickup:pickup_list' %}"
               hx-get="{% url 'pickup:pickup_list' %}"
               hx-target="#home-pickup-results"
               hx-trigger="keyup changed delay:300ms from:input, submit"
               style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
           <label for="home-hotel-q" class="sr-only">Search your Lake Naivasha hotel</label>
-          <input id="home-hotel-q" type="search" name="q" placeholder="Enter your hotel (e.g. Sopa, Enashipai, Sawela, Simba Lodge)..." class="sf-input" style="flex:1;min-width:220px;">
-          <button type="submit" class="sf-btn sf-btn--violet">Check hotel access</button>
+          <input id="home-hotel-q" type="search" name="q" placeholder="Enter your hotel (e.g. Sopa, Enashipai, Sawela, Simba Lodge, Country Club)..." class="sf-input" style="flex:1;min-width:220px;">
+          <button type="submit" class="sf-btn sf-btn--violet">Check my pickup options &rarr;</button>
         </form>
         <div id="home-pickup-results" aria-live="polite">
-          <p class="sf-muted" style="margin:0;font-size:0.88rem;">Shoreline boarding depends on seasonal lake depth and property permission. <a href="{% url 'pickup:pickup_list' %}">Browse all {{ pickups|length }} Lake Naivasha properties &rarr;</a></p>
+          <p class="sf-muted" style="margin:0;font-size:0.88rem;">Shoreline depth changes seasonally across Lake Naivasha. <a href="{% url 'pickup:pickup_list' %}">Browse all {{ pickups|length }} Lake Naivasha properties &rarr;</a></p>
         </div>
       </div>
     </details>
   </div>
 </section>
 
-{# 5. Experience Rail: Find your kind of lake escape #}
+{# 5. Signature Boat Rides Rail (Vela + Nova AEO Copywriting Spin) #}
 <section class="sf-section" id="experiences" aria-labelledby="escape-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
-      <div>
-        <p class="sf-eyebrow">Core Lake Naivasha Experiences</p>
-        <h2 id="escape-heading">{% trans 'Find your kind of lake escape' %}</h2>
-        <p class="sf-muted" style="margin:0;">Every ride states exact duration, private or shared format, passenger limit, and whether pricing is per boat or per person.</p>
+      <div style="max-width:740px;">
+        <p class="sf-eyebrow">Best Boat Rides in Naivasha</p>
+        <h2 id="escape-heading">Can you go on a boat safari in Naivasha? Compare our signature rides</h2>
+        <p class="sf-muted" style="margin:4px 0 0;">Yes—step aboard with {{ business.public_name }} for a 60-minute hippo and birdlife safari, pair your cruise with a Crescent Island walking tour, charter an unhurried sunrise photography boat, or catch golden hour at sunset. Every option clearly states boating minutes, passenger capacity, and per-boat vs per-person pricing.</p>
       </div>
       <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">{% trans 'View all experiences' %} &rarr;</a>
     </div>
 
-    <div class="sf-rail">
+    <div class="sf-grid-4">
       {% for exp in featured_experiences %}
-      {% with tariff=exp.starting_public_tariff %}
       <article class="sf-card" data-sf-reveal>
         <a href="{{ exp.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
-          {% sunfish_picture exp.hero_photo_key 'card_4_3' '(max-width: 640px) 84vw, (max-width: 1024px) 46vw, 310px' %}
+          {% sunfish_picture exp.hero_photo_key 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 310px' %}
         </a>
         <div class="sf-card__body">
           <div class="sf-card__meta">
-            <span class="sf-chip">{{ exp.get_category_display }}</span>
-            <span>{{ exp.duration_display }}</span>
+            <span class="sf-chip">{{ exp.duration_display }}</span>
+            <span>{{ exp.capacity_display }}</span>
           </div>
           <h3><a href="{{ exp.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ exp.card_title }}</a></h3>
-          <p class="sf-muted" style="margin:0;font-size:0.93rem;">{{ exp.summary|truncatechars:122 }}</p>
-          <div class="sf-card__price">
-            <div class="sf-tabular">
-              {% if tariff %}
-              <strong>{{ tariff.currency }} {{ tariff.amount|floatformat:0 }}</strong>
-              <span class="sf-muted" style="font-size:0.82rem;display:block;">{{ tariff.option.unit_label }}</span>
-              {% else %}
-              <strong>{% trans 'Request a quote' %}</strong>
-              {% endif %}
-            </div>
-            <a href="{{ exp.get_absolute_url }}" class="sf-link-arrow" aria-label="View {{ exp.title }}">
-              {% if tariff %}{% trans 'View experience' %}{% else %}{% trans 'Request a quote' %}{% endif %} &rarr;
-            </a>
-          </div>
+          <p class="sf-muted" style="margin:0 0 10px;font-size:0.92rem;">{{ exp.summary }}</p>
+          <p style="margin:0 0 12px;font-weight:700;font-size:0.9rem;color:var(--sf-obsidian);">
+            {% with start=exp.starting_public_price %}
+            {% if start %}{{ start.display_label }}{% else %}Written quote on request{% endif %}
+            {% endwith %}
+          </p>
+          <a href="{{ exp.get_absolute_url }}" class="sf-link-arrow">
+            {% if exp.code == 'S07' %}{% trans 'Request a quote' %}{% else %}{% trans 'View experience' %}{% endif %} &rarr;
+          </a>
         </div>
       </article>
-      {% endwith %}
       {% endfor %}
     </div>
   </div>
 </section>
 
-{# 6. Dark Obsidian Editorial Band: The lake is yours to discover. #}
+{# 6. Obsidian Editorial Band + The Sunfish Standard (Nova "Fewer handoffs" + Vela "Know what to expect" Spin) #}
 <section class="sf-section sf-section--tight" aria-labelledby="discover-heading">
   <div class="sf-container">
-    <div class="sf-editorial-band" data-sf-reveal>
-      <div class="sf-editorial-band__media">
-        {% sunfish_picture 'jetty' 'editorial_16_10' '(max-width: 768px) 94vw, 660px' %}
+    <div class="sf-obsidian-band" style="margin-bottom:24px;">
+      <div class="sf-obsidian-band__media">
+        {% sunfish_picture 'jetty' 'editorial_16_10' '(max-width: 900px) 92vw, 720px' %}
       </div>
-      <div>
-        <p class="sf-eyebrow" style="color:#C8F04A;">{{ business.public_name }}</p>
+      <div class="sf-obsidian-band__copy">
+        <p class="sf-eyebrow" style="color:#C8F04A;">The Sunfish Lake-Access Standard</p>
         <h2 id="discover-heading">{% trans 'The lake is yours to discover.' %}</h2>
-        <p>From quiet sunrise birdwatching channels to unhurried Crescent Island walking safaris and golden Rift Valley sunsets—explore Lake Naivasha with honest local timing and clear pricing.</p>
+        <p>Skip broker markups, confusing shoreline handoffs, and vague lump-sum quotes. Tell {{ business.public_name }} who is travelling, where you are staying, and what wildlife you hope to see—and we confirm your captain, boarding pin, and exact fare before you leave shore.</p>
         <a href="{% url 'core:lake_guide' %}" class="sf-btn sf-btn--lime">{% trans 'Explore Lake Naivasha' %} &rarr;</a>
       </div>
+    </div>
+
+    <div class="sf-grid-3">
+      <article class="sf-panel">
+        <p class="sf-eyebrow">01 &middot; Operator-Level Knowledge</p>
+        <h3>Captains who read the lake daily</h3>
+        <p class="sf-muted" style="margin:0;">Captain Peter and Captain James track changing lake depths, morning fish-eagle perches, calm hippo resting bays, and afternoon Rift Valley wind shifts—we do not guess, we operate on Lake Naivasha every day.</p>
+      </article>
+      <article class="sf-panel">
+        <p class="sf-eyebrow">02 &middot; Clear Fare, Clear Jetty</p>
+        <h3>Zero hidden fees at the shoreline</h3>
+        <p class="sf-muted" style="margin:0;">Every Sunfish quote separates boat charter fares from third-party Crescent Island sanctuary tickets (KES vs USD) and shares your exact boarding pin or hotel pickup arrangement ahead of time.</p>
+      </article>
+      <article class="sf-panel">
+        <p class="sf-eyebrow">03 &middot; Built Around Your Party</p>
+        <h3>Safety-first, unhurried pacing</h3>
+        <p class="sf-muted" style="margin:0;">Share children’s ages, telephoto gear needs, or Nairobi return deadlines upfront. We prepare fitted adult and child life jackets, respect safe capacity limits, and keep calm buffers around wildlife.</p>
+      </article>
     </div>
   </div>
 </section>
 
-{# 7. Typical Boat Ride Timings Section #}
-<section class="sf-section" id="timings" aria-labelledby="timings-heading">
+{# 7. Lake Naivasha Boat Timing Guide (Nova 3-Card Matrix + Vela Direct Answer Spin) #}
+<section class="sf-section sf-section--lavender" id="best-time" aria-labelledby="timing-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
-      <div>
-        <p class="sf-eyebrow">Typical Departure Windows (Africa/Nairobi)</p>
-        <h2 id="timings-heading">{% trans 'What are the typical times for a boat ride at Lake Naivasha?' %}</h2>
-        <p class="sf-muted" style="max-width:740px;margin:0;">Boat rides run in daylight between roughly 06:30 and 18:00 EAT. Choosing the right window makes a major difference to lake calmness, birdlife activity, and Crescent Island walk timing.</p>
+      <div style="max-width:780px;">
+        <p class="sf-eyebrow">Local Lake Intelligence &middot; Timing Guide</p>
+        <h2 id="timing-heading">{% trans 'What are the typical times for a boat ride at Lake Naivasha?' %}</h2>
+        <p class="sf-muted" style="margin:6px 0 0;">
+          <strong>Direct answer:</strong> The best window for a Lake Naivasha boat ride is <strong>early morning between 06:30 and 10:30 EAT</strong>, when the freshwater surface is mirror-calm, African fish eagles and kingfishers hunt actively along papyrus bays, and hippos linger near shallow margins. Midday (10:30–15:00 EAT) pairs smoothly with <strong>Crescent Island</strong> walking safaris before late-afternoon cutoffs, while <strong>15:30–18:00 EAT</strong> brings warm golden-hour sunset reflections before safe dusk return.
+        </p>
       </div>
       <a href="{% url 'editorial:journal_detail' slug='best-time-for-a-lake-naivasha-boat-ride' %}" class="sf-link-arrow">Read full timing guide &rarr;</a>
     </div>
     <div class="sf-grid-3">
-      <article class="sf-panel" data-sf-reveal>
-        <p class="sf-eyebrow">Early Morning &middot; 06:30–10:30</p>
-        <h3>Calmest water &amp; active birdlife</h3>
-        <p class="sf-muted">Glass-calm mornings offer the smoothest ride for families, crisp photography reflections, active hippo bays, and swooping African fish eagles.</p>
-        <a href="{% url 'catalogue:experience_detail' slug='sunrise-boat-ride' %}" class="sf-link-arrow">Sunrise &amp; morning rides &rarr;</a>
+      <article class="sf-panel" style="display:flex;flex-direction:column;">
+        <p class="sf-eyebrow">Top Recommended &middot; 06:30 – 10:30 EAT</p>
+        <h3>Early Morning Safari</h3>
+        <ul class="sf-muted" style="padding-left:18px;margin:0 0 16px;font-size:0.92rem;flex:1;">
+          <li><strong>Water:</strong> Calmest highland conditions of the day</li>
+          <li><strong>Wildlife:</strong> Peak fish-eagle hunting, pelicans &amp; active hippo pods</li>
+          <li><strong>Best for:</strong> Families, birdwatchers, photographers &amp; first-timers</li>
+        </ul>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="home_timing_morning">Book Morning Safari &rarr;</a>
       </article>
-      <article class="sf-panel" data-sf-reveal>
-        <p class="sf-eyebrow">Midday &middot; 10:30–14:30</p>
-        <h3>Boat crossing + Crescent Island walk</h3>
-        <p class="sf-muted">Ideal for Nairobi day-trippers combining a wildlife boat cruise with a guided walk among giraffes and zebras well ahead of late-afternoon sanctuary cutoffs.</p>
-        <a href="{% url 'core:crescent_island' %}" class="sf-link-arrow">Plan Crescent Island &rarr;</a>
+
+      <article class="sf-panel" style="display:flex;flex-direction:column;">
+        <p class="sf-eyebrow">Island Crossing &middot; 10:30 – 15:00 EAT</p>
+        <h3>Midday &amp; Crescent Island</h3>
+        <ul class="sf-muted" style="padding-left:18px;margin:0 0 16px;font-size:0.92rem;flex:1;">
+          <li><strong>Water:</strong> Bright Rift Valley sunshine with light lake breeze</li>
+          <li><strong>Wildlife:</strong> Walk beside wild giraffes, zebras &amp; waterbuck on foot</li>
+          <li><strong>Best for:</strong> Nairobi day-trippers &amp; Crescent Island walkers</li>
+        </ul>
+        <a href="#crescent-island" class="sf-btn sf-btn--violet">Plan Crescent Island &rarr;</a>
       </article>
-      <article class="sf-panel" data-sf-reveal>
-        <p class="sf-eyebrow">Late Afternoon &middot; 15:30–17:15</p>
-        <h3>Golden-hour Rift Valley sunset</h3>
-        <p class="sf-muted">Warm evening light across acacia-lined bays with strict safe daylight return rules. Captains check afternoon breeze before launching.</p>
-        <a href="{% url 'catalogue:experience_detail' slug='sunset-boat-ride' %}" class="sf-link-arrow">Explore sunset boat ride &rarr;</a>
+
+      <article class="sf-panel" style="display:flex;flex-direction:column;">
+        <p class="sf-eyebrow">Golden Hour &middot; 15:30 – 18:00 EAT</p>
+        <h3>Sunset Lake Cruise</h3>
+        <ul class="sf-muted" style="padding-left:18px;margin:0 0 16px;font-size:0.92rem;flex:1;">
+          <li><strong>Water:</strong> Evening glow, acacia silhouettes &amp; cooling air</li>
+          <li><strong>Wildlife:</strong> Hippos stirring toward shoreline &amp; roosting cormorants</li>
+          <li><strong>Best for:</strong> Couples, sundowner views &amp; relaxed photography</li>
+        </ul>
+        <a href="{% url 'catalogue:experience_detail' slug='sunset-boat-ride' %}" class="sf-btn sf-btn--white">View Sunset Cruise &rarr;</a>
       </article>
     </div>
   </div>
 </section>
 
-{# 8. Dedicated Crescent Island Showcase + Separate Fee Table #}
-<section class="sf-section sf-section--lavender" id="crescent-island" aria-labelledby="crescent-home-heading">
+{# 8. Crescent Island Boat Ride & Walking Safari + Official Fee Table #}
+<section class="sf-section" id="crescent-island" aria-labelledby="crescent-home-heading">
   <div class="sf-container sf-grid-2" style="align-items:center;">
-    <div style="border-radius:18px;overflow:hidden;border:1px solid var(--sf-border);">
-      {% sunfish_picture 'zebras' 'card_4_3' '(max-width: 768px) 94vw, 620px' %}
-    </div>
     <div>
-      <p class="sf-eyebrow">Crescent Island Boat Crossing &amp; Walking Safari</p>
-      <h2 id="crescent-home-heading">Boat Ride + Crescent Island Game Sanctuary</h2>
-      <p class="sf-muted">Pair your private wildlife boat safari with a walk among free-roaming giraffes, zebras, waterbuck and wildebeest on Crescent Island. Your Sunfish quote covers the agreed crossing, scenic cruise, and waiting window; sanctuary entry fees are paid separately at the gate.</p>
+      <div style="border-radius:18px;overflow:hidden;border:1px solid var(--sf-border);box-shadow:var(--sf-shadow-card);margin-bottom:16px;">
+        {% sunfish_picture 'zebras' 'card_4_3' '(max-width: 900px) 92vw, 600px' %}
+      </div>
+      <div class="sf-panel sf-panel--lavender" style="padding:16px 20px;">
+        <p class="sf-eyebrow" style="margin-bottom:4px;">Boat Crossing vs. Sanctuary Entry</p>
+        <p class="sf-muted" style="margin:0;font-size:0.9rem;">
+          <strong>Sunfish Private Boat Fare:</strong> Covers your outbound &amp; same-jetty return crossing (plus scenic wildlife loop on combined rides) and agreed captain waiting time. <strong>Crescent Island Gate Fees:</strong> Paid directly to the sanctuary per visitor category shown opposite.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <p class="sf-eyebrow">Crescent Island Boat Safari &amp; Walking Tour</p>
+      <h2 id="crescent-home-heading">Lake Naivasha Boat Ride &amp; Crescent Island Walking Safari</h2>
+      <p class="sf-muted">Rising out of Lake Naivasha as a sunken volcanic crater rim, Crescent Island Game Sanctuary has no lions, leopards, or hyenas—allowing you to walk calmly on foot near Rothschild giraffes, Burchell’s zebras, wildebeest, and waterbuck after crossing the lake by boat.</p>
       {% if crescent_fees %}
-      <div class="sf-table-wrap" style="margin-block:16px;">
-        <table class="sf-table sf-tabular">
-          <thead><tr><th>Visitor Category</th><th>Adult Gate Fee</th><th>Child Gate Fee</th></tr></thead>
+      <div class="sf-table-wrap" style="margin:18px 0;">
+        <table class="sf-table">
+          <thead>
+            <tr><th>Visitor Category</th><th>Adult Gate Fee</th><th>Child Gate Fee</th></tr>
+          </thead>
           <tbody>
             {% for fee in crescent_fees %}
             <tr>
@@ -245,74 +284,85 @@
           </tbody>
         </table>
       </div>
+      <p class="sf-muted" style="font-size:0.8rem;margin:-10px 0 16px;">Sanctuary fees are set by Crescent Island Game Sanctuary and kept strictly separate from Sunfish boat fares. Confirm current 2027 gate rates before travel.</p>
       {% endif %}
       <div style="display:flex;flex-wrap:wrap;gap:12px;">
         <a href="{% url 'core:crescent_island' %}" class="sf-btn sf-btn--violet">Compare Transfer vs Full Safari &rarr;</a>
-        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="home_crescent">Ask on WhatsApp</a>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="home_crescent">WhatsApp for Crescent Island &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-{# 9. Beyond the Boat Ride (3 Canonical Discovery Tiles) #}
-<section class="sf-section" aria-labelledby="beyond-heading">
+{# 9. Meet Captains Peter & James (Vela-Style Portrait Cards with CC0 Stock Portraits) #}
+<section class="sf-section sf-section--lavender" id="lake-captains" aria-labelledby="captains-home-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
-      <h2 id="beyond-heading">{% trans 'Beyond the boat ride' %}</h2>
-      <a href="{% url 'core:prices' %}" class="sf-link-arrow">Compare prices &amp; fees &rarr;</a>
+      <div style="max-width:700px;">
+        <p class="sf-eyebrow">The People at the Helm</p>
+        <h2 id="captains-home-heading">Meet Captain Peter &amp; Captain James</h2>
+        <p class="sf-muted" style="margin:4px 0 0;">Explore two complementary lake specialties: Crescent Island crossings, family trips &amp; Nairobi logistics with Captain Peter, and hippo buffers, fish eagles, birding &amp; golden-hour photography with Captain James.</p>
+      </div>
+      <a href="{% url 'editorial:captain_list' %}" class="sf-link-arrow">Full captain profiles &rarr;</a>
     </div>
-    <div class="sf-grid-3">
-      <article class="sf-card" data-sf-reveal>
-        <a href="{% url 'core:crescent_island' %}" class="sf-card__media" tabindex="-1" aria-hidden="true">
-          {% sunfish_picture 'giraffes' 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px' %}
-        </a>
-        <div class="sf-card__body">
-          <h3><a href="{% url 'core:crescent_island' %}" style="color:inherit;text-decoration:none;">Crescent Island Walking Safari</a></h3>
-          <p class="sf-muted" style="margin:0 0 8px;">Compare return boat transfers vs combined scenic wildlife cruises, waiting limits and separate sanctuary admission.</p>
-          <a href="{% url 'core:crescent_island' %}" class="sf-link-arrow">Plan Crescent Island &rarr;</a>
-        </div>
-      </article>
 
+    <div class="sf-grid-2" style="margin-bottom:24px;">
+      {% for cap in captains %}
       <article class="sf-card" data-sf-reveal>
-        <a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" class="sf-card__media" tabindex="-1" aria-hidden="true">
-          {% sunfish_picture 'fish-eagle-flight' 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px' %}
+        {% if cap.photo_key %}
+        <a href="{{ cap.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
+          {% sunfish_picture cap.photo_key 'card_4_3' '(max-width: 768px) 92vw, 560px' %}
         </a>
+        {% endif %}
         <div class="sf-card__body">
-          <h3><a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" style="color:inherit;text-decoration:none;">Birdwatching on the Lake</a></h3>
-          <p class="sf-muted" style="margin:0 0 8px;">Spot African fish eagles, pelicans and papyrus waterbirds on quiet early-morning cruises capped at 4 riders with gear.</p>
-          <a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" class="sf-link-arrow">Explore birding safari &rarr;</a>
+          <span class="sf-chip" style="align-self:flex-start;margin-bottom:8px;">{{ cap.role_title }}</span>
+          <h3 style="font-size:1.38rem;margin:0 0 4px;"><a href="{{ cap.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ cap.public_name }}</a></h3>
+          <p style="margin:0 0 10px;font-size:0.86rem;font-weight:700;color:var(--sf-accessible-violet);">{{ cap.languages }}</p>
+          <p class="sf-muted" style="margin:0 0 10px;font-size:0.93rem;">{{ cap.bio }}</p>
+          <p style="margin:0 0 14px;font-size:0.86rem;"><strong>Specialties:</strong> {{ cap.route_specialties }}</p>
+          <div style="margin-top:auto;padding-top:12px;border-top:1px solid var(--sf-border);display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+            <a href="{{ cap.get_absolute_url }}" class="sf-link-arrow">View Tours &amp; Field Guides &rarr;</a>
+            <a href="{% url 'editorial:journal_list' %}?captain={{ cap.slug }}" style="font-size:0.85rem;font-weight:600;color:var(--sf-muted-ink);text-decoration:none;">{{ cap.guide_count }} guides by {{ cap.public_name }}</a>
+          </div>
         </div>
       </article>
+      {% endfor %}
+    </div>
 
-      <article class="sf-card" data-sf-reveal>
-        <a href="{% url 'catalogue:experience_detail' slug='sunrise-boat-ride' %}" class="sf-card__media" tabindex="-1" aria-hidden="true">
-          {% sunfish_picture 'sunset' 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px' %}
-        </a>
-        <div class="sf-card__body">
-          <h3><a href="{% url 'catalogue:experience_detail' slug='sunrise-boat-ride' %}" style="color:inherit;text-decoration:none;">Sunrise Photography</a></h3>
-          <p class="sf-muted" style="margin:0 0 8px;">Calm highland morning water and golden Rift Valley light tailored for unhurried wildlife photography.</p>
-          <a href="{% url 'catalogue:experience_detail' slug='sunrise-boat-ride' %}" class="sf-link-arrow">View sunrise ride &rarr;</a>
+    <div class="sf-panel">
+      <div class="sf-grid-2" style="align-items:center;">
+        <div>
+          <p class="sf-eyebrow">Safety &amp; Professionalism</p>
+          <h3 style="margin-bottom:8px;">What to check before boarding any Naivasha boat</h3>
+          <p class="sf-muted" style="margin:0 0 14px;">Share guest ages and any boarding assistance needed ahead of launch, check fitted life jackets, and confirm wind conditions before crossing open water.</p>
+          <a href="{% url 'editorial:journal_detail' slug='how-to-compare-lake-naivasha-boat-operators' %}" class="sf-btn sf-btn--violet">Read 7-Point Operator Checklist &rarr;</a>
         </div>
-      </article>
+        <ul style="margin:0;padding-left:20px;line-height:1.8;font-size:0.94rem;">
+          <li><strong>Mandatory life jackets:</strong> Fitted adult and child marine life vests checked before leaving the jetty.</li>
+          <li><strong>Weather-first judgement:</strong> Afternoon gusts or rain squalls trigger safe delays or zero-penalty rescheduling.</li>
+          <li><strong>Ethical wildlife viewing:</strong> Idle-speed drift approaches around hippo pods and nesting waterbirds.</li>
+          <li><strong>Honest capacity limits:</strong> Every passenger (including infants) counts toward safe vessel seating.</li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
 
-{# 10. Interactive Server-Side Trip Cost Estimator + Know What to Expect #}
-<section class="sf-section sf-section--lavender" id="home-estimator" aria-labelledby="home-est-heading">
+{# 10. Interactive Server-Side Trip Cost Estimator + Beyond the Boat Ride #}
+<section class="sf-section" id="home-estimator" aria-labelledby="home-est-heading">
   <div class="sf-container sf-grid-2" style="align-items:start;">
     <div>
       <p class="sf-eyebrow">Transparent Trip Planning</p>
-      <h2 id="home-est-heading">Know what to expect before you board</h2>
-      <p class="sf-muted">Whether you are planning a weekend family ride from Nairobi, a romantic sunset cruise, or a travel agency itinerary, {{ business.public_name }} separates boat fares from third-party sanctuary charges before you commit.</p>
+      <h2 id="home-est-heading">Build your whole Lake Naivasha plan</h2>
+      <p class="sf-muted">Whether you are planning a weekend family ride from Nairobi, pairing a boat safari with Hell’s Gate cycling, or organizing a travel agency itinerary, {{ business.public_name }} shows operator boat fares and third-party sanctuary admission separately before you commit.</p>
       <div style="display:grid;gap:14px;margin-top:18px;">
         <div class="sf-panel">
-          <h3>Captains Peter &amp; James</h3>
-          <p class="sf-muted" style="margin:0;">Captain Peter leads Crescent Island crossings, family outings, and private group charters; Captain James specializes in hippo channels, African fish eagles, sunrise photography, and sunset cruises.</p>
+          <h3>Beyond the Boat Ride</h3>
+          <p class="sf-muted" style="margin:0 0 8px;">Combine your morning safari with <a href="{% url 'core:crescent_island' %}" style="color:var(--sf-accessible-violet);font-weight:600;">Crescent Island walking</a>, <a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" style="color:var(--sf-accessible-violet);font-weight:600;">birdwatching &amp; photography (max 4 w/ gear)</a>, or <a href="{% url 'editorial:journal_detail' slug='hells-gate-and-ol-njorowa-gorge-naivasha-guide' %}" style="color:var(--sf-accessible-violet);font-weight:600;">Hell’s Gate National Park</a> 20 minutes away.</p>
         </div>
         <div class="sf-panel">
-          <h3>Safety-First Boarding</h3>
-          <p class="sf-muted" style="margin:0;">Mandatory adult and child life-jacket fitting before departure, strict passenger capacity limits (every rider counts), and weather checks before open-water crossings.</p>
+          <h3>Comparing Lake Naivasha boat operators?</h3>
+          <p class="sf-muted" style="margin:0;">Always verify per-boat vs per-person pricing, exact boating and waiting minutes, separate KES/USD gate fees, and same-jetty return before paying a shilling.</p>
         </div>
       </div>
       {% if features.B2B_AGENCY_PAGE %}
@@ -356,7 +406,7 @@
 </section>
 
 {# 11. Lake Naivasha Photo Gallery Strip #}
-<section class="sf-section" aria-labelledby="home-gallery-heading">
+<section class="sf-section sf-section--lavender" aria-labelledby="home-gallery-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
       <div>
@@ -380,14 +430,14 @@
   </div>
 </section>
 
-{# 12. Captain's Journal & Comprehensive Topic Hub #}
-<section class="sf-section sf-section--lavender" aria-labelledby="journal-home-heading">
+{# 12. The Captain's Journal & Topic Hub (Equal 10/10 Captain Peter & Captain James Authorship) #}
+<section class="sf-section" aria-labelledby="journal-home-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
-      <div>
-        <p class="sf-eyebrow">{% trans "Captain's Journal" %} &amp; Planning Library</p>
+      <div style="max-width:740px;">
+        <p class="sf-eyebrow">{% trans "Captain's Journal" %} &amp; Trip Planning</p>
         <h2 id="journal-home-heading">{% trans 'Plan your day on the lake' %}</h2>
-        <p class="sf-muted" style="margin:0;">{{ total_guides_count }} original, fact-checked guides written for {{ business.public_name }}—covering costs, wildlife safety, crocodiles, malaria, Nairobi travel, and Crescent Island.</p>
+        <p class="sf-muted" style="margin:0;">{{ total_guides_count }} original, fact-checked Lake Naivasha guides split equally between Captain Peter (prices, Crescent Island, family &amp; Nairobi logistics) and Captain James (wildlife, birding, crocodiles, swimming, malaria &amp; photography).</p>
       </div>
       <a href="{% url 'editorial:journal_list' %}" class="sf-link-arrow">Browse all {{ total_guides_count }} guides &rarr;</a>
     </div>
@@ -405,6 +455,8 @@
       {% if topic_guides|get_item:'is-lake-naivasha-worth-visiting-day-trip-guide' %}<a href="{% url 'editorial:journal_detail' slug='is-lake-naivasha-worth-visiting-day-trip-guide' %}" class="sf-topic-pill">Is Naivasha Worth Visiting?</a>{% endif %}
       {% if topic_guides|get_item:'how-to-compare-lake-naivasha-boat-operators' %}<a href="{% url 'editorial:journal_detail' slug='how-to-compare-lake-naivasha-boat-operators' %}" class="sf-topic-pill">Comparing Boat Operators</a>{% endif %}
       <a href="{% url 'pickup:pickup_list' %}" class="sf-topic-pill">Hotel Jetty Departures</a>
+      <a href="{% url 'editorial:journal_list' %}?captain=captain-peter" class="sf-topic-pill">Captain Peter's Guides</a>
+      <a href="{% url 'editorial:journal_list' %}?captain=captain-james" class="sf-topic-pill">Captain James's Guides</a>
     </div>
 
     <div class="sf-grid-3">
@@ -419,8 +471,9 @@
             <span>{{ art.reading_minutes }} min read</span>
           </div>
           <h3><a href="{{ art.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ art.title }}</a></h3>
-          <p class="sf-muted" style="margin:0 0 10px;font-size:0.9rem;">{{ art.excerpt|truncatechars:140 }}</p>
-          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read guide &rarr;</a>
+          <p class="sf-muted" style="margin:0 0 8px;font-size:0.9rem;">{{ art.excerpt|truncatechars:135 }}</p>
+          <p class="sf-muted" style="margin:0 0 12px;font-size:0.82rem;">By <strong style="color:var(--sf-obsidian);">{{ art.public_byline }}</strong></p>
+          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read expert guide &rarr;</a>
         </div>
       </article>
       {% endfor %}
@@ -428,12 +481,43 @@
   </div>
 </section>
 
-{# 13. Homepage Quick FAQs #}
+{# 13. Departures, Arrival & Direct Reservations Desk (Vela Section 14 Spin) #}
+<section class="sf-section sf-section--lavender" aria-labelledby="location-home-heading">
+  <div class="sf-container sf-grid-2" style="align-items:center;">
+    <div>
+      <p class="sf-eyebrow">Departures &amp; Arrival Information</p>
+      <h2 id="location-home-heading">Where do {{ business.public_name }} boats depart?</h2>
+      <p class="sf-muted">Boats launch along Moi South Lake Road in Naivasha and from approved lakeside hotel jetties when seasonal water depth allows. Once you share your date and hotel or arrival route on WhatsApp, we send the exact boarding pin, parking note, and captain contact before you arrive.</p>
+      <p class="sf-muted" style="font-size:0.92rem;">Same-day enquiries are welcome subject to weather checks and boat availability—never drive to an unconfirmed shoreline pin.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px;">
+        <a href="{% url 'pickup:pickup_list' %}" class="sf-btn sf-btn--white">Hotel Departure Options</a>
+        <a href="{% url 'core:contact' %}" class="sf-btn sf-btn--violet">Contact &amp; Directions &rarr;</a>
+      </div>
+    </div>
+
+    <div class="sf-panel">
+      <p class="sf-eyebrow">Direct Reservations Desk</p>
+      <h3 style="margin-bottom:12px;">{{ business.public_name }}</h3>
+      <ul style="list-style:none;margin:0 0 18px;padding:0;display:grid;gap:8px;font-size:0.94rem;">
+        <li><strong>Service Area:</strong> Lake Naivasha, Nakuru County, Kenya</li>
+        <li><strong>Phone &amp; WhatsApp:</strong> <a href="{{ business.tel_url }}" style="color:var(--sf-accessible-violet);font-weight:700;" data-sf-track="phone_clicked" data-sf-loc="home_location">{{ business.phone_display }}</a></li>
+        <li><strong>Lead Captains:</strong> Captain Peter &amp; Captain James</li>
+        <li><strong>Operating Hours:</strong> {{ business.departure_hours|default:'Daily 06:30 – 18:00 EAT (weather permitting)' }}</li>
+        <li><strong>Hotel Pickups:</strong> Confirmed directly by property &amp; lake level</li>
+      </ul>
+      <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" style="width:100%;" data-sf-track="whatsapp_direct_clicked" data-sf-loc="home_location">
+        Message Sunfish on WhatsApp &nearr;
+      </a>
+    </div>
+  </div>
+</section>
+
+{# 14. Questions Before You Go (Homepage Quick FAQs) #}
 <section class="sf-section" aria-labelledby="home-faq-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
       <div>
-        <p class="sf-eyebrow">Before You Go</p>
+        <p class="sf-eyebrow">Questions Before You Go</p>
         <h2 id="home-faq-heading">{% trans 'Frequently Asked Questions' %}</h2>
       </div>
       <a href="{% url 'core:faqs' %}" class="sf-link-arrow">View all FAQs &rarr;</a>
@@ -449,7 +533,7 @@
   </div>
 </section>
 
-{# 14. Final Ultraviolet CTA Banner #}
+{# 15. Final Ultraviolet CTA Banner #}
 <section class="sf-section sf-section--tight" aria-labelledby="final-cta-heading">
   <div class="sf-container">
     <div class="sf-cta-banner">
@@ -466,7 +550,7 @@
         </svg>
         <div>
           <h2 id="final-cta-heading" style="color:#FFFFFF;margin-bottom:4px;">{% trans 'Ready for a Lake Naivasha boat ride?' %}</h2>
-          <p>Chat directly with {{ business.public_name }} on WhatsApp for fast confirmation with our local team, or use our optional trip planner.</p>
+          <p>Chat directly with {{ business.public_name }} ({{ business.phone_display }}) on WhatsApp for fast confirmation with Captains Peter &amp; James, or use our optional trip planner.</p>
         </div>
       </div>
       <div class="sf-cta-banner__actions">

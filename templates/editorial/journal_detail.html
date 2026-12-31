@@ -1,60 +1,137 @@
 {% extends 'base.html' %}
-{% load sunfish_media %}
-{% block title %}{{ article.seo_title|default:article.title }}{% endblock %}
+{% load static i18n sunfish_media %}
+{% block title %}{{ article.seo_title|default:article.title }} | {{ business.public_name }}{% endblock %}
 {% block meta_description %}{{ article.meta_description|default:article.excerpt }}{% endblock %}
 {% block og_type %}article{% endblock %}
 {% block content %}
-<section class="sf-page-hero">
-  <div class="sf-container">
-    <nav aria-label="Breadcrumb">
-      <ol class="sf-breadcrumbs">
-        <li><a href="{% url 'core:home' %}">Home</a> /</li>
-        <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a> /</li>
-        <li aria-current="page">{{ article.title }}</li>
-      </ol>
-    </nav>
-    <p class="sf-eyebrow" style="color:#C8F04A;">{{ article.get_cluster_display }} &middot; Reviewed {{ article.last_reviewed_at }}</p>
-    <h1>{{ article.title }}</h1>
-    <p>By {{ article.public_byline }} &middot; {{ article.reading_minutes }} min read</p>
+<article lang="en">
+  <header class="sf-page-hero">
+    <div class="sf-container" style="max-width:1000px;">
+      <nav aria-label="Breadcrumb">
+        <ol class="sf-breadcrumbs">
+          <li><a href="{% url 'core:home' %}">Home</a> /</li>
+          <li><a href="{% url 'editorial:journal_list' %}">{% trans "Captain's Journal" %}</a> /</li>
+          <li aria-current="page">{{ article.title }}</li>
+        </ol>
+      </nav>
+      <p class="sf-eyebrow" style="color:#C8F04A;">{{ article.get_cluster_display }} &nbsp;/&nbsp; {{ article.reading_minutes }} min read</p>
+      <h1>{{ article.title }}</h1>
+      <p style="font-size:1.06rem;max-width:780px;color:rgba(255,255,255,0.88);margin:0 0 12px;">{{ article.excerpt }}</p>
+      <p style="font-size:0.9rem;color:rgba(255,255,255,0.78);margin:0;">
+        By
+        {% if verified_author_captain %}
+        <a href="{{ verified_author_captain.get_absolute_url }}" style="color:#C8F04A;text-decoration:underline;font-weight:700;">{{ verified_author_captain.public_name }}</a>
+        {% else %}
+        {{ article.public_byline }}
+        {% endif %}
+        {% if verified_reviewer_captain %}
+        &middot; Peer-reviewed by <a href="{{ verified_reviewer_captain.get_absolute_url }}" style="color:#EEF1FF;text-decoration:underline;">{{ verified_reviewer_captain.public_name }}</a>
+        {% endif %}
+        &middot; Updated {{ article.last_reviewed_at|date:'j F Y' }}
+      </p>
+      {% if language_code != 'en' %}
+      <p style="margin:10px 0 0;font-size:0.84rem;color:rgba(255,255,255,0.72);">This editorial guide is currently available in English.</p>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="sf-container" style="max-width:1000px;margin-top:28px;">
+    <div style="border-radius:18px;overflow:hidden;border:1px solid var(--sf-border);box-shadow:var(--sf-shadow-card);">
+      {% sunfish_picture article.hero_photo_key 'editorial_16_10' '(max-width: 1000px) 94vw, 960px' '' True %}
+    </div>
   </div>
-</section>
-<section class="sf-section">
-  <div class="sf-container" style="max-width:840px;">
-    <div class="sf-panel sf-panel--lavender" style="margin-bottom:24px;">
-      <p class="sf-eyebrow">Quick Answer</p>
+
+  <div class="sf-container sf-section" style="max-width:840px;padding-top:34px;">
+    {% if article.direct_answer %}
+    <aside class="sf-answer-box" style="margin-bottom:26px;">
+      <p class="sf-eyebrow" style="margin-bottom:6px;">THE SHORT ANSWER</p>
       <p style="margin:0;font-weight:500;">{{ article.direct_answer }}</p>
-    </div>
+    </aside>
+    {% endif %}
 
-    <div style="border-radius:16px;overflow:hidden;margin-bottom:24px;">
-      {% sunfish_picture article.hero_photo_key 'editorial_16_10' '(max-width: 840px) 94vw, 800px' '' True %}
-    </div>
+    {% if article_toc %}
+    <nav class="sf-article-toc" aria-label="In this guide">
+      <p class="sf-eyebrow" style="margin-bottom:10px;">IN THIS GUIDE</p>
+      <div class="sf-article-toc__links">
+        {% for heading in article_toc %}
+        <a href="#{{ heading.id }}">{{ heading.title }} &nearr;</a>
+        {% endfor %}
+      </div>
+    </nav>
+    {% endif %}
 
-    <div class="sf-article-body" style="font-size:1.05rem;line-height:1.75;margin-bottom:28px;">{{ article.body|safe }}</div>
+    <div class="sf-article-body" style="font-size:1.05rem;line-height:1.78;margin-bottom:32px;">{{ article_body|safe }}</div>
 
     {% if article.related_experience %}
-    <div class="sf-panel" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
-      <div>
-        <p class="sf-eyebrow">Related Experience</p>
-        <h3 style="margin-bottom:4px;">{{ article.related_experience.title }}</h3>
-        <p class="sf-muted" style="margin:0;">{{ article.related_experience.duration_display }} &middot; {{ article.related_experience.capacity_display }}</p>
+    <aside class="sf-panel sf-panel--lavender" style="margin-bottom:26px;border-left:4px solid var(--sf-ultraviolet);">
+      <p class="sf-eyebrow" style="margin-bottom:6px;">RECOMMENDED NEXT STEP</p>
+      <h2 style="font-size:1.45rem;margin:0 0 8px;">{{ article.related_experience.title }}</h2>
+      <p class="sf-muted" style="margin:0 0 14px;">
+        {{ article.related_experience.summary }}
+        <strong>({{ article.related_experience.duration_display }} &middot; {{ article.related_experience.capacity_display }})</strong>
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;">
+        <a href="{{ article.related_experience.get_absolute_url }}" class="sf-btn sf-btn--violet">View Experience Details &rarr;</a>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="guide_recommended_tour">Enquire on WhatsApp &nearr;</a>
       </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a href="{{ article.related_experience.get_absolute_url }}" class="sf-btn sf-btn--violet">View Experience &rarr;</a>
-        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime">WhatsApp Us</a>
+    </aside>
+    {% endif %}
+
+    {% if verified_author_captain %}
+    <aside class="sf-panel sf-author-card" style="margin-bottom:26px;">
+      {% if verified_author_captain.photo_key %}
+      <a href="{{ verified_author_captain.get_absolute_url }}" class="sf-author-card__avatar">
+        {% sunfish_picture verified_author_captain.photo_key 'card_4_3' '120px' %}
+      </a>
+      {% endif %}
+      <div class="sf-author-card__body">
+        <p class="sf-eyebrow" style="margin-bottom:4px;">WRITTEN BY SUNFISH CAPTAIN</p>
+        <h3 style="margin:0 0 4px;font-size:1.2rem;">
+          <a href="{{ verified_author_captain.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ verified_author_captain.public_name }}</a>
+        </h3>
+        <p style="margin:0 0 8px;font-size:0.88rem;font-weight:700;color:var(--sf-accessible-violet);">{{ verified_author_captain.role_title }}</p>
+        <p class="sf-muted" style="margin:0 0 10px;font-size:0.9rem;">{{ verified_author_captain.bio }}</p>
+        <div style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;font-size:0.86rem;">
+          <a href="{% url 'editorial:journal_list' %}?captain={{ verified_author_captain.slug }}" class="sf-link-arrow">All {{ author_guide_count }} guides by {{ verified_author_captain.public_name }} &rarr;</a>
+          {% if verified_reviewer_captain %}
+          <span class="sf-muted"><strong>Peer-reviewed by:</strong> <a href="{{ verified_reviewer_captain.get_absolute_url }}" style="color:var(--sf-accessible-violet);font-weight:600;">{{ verified_reviewer_captain.public_name }}</a></span>
+          {% endif %}
+        </div>
       </div>
-    </div>
+    </aside>
     {% endif %}
 
     {% if article.sources.all %}
-    <div class="sf-panel" style="font-size:0.88rem;">
-      <h3 style="font-size:1rem;">Fact Provenance &amp; Review</h3>
+    <aside class="sf-panel" style="margin-bottom:26px;font-size:0.88rem;">
+      <p class="sf-eyebrow" style="margin-bottom:8px;">SOURCES &amp; FACT CHECKING</p>
       <ul style="margin:0;padding-left:18px;">
         {% for src in article.sources.all %}
-        <li><strong>{{ src.source_name }}</strong> (verified {{ src.verified_at }}): {{ src.claim_supported }}</li>
+        <li><strong>{{ src.source_name }}</strong> (verified {{ src.verified_at|date:'j F Y' }}): {{ src.claim_supported }}</li>
         {% endfor %}
       </ul>
-    </div>
+    </aside>
     {% endif %}
+
+    <div class="sf-article-related" style="margin-bottom:28px;">
+      <p class="sf-eyebrow" style="margin-bottom:10px;">KEEP EXPLORING</p>
+      <div class="sf-article-related__list">
+        <a href="{% url 'core:home' %}">Plan a Lake Naivasha boat ride with {{ business.public_name }} &nearr;</a>
+        <a href="{% url 'core:prices' %}">Compare 2027 Lake Naivasha boat ride prices &amp; Crescent Island fees &nearr;</a>
+        <a href="{% url 'pickup:pickup_list' %}">Check boat departure options from your Naivasha hotel &nearr;</a>
+        {% for related in related_articles %}
+        <a href="{{ related.get_absolute_url }}">{{ related.title }} &nearr;</a>
+        {% endfor %}
+      </div>
+    </div>
+
+    <div class="sf-answer-box">
+      <h2 style="font-size:1.6rem;margin:0 0 8px;">Ready to plan your Lake Naivasha day?</h2>
+      <p class="sf-muted" style="margin:0 0 16px;">Browse {{ business.public_name }} boat experiences or message Captains Peter &amp; James's reservations desk directly on WhatsApp ({{ business.phone_display }}).</p>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--violet">{% trans 'Explore boat rides' %} &rarr;</a>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="guide_footer">{% trans 'WhatsApp to Book' %} &nearr;</a>
+      </div>
+    </div>
   </div>
-</section>
+</article>
 {% endblock %}

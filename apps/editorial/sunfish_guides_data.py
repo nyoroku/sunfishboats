@@ -8,6 +8,7 @@ SUNFISH_GUIDES = [
     # 1. Featured — Pricing & Per-Boat vs Per-Person
     {
         'slug': 'lake-naivasha-boat-ride-prices-guide',
+        'captain_slug': 'captain-peter',
         'title': 'Lake Naivasha Boat Ride Prices (2027): Per Boat vs Per Person Explained',
         'cluster': 'PRICE_PLANNING',
         'is_featured': True,
@@ -55,6 +56,7 @@ SUNFISH_GUIDES = [
     # 2. Featured — Cruise Cost Per Hour
     {
         'slug': 'boat-cruise-cost-per-hour-lake-naivasha',
+        'captain_slug': 'captain-peter',
         'title': 'Lake Naivasha Boat Cruise Cost Per Hour: What to Budget in 2027',
         'cluster': 'PRICE_PLANNING',
         'is_featured': True,
@@ -92,6 +94,7 @@ SUNFISH_GUIDES = [
     # 3. Featured — Crescent Island Transfer & Walking Safari
     {
         'slug': 'crescent-island-boat-transfer-and-walking-safari',
+        'captain_slug': 'captain-peter',
         'title': 'Crescent Island Boat Transfer & Walking Safari: Complete 2027 Guide',
         'cluster': 'CRESCENT_ISLAND',
         'is_featured': True,
@@ -133,6 +136,7 @@ SUNFISH_GUIDES = [
     # 4. Featured — Best Time of Day
     {
         'slug': 'best-time-for-a-lake-naivasha-boat-ride',
+        'captain_slug': 'captain-james',
         'title': 'Best Time of Day for a Lake Naivasha Boat Ride (Morning vs Sunset)',
         'cluster': 'TIME_OF_DAY',
         'is_featured': True,
@@ -168,6 +172,7 @@ SUNFISH_GUIDES = [
     # 5. Featured — Wildlife, Hippos & Birdwatching
     {
         'slug': 'lake-naivasha-wildlife-hippos-and-birdwatching',
+        'captain_slug': 'captain-james',
         'title': 'Wildlife & Birdwatching on Lake Naivasha: Hippos, Eagles & Over 400 Bird Species',
         'cluster': 'WILDLIFE',
         'is_featured': True,
@@ -204,6 +209,7 @@ SUNFISH_GUIDES = [
     # 6. Featured — Are There Crocodiles in Lake Naivasha?
     {
         'slug': 'are-there-crocodiles-in-lake-naivasha',
+        'captain_slug': 'captain-james',
         'title': 'Are There Crocodiles in Lake Naivasha? Honest 2027 Facts for Visitors',
         'cluster': 'LOCAL_EXPERTISE',
         'is_featured': True,
@@ -235,6 +241,7 @@ SUNFISH_GUIDES = [
     # 7. Lake Naivasha Entrance Fee Myth
     {
         'slug': 'lake-naivasha-entrance-fee-explained',
+        'captain_slug': 'captain-peter',
         'title': 'Lake Naivasha Entrance Fee Explained: Is There a Gate Ticket to Visit?',
         'cluster': 'PRICE_PLANNING',
         'is_featured': False,
@@ -269,6 +276,7 @@ SUNFISH_GUIDES = [
     # 8. Can You Swim in Lake Naivasha?
     {
         'slug': 'can-you-swim-in-lake-naivasha-safety-guide',
+        'captain_slug': 'captain-james',
         'title': 'Can You Swim in Lake Naivasha? Safety, Hippos & Bilharzia Facts',
         'cluster': 'LOCAL_EXPERTISE',
         'is_featured': False,
@@ -297,6 +305,7 @@ SUNFISH_GUIDES = [
     # 9. Malaria Risk in Naivasha
     {
         'slug': 'malaria-risk-in-naivasha-altitude-facts',
+        'captain_slug': 'captain-james',
         'title': 'Is Naivasha a Malaria Zone? Altitude, Mosquitoes & Practical Health Tips',
         'cluster': 'LOCAL_EXPERTISE',
         'is_featured': False,
@@ -326,6 +335,7 @@ SUNFISH_GUIDES = [
     # 10. Nairobi to Naivasha Matatu Stage & Road Guide
     {
         'slug': 'nairobi-to-naivasha-matatu-stage-and-road-guide',
+        'captain_slug': 'captain-peter',
         'title': 'Nairobi to Naivasha by Matatu or Car (2027): Stages, Travel Time & Lakeside Access',
         'cluster': 'LOGISTICS',
         'is_featured': False,
@@ -360,6 +370,7 @@ SUNFISH_GUIDES = [
     # 11. Getting to Lake Naivasha Boat Launch from Nairobi
     {
         'slug': 'getting-to-lake-naivasha-from-nairobi-boat-launch',
+        'captain_slug': 'captain-peter',
         'title': 'Getting to Lake Naivasha From Nairobi for a Seamless Day Boat Trip',
         'cluster': 'LOGISTICS',
         'is_featured': False,
@@ -387,6 +398,7 @@ SUNFISH_GUIDES = [
     # 12. Hell's Gate & Ol Njorowa Gorge Guide
     {
         'slug': 'hells-gate-and-ol-njorowa-gorge-naivasha-guide',
+        'captain_slug': 'captain-peter',
         'title': "Pairing Lake Naivasha With Hell's Gate National Park & Ol Njorowa Gorge",
         'cluster': 'LOGISTICS',
         'is_featured': False,
@@ -419,6 +431,7 @@ SUNFISH_GUIDES = [
     # 13. Great Rift Valley Viewpoint Guide
     {
         'slug': 'great-rift-valley-viewpoint-stop-guide',
+        'captain_slug': 'captain-james',
         'title': 'Great Rift Valley Viewpoint: Best Stop on the Way to Lake Naivasha',
         'cluster': 'LOGISTICS',
         'is_featured': False,
@@ -444,6 +457,7 @@ SUNFISH_GUIDES = [
     # 14. Is Lake Naivasha Worth Visiting?
     {
         'slug': 'is-lake-naivasha-worth-visiting-day-trip-guide',
+        'captain_slug': 'captain-james',
         'title': 'Is Lake Naivasha Worth Visiting in 2027? Honest Pros, Cons & Itinerary Ideas',
         'cluster': 'OCCASIONS',
         'is_featured': False,
@@ -475,6 +489,7 @@ SUNFISH_GUIDES = [
     # 15. How to Compare Lake Naivasha Boat Operators
     {
         'slug': 'how-to-compare-lake-naivasha-boat-operators',
+        'captain_slug': 'captain-james',
         'title': 'How to Choose a Reliable Lake Naivasha Boat Operator: 7-Point Checklist',
         'cluster': 'LOCAL_EXPERTISE',
         'is_featured': False,
@@ -503,6 +518,7 @@ SUNFISH_GUIDES = [
     # 16. Private vs Shared Boat Rides
     {
         'slug': 'private-vs-shared-boat-rides-lake-naivasha',
+        'captain_slug': 'captain-peter',
         'title': 'Private Boat Charter vs Shared Boat Ride on Lake Naivasha',
         'cluster': 'OCCASIONS',
         'is_featured': False,
@@ -527,6 +543,7 @@ SUNFISH_GUIDES = [
     # 17. Family Boat Rides & Safety Guide
     {
         'slug': 'family-boat-rides-lake-naivasha-safety-guide',
+        'captain_slug': 'captain-peter',
         'title': 'Family Boat Rides on Lake Naivasha: Children, Life Jackets & Packing Checklist',
         'cluster': 'OCCASIONS',
         'is_featured': False,
@@ -555,6 +572,7 @@ SUNFISH_GUIDES = [
     # 18. Photography & Sunrise Light
     {
         'slug': 'lake-naivasha-photography-and-sunrise-light',
+        'captain_slug': 'captain-james',
         'title': 'Lake Naivasha Photography Guide: Sunrise Light, Lenses & Boat Seating',
         'cluster': 'WILDLIFE',
         'is_featured': False,
@@ -581,6 +599,7 @@ SUNFISH_GUIDES = [
     # 19. Weather, Wind Patterns & Safe Rescheduling
     {
         'slug': 'lake-naivasha-weather-safety-and-cancellation-guide',
+        'captain_slug': 'captain-james',
         'title': 'Lake Naivasha Weather, Wind Patterns & Safe Rescheduling Policy',
         'cluster': 'LOCAL_EXPERTISE',
         'is_featured': False,
@@ -607,6 +626,7 @@ SUNFISH_GUIDES = [
     # 20. Group Charter & Travel Agency B2B Guide
     {
         'slug': 'planning-a-group-or-agency-boat-charter-naivasha',
+        'captain_slug': 'captain-peter',
         'title': 'Planning a Group Charter or Travel Agency Boat Itinerary on Lake Naivasha',
         'cluster': 'OCCASIONS',
         'is_featured': False,

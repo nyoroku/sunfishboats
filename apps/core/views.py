@@ -46,8 +46,11 @@ class HomeView(TemplateView):
         from apps.core.media import load_media_manifest
         manifest = load_media_manifest()
         gallery_keys = ['hippos', 'fish-eagles', 'giraffes', 'sunset', 'zebras', 'pelican']
-        published_guides = list(EditorialArticle.objects.published().select_related('related_experience').order_by('-is_featured', '-published_at'))
+        published_guides = list(EditorialArticle.objects.published().select_related('related_experience', 'author_captain').order_by('-is_featured', '-published_at'))
         guide_by_slug = {g.slug: g for g in published_guides}
+        captains = list(Captain.objects.filter(is_active=True).order_by('order', 'name'))
+        for cap in captains:
+            cap.guide_count = sum(1 for g in published_guides if g.author_captain_id == cap.pk and g.captain_review_consent)
 
         ctx['is_home_hero'] = True
         ctx['all_experiences'] = published
@@ -64,7 +67,7 @@ class HomeView(TemplateView):
         ctx['gallery_preview'] = [
             {'key': k, 'alt': manifest[k]['alt']} for k in gallery_keys if k in manifest
         ]
-        ctx['captains'] = list(Captain.objects.filter(is_active=True).order_by('order', 'name'))
+        ctx['captains'] = captains
         ctx['published_reviews'] = list(ReviewSnapshot.objects.filter(is_published=True).exclude(verification_evidence='')[:4])
         ctx['page_schema_json'] = build_collection_graph_json(
             build_canonical_url('/'),

@@ -24,8 +24,11 @@ class Command(BaseCommand):
     def handle(self, *args, **options):
         today = timezone.localdate()
 
-        # 1. BusinessProfile & LaunchPoint (staging synthetic placeholder)
+        # 1. BusinessProfile & LaunchPoint (owner-confirmed phone +254 742 410 325)
         profile = BusinessProfile.get_solo()
+        profile.phone_display = '+254 742 410 325'
+        profile.phone_e164 = '+254742410325'
+        profile.whatsapp_digits = '254742410325'
         profile.departure_hours = 'Daily 06:30 – 18:00 EAT (subject to weather)'
         profile.office_hours = 'Daily 06:30 – 19:00 EAT'
         profile.save()
@@ -41,18 +44,19 @@ class Command(BaseCommand):
             },
         )
 
-        # 2. Captains (Peter & James — owner confirmed names; credentials blank until verified)
+        # 2. Captains (Peter & James — owner confirmed names + stock portraits requested 31 Dec 2026)
         peter, _ = Captain.objects.update_or_create(
             slug='captain-peter',
             defaults={
                 'name': 'Captain Peter',
                 'display_name': 'Captain Peter',
-                'role_title': 'Lead Lake Safari & Crescent Island Captain',
-                'bio': 'Captain Peter guides wildlife cruises, Crescent Island crossings, and family outings across Lake Naivasha with calm water pacing and attentive safety briefings.',
+                'role_title': 'Lead Lake Safari, Crescent Island & Family Captain',
+                'bio': 'Captain Peter specializes in Crescent Island boat crossings, transparent family and group logistics, hotel jetty boarding coordination, and calm-water Lake Naivasha safaris tailored for visitors travelling from Nairobi.',
                 'languages': 'English, Swahili',
-                'route_specialties': 'Hippo channels, Crescent Island crossings, family & private lake cruises',
-                'photo_key': 'jetty',
-                'verification_evidence': 'Captain name confirmed by Sunfish product owner (31 Dec 2026); portrait & credentials pending owner upload.',
+                'route_specialties': 'Crescent Island crossings, family boat rides, hotel pickups, private & group charters, Nairobi day-trip planning',
+                'photo_key': 'captain-peter',
+                'photo_consent_recorded': True,
+                'verification_evidence': 'Captain name & illustrative CC0 stock portrait confirmed by Sunfish product owner (31 Dec 2026).',
                 'verified_at': today,
                 'order': 1,
                 'is_active': True,
@@ -63,17 +67,19 @@ class Command(BaseCommand):
             defaults={
                 'name': 'Captain James',
                 'display_name': 'Captain James',
-                'role_title': 'Senior Wildlife, Birding & Sunset Captain',
-                'bio': 'Captain James leads early-morning birdwatching, golden-hour sunset rides, and photography charters along the quiet papyrus bays of Lake Naivasha.',
+                'role_title': 'Senior Wildlife, Birding, Photography & Lake Safety Captain',
+                'bio': 'Captain James leads early-morning birdwatching outings, golden-hour sunset cruises, and low-angle photography charters across Lake Naivasha’s papyrus bays, sharing local knowledge on hippo behavior, weather reading, and water safety.',
                 'languages': 'English, Swahili',
-                'route_specialties': 'African fish eagle territories, sunrise photography, sunset lake cruises',
-                'photo_key': 'shoreline',
-                'verification_evidence': 'Captain name confirmed by Sunfish product owner (31 Dec 2026); portrait & credentials pending owner upload.',
+                'route_specialties': 'Hippo safety buffers, African fish eagle territories, sunrise & sunset photography, lake weather & safety',
+                'photo_key': 'captain-james',
+                'photo_consent_recorded': True,
+                'verification_evidence': 'Captain name & illustrative CC0 stock portrait confirmed by Sunfish product owner (31 Dec 2026).',
                 'verified_at': today,
                 'order': 2,
                 'is_active': True,
             },
         )
+        captains_by_slug = {'captain-peter': peter, 'captain-james': james}
 
         # 3. External Fee Components (2026 expired reference + clearly marked synthetic staging test 2027)
         ci_citizen, _ = FeeComponent.objects.update_or_create(
@@ -442,10 +448,11 @@ class Command(BaseCommand):
                 },
             )
 
-        # 6. 20 Original Fact-Checked Sunfish 2027 Guides (PRD §13 + full SERP depth)
+        # 6. 20 Original Fact-Checked Sunfish 2027 Guides (10 Captain Peter + 10 Captain James)
         for guide in SUNFISH_GUIDES:
             title = guide['title']
             direct = guide['direct_answer']
+            assigned_captain = captains_by_slug.get(guide.get('captain_slug', 'captain-peter'), peter)
             art, _ = EditorialArticle.objects.update_or_create(
                 slug=guide['slug'],
                 defaults={
@@ -458,6 +465,8 @@ class Command(BaseCommand):
                     'excerpt': direct[:260],
                     'body': guide['body'].strip(),
                     'hero_photo_key': guide['photo'],
+                    'author_captain': assigned_captain,
+                    'captain_review_consent': True,
                     'related_experience': created_exps.get(guide['exp_code']),
                     'seo_title': f'{title[:52]} | Sunfish',
                     'meta_description': direct[:155],

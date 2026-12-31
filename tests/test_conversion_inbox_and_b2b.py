@@ -39,7 +39,7 @@ class ConversionInboxAndB2BTests(TestCase):
             resp = self.client.get(route)
             self.assertEqual(resp.status_code, 200)
             soup = BeautifulSoup(resp.content, 'html.parser')
-            wa_links = [a['href'] for a in soup.find_all('a', href=True) if 'wa.me/254700000000' in a['href']]
+            wa_links = [a['href'] for a in soup.find_all('a', href=True) if 'wa.me/254742410325' in a['href']]
             self.assertGreaterEqual(len(wa_links), 1, f'Missing direct native wa.me link on {route}')
 
     def test_A06_CV03_idempotent_replay_and_409_payload_conflict_and_A11_token_anti_idor(self):
@@ -294,4 +294,4 @@ class ConversionInboxAndB2BTests(TestCase):
             self.assertEqual(self.client.get('/travel-agency-partnerships/').status_code, 404)
             home = self.client.get('/')
             self.assertEqual(home.status_code, 200)
-            self.assertIn('wa.me/254700000000', home.content.decode('utf-8'))
+            self.assertIn('wa.me/254742410325', home.content.decode('utf-8'))

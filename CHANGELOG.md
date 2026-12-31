@@ -1,5 +1,15 @@
 # Changelog — Sunfish Boat Rides Naivasha
 
+## [2.0.0-rc3] — 2026-12-31
+### Vela/Nova Homepage Spin, Vela Article Format, 10/10 Captain Authorship, Logo & Dedicated Phone
+- Updated brand logo in header and footer (`templates/base.html`) to **`sunfish. BOAT RIDES NAIVASHA`**.
+- Configured owner-confirmed dedicated phone & WhatsApp line **`+254 742 410 325`** (`0742410325` / `wa.me/254742410325`) across `config/settings/base.py`, `BusinessProfile`, `seed_sunfish_staging.py`, and all native WhatsApp CTAs.
+- Added CC0 StockSnap portraits of smiling Black men for **Captain Peter** and **Captain James**, processed through `scripts/build_media_variants.py` into responsive AVIF/WebP (`278` variants across `18` keys).
+- Rebuilt homepage copywriting (`templates/core/home.html`) with an original Sunfish spin on Vela & Nova's persuasive commercial flow: Hotel-First prompt, 2027 Quick Facts, 3-pillar Sunfish Lake-Access Standard, 3-card Morning/Midday/Sunset Timing Guide, Crescent Island volcanic-rim walking safari + fee table, **Meet Captain Peter & Captain James** portrait cards, live HTMX estimator, Captain's Journal with captain filter pills, and Direct Reservations Desk (`+254 742 410 325`).
+- Rebuilt Captain's Journal detail (`templates/editorial/journal_detail.html`), list (`journal_list.html`), and Captain profiles (`captain_list.html`, `captain_detail.html`) in the Vela editorial format (`THE SHORT ANSWER`, auto-anchored `IN THIS GUIDE` TOC, `RECOMMENDED NEXT STEP`, `WRITTEN BY SUNFISH CAPTAIN` portrait bio card with peer-reviewer attribution, `SOURCES & FACT CHECKING`, and `KEEP EXPLORING`).
+- Divided all 20 guides equally (**10 Captain Peter** on pricing, Crescent Island, family, groups & Nairobi logistics; **10 Captain James** on wildlife, birding, crocodiles, swimming, malaria, photography & weather safety) with `?captain=` filtering on `/journal/`.
+- Verified **22/22** passing automated tests (`manage.py test tests`).
+
 ## [2.0.0-rc2] — 2026-12-31
 ### Content Breadth, 2027 Footer & 10-Language Internationalization
 - Upgraded footer copyright and policy notes to **`© 2027 Sunfish Boat Rides Naivasha`** and reinforced `Sunfish Boat Rides Naivasha` branding across header, hero, body copy, and footer.
