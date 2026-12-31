@@ -13,8 +13,9 @@ from apps.catalogue.models import (
     ExperienceOption, GBPService, ItineraryStep, PickupOffering,
 )
 from apps.core.models import BusinessProfile, LaunchPoint
-from apps.editorial.models import ArticleSource, Captain, EditorialArticle, FAQ
-from apps.editorial.sunfish_guides_data import SUNFISH_FAQS, SUNFISH_GUIDES
+from apps.editorial.management.commands.seed_200_guides import seed_all_200_guides
+from apps.editorial.models import Captain, EditorialArticle, FAQ
+from apps.editorial.sunfish_guides_data import SUNFISH_FAQS
 from apps.pricing.models import FeeComponent, Tariff
 
 
@@ -448,39 +449,8 @@ class Command(BaseCommand):
                 },
             )
 
-        # 6. 20 Original Fact-Checked Sunfish 2027 Guides (10 Captain Peter + 10 Captain James)
-        for guide in SUNFISH_GUIDES:
-            title = guide['title']
-            direct = guide['direct_answer']
-            assigned_captain = captains_by_slug.get(guide.get('captain_slug', 'captain-peter'), peter)
-            art, _ = EditorialArticle.objects.update_or_create(
-                slug=guide['slug'],
-                defaults={
-                    'title': title,
-                    'cluster': guide['cluster'],
-                    'status': 'PUBLISHED',
-                    'is_active': True,
-                    'is_featured': guide['is_featured'],
-                    'direct_answer': direct,
-                    'excerpt': direct[:260],
-                    'body': guide['body'].strip(),
-                    'hero_photo_key': guide['photo'],
-                    'author_captain': assigned_captain,
-                    'captain_review_consent': True,
-                    'related_experience': created_exps.get(guide['exp_code']),
-                    'seo_title': f'{title[:52]} | Sunfish',
-                    'meta_description': direct[:155],
-                    'published_at': today,
-                    'last_reviewed_at': today,
-                },
-            )
-            if not art.sources.exists():
-                ArticleSource.objects.create(
-                    article=art,
-                    source_name='Sunfish Boat Rides Naivasha Operational Review (2027)',
-                    claim_supported='Lake Naivasha timings, wildlife safety, and transparent fee separation guidance',
-                    verified_at=today,
-                )
+        # 6. 200 Original Fact-Checked Sunfish 2027 Guides (100 Captain Peter + 100 Captain James)
+        seed_all_200_guides()
 
         # 7. Original Sunfish FAQs (Consumer + B2B Agency)
         active_questions = []

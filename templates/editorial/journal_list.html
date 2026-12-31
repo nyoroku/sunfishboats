@@ -1,17 +1,17 @@
 {% extends 'base.html' %}
 {% load i18n sunfish_media %}
-{% block title %}{% if active_captain_obj %}Guides by {{ active_captain_obj.public_name }}{% else %}Captain's Journal — Lake Naivasha Guides{% endif %} | {{ business.public_name }}{% endblock %}
+{% block title %}{% if active_captain_obj %}Guides by {{ active_captain_obj.public_name }}{% else %}Captain's Journal — {{ all_guides_total }} Lake Naivasha Guides{% endif %}{% if page_obj.number > 1 %} — Page {{ page_obj.number }}{% endif %} | {{ business.public_name }}{% endblock %}
 {% block content %}
 <section class="sf-page-hero">
   <div class="sf-container">
     <nav aria-label="Breadcrumb"><ol class="sf-breadcrumbs"><li><a href="{% url 'core:home' %}">Home</a> /</li><li aria-current="page">{% trans "Captain's Journal" %}</li></ol></nav>
-    <p class="sf-eyebrow" style="color:#C8F04A;">{{ business.public_name|upper }} &middot; FIELD GUIDES</p>
+    <p class="sf-eyebrow" style="color:#C8F04A;">{{ business.public_name|upper }} &middot; {{ all_guides_total }} FIELD GUIDES</p>
     <h1>{% if active_captain_obj %}Field Guides by {{ active_captain_obj.public_name }}{% else %}{% trans "Captain's Journal" %}{% endif %}</h1>
     <p>
       {% if active_captain_obj %}
-      {{ active_captain_obj.role_title }} &mdash; {{ active_captain_obj.route_specialties }}.
+      {{ active_captain_obj.role_title }} &mdash; {{ active_captain_obj.route_specialties }}. Showing {{ paginator.count }} guides authored by {{ active_captain_obj.public_name }}.
       {% else %}
-      20 original, fact-checked Lake Naivasha guides split equally between Captain Peter (pricing, Crescent Island, family &amp; Nairobi logistics) and Captain James (wildlife, birding, sunrise/sunset light &amp; lake safety).
+      {{ all_guides_total }} original, fact-checked Lake Naivasha guides split equally between Captain Peter (100 guides on pricing, Crescent Island, hotels, Nairobi routes &amp; groups) and Captain James (100 guides on wildlife, birding, photography, seasons &amp; lake safety).
       {% endif %}
     </p>
   </div>
@@ -20,7 +20,7 @@
   <div class="sf-container">
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center;">
       <strong style="font-size:0.84rem;text-transform:uppercase;letter-spacing:0.06em;color:var(--sf-muted-ink);margin-right:4px;">Filter by Captain:</strong>
-      <a href="{% url 'editorial:journal_list' %}" class="sf-btn {% if not current_captain %}sf-btn--lime{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">All Captains ({{ paginator.count }})</a>
+      <a href="{% url 'editorial:journal_list' %}" class="sf-btn {% if not current_captain %}sf-btn--lime{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">All Captains ({{ all_guides_total }})</a>
       {% for cap in captains %}
       <a href="{% url 'editorial:journal_list' %}?captain={{ cap.slug }}" class="sf-btn {% if current_captain == cap.slug %}sf-btn--lime{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.86rem;">{{ cap.public_name }} ({{ cap.guide_count }})</a>
       {% endfor %}
@@ -28,8 +28,8 @@
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px;">
       {% for code, label in clusters %}
-      <a href="{% url 'editorial:journal_list' %}{% if code %}?cluster={{ code }}{% endif %}"
-         class="sf-btn {% if current_cluster == code and not current_captain %}sf-btn--violet{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.84rem;">{{ label }}</a>
+      <a href="{% url 'editorial:journal_list' %}{% if code %}?cluster={{ code }}{% if current_captain %}&captain={{ current_captain }}{% endif %}{% elif current_captain %}?captain={{ current_captain }}{% endif %}"
+         class="sf-btn {% if current_cluster == code %}sf-btn--violet{% else %}sf-btn--white{% endif %}" style="min-height:38px;padding:6px 14px;font-size:0.84rem;">{{ label }}</a>
       {% endfor %}
     </div>
 
@@ -52,6 +52,18 @@
       </article>
       {% endfor %}
     </div>
+
+    {% if is_paginated %}
+    <nav aria-label="Captain's Journal pagination" style="display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-top:36px;">
+      {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}{% if current_captain %}&captain={{ current_captain }}{% endif %}{% if current_cluster %}&cluster={{ current_cluster }}{% endif %}" class="sf-btn sf-btn--white">&larr; Previous</a>
+      {% endif %}
+      <span class="sf-muted" style="font-weight:700;font-size:0.92rem;">Page {{ page_obj.number }} of {{ paginator.num_pages }} ({{ paginator.count }} guides)</span>
+      {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}{% if current_captain %}&captain={{ current_captain }}{% endif %}{% if current_cluster %}&cluster={{ current_cluster }}{% endif %}" class="sf-btn sf-btn--violet">Next &rarr;</a>
+      {% endif %}
+    </nav>
+    {% endif %}
   </div>
 </section>
 {% endblock %}

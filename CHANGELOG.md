@@ -1,5 +1,12 @@
 # Changelog — Sunfish Boat Rides Naivasha
 
+## [2.0.0-rc4] — 2026-12-31
+### 200-Guide Captain's Journal Expansion (100 Captain Peter / 100 Captain James)
+- Built modular Vela-format renderer (`apps/editorial/renderer.py`) and 9 specialized content clusters (`apps/editorial/clusters/cluster_01..09`) adding 180 distinct guides to the 20 flagship guides for an exact total of **200 original Sunfish Boat Rides Naivasha guides** (`100 Captain Peter` on pricing, budgets, Nairobi/regional transport, hotels/jetties, Crescent Island combos & group/B2B occasions; `100 Captain James` on hippo/freshwater ecology, 400+ bird species, sunrise/sunset photography, 12 monthly weather guides, safety & reviews).
+- Created fail-closed bulk seeder `apps/editorial/management/commands/seed_200_guides.py` verifying 200 unique slugs/titles, exact 100/100 split, and zero sister-brand leakage, integrated into `seed_sunfish_staging`.
+- Added accessible pagination (`18` per page) to `/journal/` preserving `?captain=` and `?cluster=` filters, and capped captain profile previews to 12 featured guides with a link to all 100 guides per captain.
+- Verified **22/22** automated tests passing including full 200-guide leak scan, Vela article format, pagination, and 200+ `/journal/` sitemap entries.
+
 ## [2.0.0-rc3] — 2026-12-31
 ### Vela/Nova Homepage Spin, Vela Article Format, 10/10 Captain Authorship, Logo & Dedicated Phone
 - Updated brand logo in header and footer (`templates/base.html`) to **`sunfish. BOAT RIDES NAIVASHA`**.

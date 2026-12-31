@@ -43,7 +43,7 @@ class JournalListView(ListView):
     model = EditorialArticle
     template_name = 'editorial/journal_list.html'
     context_object_name = 'articles'
-    paginate_by = 20
+    paginate_by = 18
 
     def get_queryset(self):
         qs = EditorialArticle.objects.published().select_related('related_experience', 'author_captain').order_by('-is_featured', '-published_at', 'title')
@@ -65,6 +65,7 @@ class JournalListView(ListView):
         ctx['captains'] = captains
         ctx['current_captain'] = (self.request.GET.get('captain') or '').strip()
         ctx['active_captain_obj'] = next((c for c in captains if c.slug == ctx['current_captain']), None)
+        ctx['all_guides_total'] = EditorialArticle.objects.published().count()
         ctx['page_schema_json'] = build_collection_graph_json(
             build_canonical_url('/journal/'),
             "Captain's Journal — Lake Naivasha Guides | Sunfish Boat Rides Naivasha",
@@ -150,6 +151,6 @@ class CaptainDetailView(DetailView):
             .order_by('-is_featured', '-published_at', 'title')
         )
         ctx['captain_experiences'] = list(self.object.experiences.filter(status='PUBLISHED', is_active=True).order_by('order')[:6])
-        ctx['authored_articles'] = authored
+        ctx['authored_articles'] = authored[:12]
         ctx['authored_articles_total'] = len(authored)
         return ctx

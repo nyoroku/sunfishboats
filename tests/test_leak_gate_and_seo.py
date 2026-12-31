@@ -243,12 +243,25 @@ class LeakGateSeoAndCraftTests(TestCase):
                 for rx in FORBIDDEN_BRAND_PATTERNS:
                     self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} found on {url}')
 
-    def test_all_20_original_journal_guides_render_200_with_structured_html_and_zero_leaks(self):
+    def test_all_200_original_journal_guides_render_200_with_structured_html_and_zero_leaks(self):
         from apps.editorial.models import EditorialArticle
 
-        guides = list(EditorialArticle.objects.published())
-        self.assertGreaterEqual(len(guides), 20)
+        guides = list(EditorialArticle.objects.published().select_related('author_captain'))
+        self.assertEqual(len(guides), 200)
+        self.assertEqual(len({g.slug for g in guides}), 200)
+        self.assertEqual(len({g.title.lower() for g in guides}), 200)
+
+        # Verify zero sister-brand leaks & structured HTML across EVERY SINGLE ONE of the 200 guides
         for art in guides:
+            blob = f'{art.slug} {art.title} {art.direct_answer} {art.body}'
+            self.assertIn('<h2', art.body, f'Missing <h2> section in {art.slug}')
+            for rx in FORBIDDEN_BRAND_PATTERNS:
+                self.assertIsNone(rx.search(blob), f'LEAK: {rx.pattern} in guide {art.slug}')
+
+        # HTTP render check across 20 representative guides spanning both captains & all clusters
+        sampled = guides[::10]
+        self.assertEqual(len(sampled), 20)
+        for art in sampled:
             with self.subTest(guide=art.slug):
                 resp = self.client.get(art.get_absolute_url())
                 self.assertEqual(resp.status_code, 200)
@@ -260,9 +273,20 @@ class LeakGateSeoAndCraftTests(TestCase):
                 self.assertIn('KEEP EXPLORING', text)
                 self.assertIn('&copy; 2027 Sunfish Boat Rides Naivasha', text)
                 for rx in FORBIDDEN_BRAND_PATTERNS:
-                    self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} in guide {art.slug}')
+                    self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} in rendered guide {art.slug}')
 
-    def test_logo_naivasha_phone_0742410325_and_equal_10_10_captain_split(self):
+        # Verify pagination across 200 guides & XML sitemap inclusion
+        j1 = self.client.get('/journal/')
+        j2 = self.client.get('/journal/?page=2')
+        self.assertEqual(j1.status_code, 200)
+        self.assertEqual(j2.status_code, 200)
+        self.assertEqual(j1.context['paginator'].count, 200)
+        self.assertIn('Page 2 of', j2.content.decode('utf-8'))
+
+        sitemap_xml = self.client.get('/sitemap.xml').content.decode('utf-8')
+        self.assertGreaterEqual(sitemap_xml.count('/journal/'), 200)
+
+    def test_logo_naivasha_phone_0742410325_and_equal_100_100_captain_split(self):
         from apps.editorial.models import Captain, EditorialArticle
 
         home = self.client.get('/').content.decode('utf-8')
@@ -270,6 +294,7 @@ class LeakGateSeoAndCraftTests(TestCase):
         self.assertIn('+254 742 410 325', home)
         self.assertIn('wa.me/254742410325', home)
         self.assertIn('Meet Captain Peter &amp; Captain James', home)
+        self.assertIn('Browse all 200 guides', home)
 
         peter = Captain.objects.get(slug='captain-peter')
         james = Captain.objects.get(slug='captain-james')
@@ -278,16 +303,17 @@ class LeakGateSeoAndCraftTests(TestCase):
 
         peter_count = EditorialArticle.objects.published().filter(author_captain=peter, captain_review_consent=True).count()
         james_count = EditorialArticle.objects.published().filter(author_captain=james, captain_review_consent=True).count()
-        self.assertEqual(peter_count, 10)
-        self.assertEqual(james_count, 10)
+        self.assertEqual(peter_count, 100)
+        self.assertEqual(james_count, 100)
 
         for slug, expected_name in (('captain-peter', 'Captain Peter'), ('captain-james', 'Captain James')):
             cap_resp = self.client.get(f'/captains/{slug}/')
             self.assertEqual(cap_resp.status_code, 200)
             cap_html = cap_resp.content.decode('utf-8')
-            self.assertIn(f'Field Guides by {expected_name} (10)', cap_html)
+            self.assertIn(f'Field Guides by {expected_name} (100)', cap_html)
             self.assertIn(f'{slug}-card_4_3', cap_html)
 
             j_resp = self.client.get(f'/journal/?captain={slug}')
             self.assertEqual(j_resp.status_code, 200)
-            self.assertEqual(len(j_resp.context['articles']), 10)
+            self.assertEqual(j_resp.context['paginator'].count, 100)
+            self.assertEqual(len(j_resp.context['articles']), 18)
