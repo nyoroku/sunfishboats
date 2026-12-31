@@ -43,10 +43,27 @@ class HomeView(TemplateView):
         published = list(Experience.objects.published().prefetch_related('options__tariffs').order_by('order', 'code'))
         featured = [e for e in published if e.is_featured_on_home][:4] or published[:4]
 
+        from apps.core.media import load_media_manifest
+        manifest = load_media_manifest()
+        gallery_keys = ['hippos', 'fish-eagles', 'giraffes', 'sunset', 'zebras', 'pelican']
+        published_guides = list(EditorialArticle.objects.published().select_related('related_experience').order_by('-is_featured', '-published_at'))
+        guide_by_slug = {g.slug: g for g in published_guides}
+
         ctx['is_home_hero'] = True
         ctx['all_experiences'] = published
         ctx['featured_experiences'] = featured
-        ctx['featured_guides'] = list(EditorialArticle.objects.published().order_by('-is_featured', '-published_at')[:4])
+        ctx['pickups'] = list(PickupOffering.objects.filter(is_active=True).order_by('order', 'name'))
+        ctx['crescent_fees'] = list(
+            FeeComponent.objects.filter(stable_key='crescent_island_entry', approval_status='APPROVED', is_active=True)
+            .order_by('visitor_category')
+        )
+        ctx['featured_guides'] = published_guides[:6]
+        ctx['total_guides_count'] = len(published_guides)
+        ctx['topic_guides'] = guide_by_slug
+        ctx['home_faqs'] = list(FAQ.objects.filter(is_active=True).exclude(category='AGENCY_B2B').order_by('order', 'pk')[:10])
+        ctx['gallery_preview'] = [
+            {'key': k, 'alt': manifest[k]['alt']} for k in gallery_keys if k in manifest
+        ]
         ctx['captains'] = list(Captain.objects.filter(is_active=True).order_by('order', 'name'))
         ctx['published_reviews'] = list(ReviewSnapshot.objects.filter(is_published=True).exclude(verification_evidence='')[:4])
         ctx['page_schema_json'] = build_collection_graph_json(

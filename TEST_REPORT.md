@@ -9,13 +9,16 @@
 
 ## 1. Automated Django Acceptance & Security Suite (`manage.py test tests --verbosity=2`)
 
-All **18 automated acceptance tests** pass cleanly against an isolated test database (0 failures, 0 errors, 0 Django system check warnings):
+All **21 automated acceptance tests** pass cleanly against an isolated test database (0 failures, 0 errors, 0 Django system check warnings):
 
 | Test Module & Method | PRD Gates Covered | Verified Outcome |
 |---|---|---|
+| `test_2027_footer_and_enriched_homepage_sections` | Content & 2027 Upgrade | **PASS** — Verifies `© 2027 Sunfish Boat Rides Naivasha`, 2027 Quick Facts answer box, Hotel Jetty Checker, Crescent Island fee table, live homepage estimator, 12+ topic pills, and 10 homepage FAQs. |
+| `test_i18n_ten_languages_hreflang_and_arabic_rtl` | i18n & RTL | **PASS** — All 10 locales (`/`, `/sw/`, `/de/`, `/fr/`, `/es/`, `/it/`, `/pt/`, `/nl/`, `/zh-hans/`, `/ar/`) return `200 OK` with translated UI strings, `hreflang` + `x-default`, `dir="rtl"` strictly on `/ar/`, `© 2027` footer, and zero sister-brand leakage. |
+| `test_all_20_original_journal_guides_render_200_with_structured_html_and_zero_leaks` | Editorial Depth & `A11` | **PASS** — All 20 deep original Sunfish Boat Rides Naivasha guides return `200 OK` with structured HTML (`<h2>`), `© 2027` footer, and zero Nova/Vela/Salambo leaks. |
 | `test_A09_A11_zero_sister_brand_leakage_and_valid_html_seo_jsonld` | `A09`, `A11` | **PASS** — All 28 public HTML/XML/JSON/MD routes return `200 OK`, single H1, absolute canonical, valid JSON-LD (0 fabricated ratings), security headers (`nosniff`, `X-Request-ID`), full official name `Sunfish Boat Rides Naivasha`, 0 Nova/Vela/Salambo leaks, DRAFT tour `S13` returns 404 & excluded from `/sitemap.xml`. |
 | `test_A11_static_files_zero_sister_brand_leakage_and_DESIGN01_locked_tokens` | `A11`, `DESIGN01` | **PASS** — All 13 locked Electric hex colors & typography families present in `tokens.css`; zero sister-brand tokens in static assets. |
-| `test_IMG01_PERF02_media_variants_and_asset_budgets` | `IMG01`, `PERF02` | **PASS** — `sunfish-bundle.min.css` = **4.3 KB gz** (`<= 60 KB`), `sunfish-motion.min.js` = **0.9 KB gz** (`<= 25 KB`), total JS incl. HTMX/Alpine = **~33 KB gz** (`<= 120 KB`), 250 responsive AVIF/WebP variants all `<= 191.7 KB` (`<= 350 KB`), separate mobile/desktop hero `<source media>` + `fetchpriority="high"`. |
+| `test_IMG01_PERF02_media_variants_and_asset_budgets` | `IMG01`, `PERF02` | **PASS** — `sunfish-bundle.min.css` = **4.7 KB gz** (`<= 60 KB`), `sunfish-motion.min.js` = **0.9 KB gz** (`<= 25 KB`), total JS incl. HTMX/Alpine = **~33 KB gz** (`<= 120 KB`), 250 responsive AVIF/WebP variants all `<= 191.7 KB` (`<= 350 KB`), separate mobile/desktop hero `<source media>` + `fetchpriority="high"`. |
 | `test_staging_robots_blocks_all_crawlers` / `test_production_robots_exposes_sitemap_and_blocks_private_paths` | `A09`, `A11` | **PASS** — Staging forces `Disallow: /` + `X-Robots-Tag: noindex, nofollow`; production exposes `Sitemap:` while disallowing `/staff/`, `/booking/`, `/estimate/`, `/quotes/`. |
 | `test_health_endpoints_return_minimal_non_sensitive_json` | `A13` | **PASS** — `/health/live/` (`{"status":"ok"}`) and `/health/ready/` (`{"status":"ready"}`) disclose zero config/secrets. |
 | `test_debug_mode_homepage_renders_200_with_live_asset_version` | Regression | **PASS** — Caught and fixed `DEBUG=True` `compute_asset_version` lookup during live browser testing. |

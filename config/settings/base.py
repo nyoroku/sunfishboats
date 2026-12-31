@@ -85,6 +85,7 @@ MIDDLEWARE = [
     'apps.core.middleware.RequestIDAndSecurityHeadersMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
     'apps.core.middleware.AttributionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -106,6 +107,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'django.template.context_processors.i18n',
                 'apps.core.context_processors.sunfish_context',
             ],
         },
@@ -135,6 +137,19 @@ AUTH_PASSWORD_VALIDATORS = [
 ]
 
 LANGUAGE_CODE = 'en'
+LANGUAGES = [
+    ('en', 'English'),
+    ('sw', 'Kiswahili'),
+    ('de', 'Deutsch'),
+    ('fr', 'Français'),
+    ('es', 'Español'),
+    ('it', 'Italiano'),
+    ('pt', 'Português'),
+    ('nl', 'Nederlands'),
+    ('zh-hans', '中文 (简体)'),
+    ('ar', 'العربية'),
+]
+LOCALE_PATHS = [BASE_DIR / 'locale']
 TIME_ZONE = 'Africa/Nairobi'
 USE_I18N = True
 USE_TZ = True

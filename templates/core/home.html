@@ -1,50 +1,51 @@
 {% extends 'base.html' %}
-{% load sunfish_media %}
+{% load static i18n sunfish_media %}
 {% block title %}Lake Naivasha Boat Rides and Safaris | {{ business.public_name }}{% endblock %}
-{% block meta_description %}Explore Lake Naivasha with {{ business.public_name }}. Compare private &amp; shared boat rides, Crescent Island safaris, transparent prices and direct WhatsApp booking with local captains.{% endblock %}
+{% block meta_description %}Explore Lake Naivasha with {{ business.public_name }}. Compare private whole-boat &amp; shared boat rides, Crescent Island walking safaris, 2027 prices, timings, hotel pickups &amp; direct WhatsApp booking with Captains Peter and James.{% endblock %}
 
 {% block content %}
-{# 1. Cinematic Electric Hero (matches approved concept + immediate 1-tap WhatsApp) #}
+{# 1. Cinematic Electric Hero (Matches Approved Concept + 1-Tap Direct WhatsApp) #}
 <section class="sf-hero" aria-labelledby="hero-title">
   <div data-sf-parallax>
-    {% sunfish_hero_picture 'shoreline' 'Lake Naivasha shoreline, calm water and acacia trees for guided Sunfish boat safaris' %}
+    {% sunfish_hero_picture 'shoreline' 'Lake Naivasha shoreline, calm water and acacia trees for Sunfish Boat Rides Naivasha' %}
   </div>
   <div class="sf-hero__scrim" aria-hidden="true"></div>
   <div class="sf-container sf-hero__content">
     <div class="sf-hero__copy">
+      <p class="sf-eyebrow" style="color:#C8F04A;margin-bottom:10px;">{{ business.public_name|upper }} &middot; LAKE NAIVASHA, KENYA</p>
       <h1 id="hero-title">Lake Naivasha.<br>A different kind<br>of <span class="sf-lime-accent">adventure.</span></h1>
-      <p class="sf-hero__lead">Wildlife encounters, Crescent Island escapes and private boat safaris on Lake Naivasha with local captains and clear, honest pricing.</p>
+      <p class="sf-hero__lead">Guided Lake Naivasha boat rides past hippo pods and African fish eagles, Crescent Island walking-safari crossings, and private sunset charters with local captains Peter and James.</p>
       <div class="sf-hero__actions">
         <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
            class="sf-btn sf-btn--lime"
-           data-sf-track="whatsapp_direct_clicked" data-sf-loc="hero_primary">WhatsApp to Book &rarr;</a>
-        <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--white">Explore boat rides</a>
+           data-sf-track="whatsapp_direct_clicked" data-sf-loc="hero_primary">{% trans 'WhatsApp to Book' %} &rarr;</a>
+        <a href="{% url 'catalogue:experience_list' %}" class="sf-btn sf-btn--white">{% trans 'Explore boat rides' %}</a>
         {% if features.GUIDED_PLANNER %}
-        <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--ghost-dark">Plan your visit</a>
+        <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--ghost-dark">{% trans 'Plan your visit' %}</a>
         {% endif %}
       </div>
     </div>
   </div>
 </section>
 
-{# 2. Floating White Pill Search (native GET fallback; honest non-live-availability note) #}
+{# 2. Floating White Pill Search (Native GET fallback; honest non-live-availability note) #}
 <div class="sf-container sf-search-wrap">
   <form method="get" action="{% url 'core:search' %}" class="sf-search-bar" role="search" aria-label="Find a Lake Naivasha boat ride">
     <div class="sf-search-field">
-      <label for="home-exp">Choose experience</label>
+      <label for="home-exp">{% trans 'Choose experience' %}</label>
       <select id="home-exp" name="experience">
-        <option value="">All Lake Naivasha rides</option>
+        <option value="">All Lake Naivasha boat rides</option>
         {% for exp in all_experiences %}
         <option value="{{ exp.slug }}">{{ exp.card_title }}</option>
         {% endfor %}
       </select>
     </div>
     <div class="sf-search-field">
-      <label for="home-date">Preferred date (optional)</label>
+      <label for="home-date">{% trans 'Preferred date (optional)' %}</label>
       <input id="home-date" type="date" name="date">
     </div>
     <div class="sf-search-field">
-      <label for="home-guests">Guests (optional)</label>
+      <label for="home-guests">{% trans 'Guests (optional)' %}</label>
       <select id="home-guests" name="guests">
         <option value="">Any party size</option>
         <option value="1">1 guest</option>
@@ -54,26 +55,26 @@
         <option value="12">8+ guests (multi-boat)</option>
       </select>
     </div>
-    <button type="submit" class="sf-btn sf-btn--violet sf-btn--pill">Find a ride &rarr;</button>
+    <button type="submit" class="sf-btn sf-btn--violet sf-btn--pill">{% trans 'Find a ride' %} &rarr;</button>
   </form>
-  <p class="sf-search-note">Date and party selections filter options for planning; live boat availability is confirmed directly with our team.</p>
+  <p class="sf-search-note">Date and party selections filter planning options; live boat availability and final 2027 rates are confirmed directly with {{ business.public_name }}.</p>
 </div>
 
-{# 3. Ice Lavender Assurance Strip (factual operational standards) #}
-<section class="sf-assurance" aria-label="Why ride with Sunfish">
+{# 3. Ice Lavender Assurance Strip #}
+<section class="sf-assurance" aria-label="Why ride with Sunfish Boat Rides Naivasha">
   <div class="sf-container">
     <div class="sf-assurance__grid">
       <div class="sf-assurance__item">
         <span class="sf-assurance__icon" aria-hidden="true">&#9875;</span>
-        <span>Local captains (Peter &amp; James)</span>
+        <span>Local captains Peter &amp; James</span>
       </div>
       <div class="sf-assurance__item">
         <span class="sf-assurance__icon" aria-hidden="true">&#128737;</span>
-        <span>Life jackets provided</span>
+        <span>Fitted adult &amp; child life jackets</span>
       </div>
       <div class="sf-assurance__item">
         <span class="sf-assurance__icon" aria-hidden="true">&#9788;</span>
-        <span>Flexible private &amp; shared rides</span>
+        <span>Private whole-boat &amp; shared rides</span>
       </div>
       <div class="sf-assurance__item">
         <span class="sf-assurance__icon" aria-hidden="true">&#9733;</span>
@@ -83,15 +84,54 @@
   </div>
 </section>
 
-{# 4. Experience Rail: Find your kind of lake escape #}
-<section class="sf-section" aria-labelledby="escape-heading">
+{# 4. AEO/GEO Quick Facts Answer Box + Collapsible Hotel Jetty Checker #}
+<section class="sf-section sf-section--tight" aria-label="Lake Naivasha quick planning facts">
+  <div class="sf-container">
+    <div class="sf-answer-box" style="margin-bottom:20px;">
+      <p class="sf-eyebrow" style="margin-bottom:6px;">Lake Naivasha Boat Ride Quick Facts (2027)</p>
+      <p style="margin:0 0 12px;">
+        <strong>{{ business.public_name }}</strong> runs guided wildlife boat safaris, Crescent Island crossings, sunrise birding outings, and private whole-boat charters across Lake Naivasha daily during calm daylight hours (typically <strong>06:30–18:00 EAT</strong>, weather permitting). There is <strong>no general Lake Naivasha entrance fee</strong>; optional third-party stops such as Crescent Island Game Sanctuary and Hell’s Gate National Park charge separate gate fees paid directly by visitor category.
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:16px;font-size:0.9rem;">
+        <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">Compare all experiences &rarr;</a>
+        <a href="{% url 'core:prices' %}" class="sf-link-arrow">Full price &amp; fee table &rarr;</a>
+        <a href="#home-estimator" class="sf-link-arrow">Calculate trip estimate &rarr;</a>
+        <a href="{% url 'pickup:pickup_list' %}" class="sf-link-arrow">Hotel pickup directory &rarr;</a>
+      </div>
+    </div>
+
+    <details class="sf-faq-item" style="margin-bottom:0;">
+      <summary>
+        <span>Staying at a Lake Naivasha hotel? Check jetty boarding or nearest launch point</span>
+      </summary>
+      <div class="sf-faq-item__body">
+        <form method="get" action="{% url 'pickup:pickup_list' %}"
+              hx-get="{% url 'pickup:pickup_list' %}"
+              hx-target="#home-pickup-results"
+              hx-trigger="keyup changed delay:300ms from:input, submit"
+              style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+          <label for="home-hotel-q" class="sr-only">Search your Lake Naivasha hotel</label>
+          <input id="home-hotel-q" type="search" name="q" placeholder="Enter your hotel (e.g. Sopa, Enashipai, Sawela, Simba Lodge)..." class="sf-input" style="flex:1;min-width:220px;">
+          <button type="submit" class="sf-btn sf-btn--violet">Check hotel access</button>
+        </form>
+        <div id="home-pickup-results" aria-live="polite">
+          <p class="sf-muted" style="margin:0;font-size:0.88rem;">Shoreline boarding depends on seasonal lake depth and property permission. <a href="{% url 'pickup:pickup_list' %}">Browse all {{ pickups|length }} Lake Naivasha properties &rarr;</a></p>
+        </div>
+      </div>
+    </details>
+  </div>
+</section>
+
+{# 5. Experience Rail: Find your kind of lake escape #}
+<section class="sf-section" id="experiences" aria-labelledby="escape-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
       <div>
-        <h2 id="escape-heading">Find your kind of lake escape</h2>
-        <p class="sf-muted" style="margin:0;">Every ride states duration, private or shared format, and whether pricing is per boat or per person.</p>
+        <p class="sf-eyebrow">Core Lake Naivasha Experiences</p>
+        <h2 id="escape-heading">{% trans 'Find your kind of lake escape' %}</h2>
+        <p class="sf-muted" style="margin:0;">Every ride states exact duration, private or shared format, passenger limit, and whether pricing is per boat or per person.</p>
       </div>
-      <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">View all experiences &rarr;</a>
+      <a href="{% url 'catalogue:experience_list' %}" class="sf-link-arrow">{% trans 'View all experiences' %} &rarr;</a>
     </div>
 
     <div class="sf-rail">
@@ -107,18 +147,18 @@
             <span>{{ exp.duration_display }}</span>
           </div>
           <h3><a href="{{ exp.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ exp.card_title }}</a></h3>
-          <p class="sf-muted" style="margin:0;font-size:0.93rem;">{{ exp.summary|truncatechars:118 }}</p>
+          <p class="sf-muted" style="margin:0;font-size:0.93rem;">{{ exp.summary|truncatechars:122 }}</p>
           <div class="sf-card__price">
             <div class="sf-tabular">
               {% if tariff %}
               <strong>{{ tariff.currency }} {{ tariff.amount|floatformat:0 }}</strong>
               <span class="sf-muted" style="font-size:0.82rem;display:block;">{{ tariff.option.unit_label }}</span>
               {% else %}
-              <strong>Request a quote</strong>
+              <strong>{% trans 'Request a quote' %}</strong>
               {% endif %}
             </div>
             <a href="{{ exp.get_absolute_url }}" class="sf-link-arrow" aria-label="View {{ exp.title }}">
-              {% if tariff %}View experience{% else %}Request a quote{% endif %} &rarr;
+              {% if tariff %}{% trans 'View experience' %}{% else %}{% trans 'Request a quote' %}{% endif %} &rarr;
             </a>
           </div>
         </div>
@@ -129,7 +169,7 @@
   </div>
 </section>
 
-{# 5. Dark Obsidian Editorial Band: The lake is yours to discover. #}
+{# 6. Dark Obsidian Editorial Band: The lake is yours to discover. #}
 <section class="sf-section sf-section--tight" aria-labelledby="discover-heading">
   <div class="sf-container">
     <div class="sf-editorial-band" data-sf-reveal>
@@ -137,19 +177,88 @@
         {% sunfish_picture 'jetty' 'editorial_16_10' '(max-width: 768px) 94vw, 660px' %}
       </div>
       <div>
-        <h2 id="discover-heading">The lake is yours<br>to discover.</h2>
-        <p>From calm early-morning birdlife channels to Crescent Island walking safaris and Rift Valley sunset light—plan your Lake Naivasha outing with honest local guidance.</p>
-        <a href="{% url 'core:lake_guide' %}" class="sf-btn sf-btn--lime">Explore Lake Naivasha &rarr;</a>
+        <p class="sf-eyebrow" style="color:#C8F04A;">{{ business.public_name }}</p>
+        <h2 id="discover-heading">{% trans 'The lake is yours to discover.' %}</h2>
+        <p>From quiet sunrise birdwatching channels to unhurried Crescent Island walking safaris and golden Rift Valley sunsets—explore Lake Naivasha with honest local timing and clear pricing.</p>
+        <a href="{% url 'core:lake_guide' %}" class="sf-btn sf-btn--lime">{% trans 'Explore Lake Naivasha' %} &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-{# 6. Beyond the boat ride (3 canonical discovery tiles — zero duplicate pages) #}
+{# 7. Typical Boat Ride Timings Section #}
+<section class="sf-section" id="timings" aria-labelledby="timings-heading">
+  <div class="sf-container">
+    <div class="sf-sec-head">
+      <div>
+        <p class="sf-eyebrow">Typical Departure Windows (Africa/Nairobi)</p>
+        <h2 id="timings-heading">{% trans 'What are the typical times for a boat ride at Lake Naivasha?' %}</h2>
+        <p class="sf-muted" style="max-width:740px;margin:0;">Boat rides run in daylight between roughly 06:30 and 18:00 EAT. Choosing the right window makes a major difference to lake calmness, birdlife activity, and Crescent Island walk timing.</p>
+      </div>
+      <a href="{% url 'editorial:journal_detail' slug='best-time-for-a-lake-naivasha-boat-ride' %}" class="sf-link-arrow">Read full timing guide &rarr;</a>
+    </div>
+    <div class="sf-grid-3">
+      <article class="sf-panel" data-sf-reveal>
+        <p class="sf-eyebrow">Early Morning &middot; 06:30–10:30</p>
+        <h3>Calmest water &amp; active birdlife</h3>
+        <p class="sf-muted">Glass-calm mornings offer the smoothest ride for families, crisp photography reflections, active hippo bays, and swooping African fish eagles.</p>
+        <a href="{% url 'catalogue:experience_detail' slug='sunrise-boat-ride' %}" class="sf-link-arrow">Sunrise &amp; morning rides &rarr;</a>
+      </article>
+      <article class="sf-panel" data-sf-reveal>
+        <p class="sf-eyebrow">Midday &middot; 10:30–14:30</p>
+        <h3>Boat crossing + Crescent Island walk</h3>
+        <p class="sf-muted">Ideal for Nairobi day-trippers combining a wildlife boat cruise with a guided walk among giraffes and zebras well ahead of late-afternoon sanctuary cutoffs.</p>
+        <a href="{% url 'core:crescent_island' %}" class="sf-link-arrow">Plan Crescent Island &rarr;</a>
+      </article>
+      <article class="sf-panel" data-sf-reveal>
+        <p class="sf-eyebrow">Late Afternoon &middot; 15:30–17:15</p>
+        <h3>Golden-hour Rift Valley sunset</h3>
+        <p class="sf-muted">Warm evening light across acacia-lined bays with strict safe daylight return rules. Captains check afternoon breeze before launching.</p>
+        <a href="{% url 'catalogue:experience_detail' slug='sunset-boat-ride' %}" class="sf-link-arrow">Explore sunset boat ride &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+{# 8. Dedicated Crescent Island Showcase + Separate Fee Table #}
+<section class="sf-section sf-section--lavender" id="crescent-island" aria-labelledby="crescent-home-heading">
+  <div class="sf-container sf-grid-2" style="align-items:center;">
+    <div style="border-radius:18px;overflow:hidden;border:1px solid var(--sf-border);">
+      {% sunfish_picture 'zebras' 'card_4_3' '(max-width: 768px) 94vw, 620px' %}
+    </div>
+    <div>
+      <p class="sf-eyebrow">Crescent Island Boat Crossing &amp; Walking Safari</p>
+      <h2 id="crescent-home-heading">Boat Ride + Crescent Island Game Sanctuary</h2>
+      <p class="sf-muted">Pair your private wildlife boat safari with a walk among free-roaming giraffes, zebras, waterbuck and wildebeest on Crescent Island. Your Sunfish quote covers the agreed crossing, scenic cruise, and waiting window; sanctuary entry fees are paid separately at the gate.</p>
+      {% if crescent_fees %}
+      <div class="sf-table-wrap" style="margin-block:16px;">
+        <table class="sf-table sf-tabular">
+          <thead><tr><th>Visitor Category</th><th>Adult Gate Fee</th><th>Child Gate Fee</th></tr></thead>
+          <tbody>
+            {% for fee in crescent_fees %}
+            <tr>
+              <td><strong>{{ fee.get_visitor_category_display }}</strong></td>
+              <td>{{ fee.currency }} {{ fee.adult_amount|floatformat:0 }}</td>
+              <td>{% if fee.child_amount is not None %}{{ fee.currency }} {{ fee.child_amount|floatformat:0 }}{% else %}Confirm{% endif %}</td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% endif %}
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <a href="{% url 'core:crescent_island' %}" class="sf-btn sf-btn--violet">Compare Transfer vs Full Safari &rarr;</a>
+        <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="home_crescent">Ask on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{# 9. Beyond the Boat Ride (3 Canonical Discovery Tiles) #}
 <section class="sf-section" aria-labelledby="beyond-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
-      <h2 id="beyond-heading">Beyond the boat ride</h2>
+      <h2 id="beyond-heading">{% trans 'Beyond the boat ride' %}</h2>
       <a href="{% url 'core:prices' %}" class="sf-link-arrow">Compare prices &amp; fees &rarr;</a>
     </div>
     <div class="sf-grid-3">
@@ -170,7 +279,7 @@
         </a>
         <div class="sf-card__body">
           <h3><a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" style="color:inherit;text-decoration:none;">Birdwatching on the Lake</a></h3>
-          <p class="sf-muted" style="margin:0 0 8px;">Spot African fish eagles, pelicans and papyrus waterbirds on quiet early-morning cruises capped for gear comfort.</p>
+          <p class="sf-muted" style="margin:0 0 8px;">Spot African fish eagles, pelicans and papyrus waterbirds on quiet early-morning cruises capped at 4 riders with gear.</p>
           <a href="{% url 'catalogue:experience_detail' slug='birdwatching-and-photography-boat-safari' %}" class="sf-link-arrow">Explore birding safari &rarr;</a>
         </div>
       </article>
@@ -189,59 +298,158 @@
   </div>
 </section>
 
-{# 7. Ice Lavender Practical Planning Strip #}
-<section class="sf-section sf-section--lavender" aria-labelledby="plan-day-heading">
-  <div class="sf-container sf-planning-split">
+{# 10. Interactive Server-Side Trip Cost Estimator + Know What to Expect #}
+<section class="sf-section sf-section--lavender" id="home-estimator" aria-labelledby="home-est-heading">
+  <div class="sf-container sf-grid-2" style="align-items:start;">
     <div>
-      <h2 id="plan-day-heading">Plan your day<br>on the lake</h2>
-      <p class="sf-muted" style="margin:0 0 16px;">Practical local guides on timing, Nairobi travel, hotel pickups and transparent fee breakdowns.</p>
-      <a href="{% url 'editorial:journal_list' %}" class="sf-link-arrow">Read Captain's Journal &rarr;</a>
+      <p class="sf-eyebrow">Transparent Trip Planning</p>
+      <h2 id="home-est-heading">Know what to expect before you board</h2>
+      <p class="sf-muted">Whether you are planning a weekend family ride from Nairobi, a romantic sunset cruise, or a travel agency itinerary, {{ business.public_name }} separates boat fares from third-party sanctuary charges before you commit.</p>
+      <div style="display:grid;gap:14px;margin-top:18px;">
+        <div class="sf-panel">
+          <h3>Captains Peter &amp; James</h3>
+          <p class="sf-muted" style="margin:0;">Captain Peter leads Crescent Island crossings, family outings, and private group charters; Captain James specializes in hippo channels, African fish eagles, sunrise photography, and sunset cruises.</p>
+        </div>
+        <div class="sf-panel">
+          <h3>Safety-First Boarding</h3>
+          <p class="sf-muted" style="margin:0;">Mandatory adult and child life-jacket fitting before departure, strict passenger capacity limits (every rider counts), and weather checks before open-water crossings.</p>
+        </div>
+      </div>
+      {% if features.B2B_AGENCY_PAGE %}
+      <p style="margin-top:16px;"><strong>Travel agency or tour operator?</strong> <a href="{% url 'partners:agency_landing' %}" class="sf-link-arrow">Request net group quotes (no hold) &rarr;</a></p>
+      {% endif %}
     </div>
-    <div class="sf-grid-2">
-      <article class="sf-plan-card">
-        <span class="sf-plan-card__icon" aria-hidden="true">&#128197;</span>
-        <div>
-          <h3 style="font-size:1.15rem;">Best time to visit</h3>
-          <p class="sf-muted" style="margin:0 0 10px;font-size:0.92rem;">Calm mornings for hippos and birdlife, midday for Crescent Island walks, and late afternoon for sunset light.</p>
-          <a href="{% url 'editorial:journal_detail' slug='best-time-for-a-lake-naivasha-boat-ride' %}" class="sf-link-arrow">Read the timing guide &rarr;</a>
+
+    <div class="sf-panel">
+      <h3>Instant Server-Calculated Estimate</h3>
+      <p class="sf-muted" style="font-size:0.88rem;margin-bottom:14px;">Calculates operator and sanctuary subtotals separately—never sums KES + USD.</p>
+      <form method="post" action="{% url 'pricing:estimate' %}"
+            hx-post="{% url 'pricing:estimate' %}"
+            hx-target="#home-estimate-output"
+            hx-swap="innerHTML"
+            hx-sync="this:replace">
+        {% csrf_token %}
+        <div class="sf-field">
+          <label for="h-est-exp">Experience</label>
+          <select id="h-est-exp" name="experience" class="sf-select">
+            {% for exp in all_experiences %}
+            <option value="{{ exp.slug }}">{{ exp.title }}</option>
+            {% endfor %}
+          </select>
         </div>
-      </article>
-      <article class="sf-plan-card">
-        <span class="sf-plan-card__icon" aria-hidden="true">&#128205;</span>
-        <div>
-          <h3 style="font-size:1.15rem;">How to get to Lake Naivasha</h3>
-          <p class="sf-muted" style="margin:0 0 10px;font-size:0.92rem;">Nairobi road timings, lakeside hotel pickup verification, and exact boarding jetty coordination.</p>
-          <a href="{% url 'pickup:pickup_list' %}" class="sf-link-arrow">See hotel pickups &amp; tips &rarr;</a>
+        <div class="sf-grid-3">
+          <div class="sf-field"><label for="h-est-a">Adults</label><input id="h-est-a" type="number" name="adults" value="2" min="1" max="50" class="sf-input"></div>
+          <div class="sf-field"><label for="h-est-c">Children</label><input id="h-est-c" type="number" name="children" value="0" min="0" max="30" class="sf-input"></div>
+          <div class="sf-field"><label for="h-est-v">Category</label>
+            <select id="h-est-v" name="visitor_category" class="sf-select">
+              <option value="CITIZEN">Kenyan Citizen</option>
+              <option value="RESIDENT">Resident</option>
+              <option value="NON_RESIDENT">Non-Resident</option>
+            </select>
+          </div>
         </div>
-      </article>
+        <button type="submit" class="sf-btn sf-btn--violet" style="width:100%;">Calculate Estimate &rarr;</button>
+      </form>
+      <div id="home-estimate-output" style="margin-top:14px;" aria-live="polite"></div>
     </div>
   </div>
 </section>
 
-{# 8. Local Captains & Honest Social Proof (No fake stars or unverified reviews) #}
-<section class="sf-section" aria-labelledby="captains-heading">
+{# 11. Lake Naivasha Photo Gallery Strip #}
+<section class="sf-section" aria-labelledby="home-gallery-heading">
   <div class="sf-container">
     <div class="sf-sec-head">
       <div>
-        <p class="sf-eyebrow">Your Local Team on the Water</p>
-        <h2 id="captains-heading">Guided by Captains Peter &amp; James</h2>
+        <p class="sf-eyebrow">A Window Into Lake Life</p>
+        <h2 id="home-gallery-heading">Lake Naivasha from the water</h2>
       </div>
-      <a href="{% url 'editorial:captain_list' %}" class="sf-link-arrow">Meet our captains &rarr;</a>
+      <a href="{% url 'core:gallery' %}" class="sf-link-arrow">View full gallery &rarr;</a>
     </div>
-    <div class="sf-grid-2">
-      {% for cap in captains %}
-      <article class="sf-panel" data-sf-reveal>
-        <h3><a href="{{ cap.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ cap.public_name }}</a></h3>
-        <p class="sf-eyebrow" style="margin-bottom:8px;">{{ cap.role_title }}</p>
-        <p class="sf-muted" style="margin:0 0 10px;">{{ cap.bio }}</p>
-        <p style="margin:0;font-size:0.88rem;"><strong>Languages:</strong> {{ cap.languages }} &middot; <strong>Routes:</strong> {{ cap.route_specialties }}</p>
+    <div class="sf-grid-3">
+      {% for photo in gallery_preview %}
+      <figure class="sf-card" style="margin:0;">
+        <div class="sf-card__media">
+          {% sunfish_picture photo.key 'card_4_3' '(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 420px' %}
+        </div>
+        <figcaption class="sf-card__body" style="padding:12px 16px;">
+          <span class="sf-muted" style="font-size:0.86rem;">{{ photo.alt }}</span>
+        </figcaption>
+      </figure>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 12. Captain's Journal & Comprehensive Topic Hub #}
+<section class="sf-section sf-section--lavender" aria-labelledby="journal-home-heading">
+  <div class="sf-container">
+    <div class="sf-sec-head">
+      <div>
+        <p class="sf-eyebrow">{% trans "Captain's Journal" %} &amp; Planning Library</p>
+        <h2 id="journal-home-heading">{% trans 'Plan your day on the lake' %}</h2>
+        <p class="sf-muted" style="margin:0;">{{ total_guides_count }} original, fact-checked guides written for {{ business.public_name }}—covering costs, wildlife safety, crocodiles, malaria, Nairobi travel, and Crescent Island.</p>
+      </div>
+      <a href="{% url 'editorial:journal_list' %}" class="sf-link-arrow">Browse all {{ total_guides_count }} guides &rarr;</a>
+    </div>
+
+    <div class="sf-topic-pills" aria-label="Popular Lake Naivasha planning topics">
+      <a href="{% url 'core:prices' %}" class="sf-topic-pill">Boat Ride Prices</a>
+      {% if topic_guides|get_item:'boat-cruise-cost-per-hour-lake-naivasha' %}<a href="{% url 'editorial:journal_detail' slug='boat-cruise-cost-per-hour-lake-naivasha' %}" class="sf-topic-pill">Cruise Cost Per Hour</a>{% endif %}
+      {% if topic_guides|get_item:'lake-naivasha-entrance-fee-explained' %}<a href="{% url 'editorial:journal_detail' slug='lake-naivasha-entrance-fee-explained' %}" class="sf-topic-pill">Lake Entrance Fee Myth</a>{% endif %}
+      {% if topic_guides|get_item:'are-there-crocodiles-in-lake-naivasha' %}<a href="{% url 'editorial:journal_detail' slug='are-there-crocodiles-in-lake-naivasha' %}" class="sf-topic-pill">Crocodiles in Lake Naivasha?</a>{% endif %}
+      {% if topic_guides|get_item:'can-you-swim-in-lake-naivasha-safety-guide' %}<a href="{% url 'editorial:journal_detail' slug='can-you-swim-in-lake-naivasha-safety-guide' %}" class="sf-topic-pill">Can You Swim?</a>{% endif %}
+      {% if topic_guides|get_item:'malaria-risk-in-naivasha-altitude-facts' %}<a href="{% url 'editorial:journal_detail' slug='malaria-risk-in-naivasha-altitude-facts' %}" class="sf-topic-pill">Naivasha Malaria Risk</a>{% endif %}
+      {% if topic_guides|get_item:'nairobi-to-naivasha-matatu-stage-and-road-guide' %}<a href="{% url 'editorial:journal_detail' slug='nairobi-to-naivasha-matatu-stage-and-road-guide' %}" class="sf-topic-pill">Nairobi Matatu &amp; Road Fare</a>{% endif %}
+      {% if topic_guides|get_item:'hells-gate-and-ol-njorowa-gorge-naivasha-guide' %}<a href="{% url 'editorial:journal_detail' slug='hells-gate-and-ol-njorowa-gorge-naivasha-guide' %}" class="sf-topic-pill">Hell’s Gate &amp; Ol Njorowa Gorge</a>{% endif %}
+      {% if topic_guides|get_item:'great-rift-valley-viewpoint-stop-guide' %}<a href="{% url 'editorial:journal_detail' slug='great-rift-valley-viewpoint-stop-guide' %}" class="sf-topic-pill">Great Rift Valley Viewpoint</a>{% endif %}
+      {% if topic_guides|get_item:'is-lake-naivasha-worth-visiting-day-trip-guide' %}<a href="{% url 'editorial:journal_detail' slug='is-lake-naivasha-worth-visiting-day-trip-guide' %}" class="sf-topic-pill">Is Naivasha Worth Visiting?</a>{% endif %}
+      {% if topic_guides|get_item:'how-to-compare-lake-naivasha-boat-operators' %}<a href="{% url 'editorial:journal_detail' slug='how-to-compare-lake-naivasha-boat-operators' %}" class="sf-topic-pill">Comparing Boat Operators</a>{% endif %}
+      <a href="{% url 'pickup:pickup_list' %}" class="sf-topic-pill">Hotel Jetty Departures</a>
+    </div>
+
+    <div class="sf-grid-3">
+      {% for art in featured_guides %}
+      <article class="sf-card" data-sf-reveal>
+        <a href="{{ art.get_absolute_url }}" class="sf-card__media" tabindex="-1" aria-hidden="true">
+          {% sunfish_picture art.hero_photo_key 'card_4_3' '(max-width: 640px) 92vw, 410px' %}
+        </a>
+        <div class="sf-card__body">
+          <div class="sf-card__meta">
+            <span class="sf-chip">{{ art.get_cluster_display }}</span>
+            <span>{{ art.reading_minutes }} min read</span>
+          </div>
+          <h3><a href="{{ art.get_absolute_url }}" style="color:inherit;text-decoration:none;">{{ art.title }}</a></h3>
+          <p class="sf-muted" style="margin:0 0 10px;font-size:0.9rem;">{{ art.excerpt|truncatechars:140 }}</p>
+          <a href="{{ art.get_absolute_url }}" class="sf-link-arrow">Read guide &rarr;</a>
+        </div>
       </article>
       {% endfor %}
     </div>
   </div>
 </section>
 
-{# 9. Final Ultraviolet CTA Banner #}
+{# 13. Homepage Quick FAQs #}
+<section class="sf-section" aria-labelledby="home-faq-heading">
+  <div class="sf-container">
+    <div class="sf-sec-head">
+      <div>
+        <p class="sf-eyebrow">Before You Go</p>
+        <h2 id="home-faq-heading">{% trans 'Frequently Asked Questions' %}</h2>
+      </div>
+      <a href="{% url 'core:faqs' %}" class="sf-link-arrow">View all FAQs &rarr;</a>
+    </div>
+    <div class="sf-grid-2">
+      {% for faq in home_faqs %}
+      <details class="sf-faq-item">
+        <summary>{{ faq.question }}</summary>
+        <div class="sf-faq-item__body">{{ faq.answer }}</div>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{# 14. Final Ultraviolet CTA Banner #}
 <section class="sf-section sf-section--tight" aria-labelledby="final-cta-heading">
   <div class="sf-container">
     <div class="sf-cta-banner">
@@ -257,15 +465,15 @@
           <path d="M8 32c3.5-2 7-2 10.5 0s7 2 10.5 0 7-2 10.5 0" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.75"/>
         </svg>
         <div>
-          <h2 id="final-cta-heading" style="color:#FFFFFF;margin-bottom:4px;">Ready for a Lake Naivasha boat ride?</h2>
-          <p>Chat directly on WhatsApp for fast confirmation with our local team, or use our optional trip planner.</p>
+          <h2 id="final-cta-heading" style="color:#FFFFFF;margin-bottom:4px;">{% trans 'Ready for a Lake Naivasha boat ride?' %}</h2>
+          <p>Chat directly with {{ business.public_name }} on WhatsApp for fast confirmation with our local team, or use our optional trip planner.</p>
         </div>
       </div>
       <div class="sf-cta-banner__actions">
         <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
-           class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="final_banner">Book your boat ride &rarr;</a>
+           class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="final_banner">{% trans 'Book your boat ride' %} &rarr;</a>
         {% if features.GUIDED_PLANNER %}
-        <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--white">Plan your ride</a>
+        <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--white">{% trans 'Plan your ride' %}</a>
         {% endif %}
       </div>
     </div>

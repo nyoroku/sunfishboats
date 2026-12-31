@@ -8,6 +8,13 @@ from apps.core.media import build_srcset, get_fallback_variant, get_media_entry
 register = template.Library()
 
 
+@register.filter
+def get_item(mapping, key):
+    if isinstance(mapping, dict):
+        return mapping.get(key)
+    return None
+
+
 @register.simple_tag
 def sunfish_picture(
     key: str,

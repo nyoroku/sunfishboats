@@ -1,5 +1,5 @@
-{% load static %}<!DOCTYPE html>
-<html lang="en">
+{% load static i18n %}<!DOCTYPE html>
+<html lang="{{ language_code }}"{% if language_code == 'ar' %} dir="rtl"{% endif %}>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,8 @@
   <meta name="description" content="{% block meta_description %}{{ business.supporting_text }}{% endblock %}">
   <meta name="robots" content="{% if noindex_page or not allow_indexing %}noindex, nofollow{% else %}{% block robots %}index, follow{% endblock %}{% endif %}">
   <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock %}">
+  {% for alt in language_alternates %}<link rel="alternate" hreflang="{{ alt.code }}" href="{{ alt.url }}">{% endfor %}
+  {% if language_alternates %}<link rel="alternate" hreflang="x-default" href="{{ default_language_url }}">{% endif %}
   <link rel="icon" type="image/svg+xml" href="{% static 'images/favicon.svg' %}">
   <meta name="theme-color" content="#131218">
   <meta property="og:site_name" content="{{ business.public_name }}">
@@ -24,7 +26,7 @@
   <script src="{% static 'js/vendor/alpine.min.js' %}" defer></script>
 </head>
 <body hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}'>
-<a href="#main-content" class="skip-link">Skip to main content</a>
+<a href="#main-content" class="skip-link">{% trans 'Skip to main content' %}</a>
 
 <header class="sf-header{% if is_home_hero %} sf-header--hero{% endif %}">
   <div class="sf-container sf-header__inner">
@@ -48,40 +50,61 @@
     </a>
 
     <nav class="sf-nav" aria-label="Primary navigation">
-      <a href="{% url 'catalogue:experience_list' %}"{% if request.path == '/experiences/' %} aria-current="page"{% endif %}>Boat Rides</a>
-      <a href="{% url 'core:crescent_island' %}"{% if request.path == '/crescent-island/' %} aria-current="page"{% endif %}>Crescent Island</a>
-      <a href="{% url 'core:prices' %}"{% if request.path == '/prices/' %} aria-current="page"{% endif %}>Prices</a>
-      <a href="{% url 'core:lake_guide' %}"{% if request.path == '/lake-guide/' %} aria-current="page"{% endif %}>Lake Guide</a>
-      <a href="{% url 'core:about' %}"{% if request.path == '/about/' %} aria-current="page"{% endif %}>About</a>
-      <a href="{% url 'core:contact' %}"{% if request.path == '/contact/' %} aria-current="page"{% endif %}>Contact</a>
+      <a href="{% url 'catalogue:experience_list' %}"{% if request.path == '/experiences/' %} aria-current="page"{% endif %}>{% trans 'Boat Rides' %}</a>
+      <a href="{% url 'core:crescent_island' %}"{% if request.path == '/crescent-island/' %} aria-current="page"{% endif %}>{% trans 'Crescent Island' %}</a>
+      <a href="{% url 'core:prices' %}"{% if request.path == '/prices/' %} aria-current="page"{% endif %}>{% trans 'Prices' %}</a>
+      <a href="{% url 'core:lake_guide' %}"{% if request.path == '/lake-guide/' %} aria-current="page"{% endif %}>{% trans 'Lake Guide' %}</a>
+      <a href="{% url 'editorial:journal_list' %}"{% if '/journal/' in request.path %} aria-current="page"{% endif %}>{% trans "Captain's Journal" %}</a>
+      <a href="{% url 'core:about' %}"{% if request.path == '/about/' %} aria-current="page"{% endif %}>{% trans 'About' %}</a>
+      <a href="{% url 'core:contact' %}"{% if request.path == '/contact/' %} aria-current="page"{% endif %}>{% trans 'Contact' %}</a>
     </nav>
 
     <div class="sf-header__actions">
+      {# 10-Language Switcher (Accessible native <details>, works with JS off) #}
+      <details class="sf-lang-picker">
+        <summary aria-label="{% trans 'Language' %}">
+          <span aria-hidden="true">&#127760;</span> {{ language_code|upper }}
+        </summary>
+        <div class="sf-lang-picker__panel">
+          <p class="sf-eyebrow" style="margin-bottom:8px;">{% trans 'Language' %}</p>
+          <ul class="sf-lang-picker__list">
+            {% for lang in language_choices %}
+            <li>
+              <a href="{{ lang.url }}"{% if lang.code == language_code %} aria-current="true" class="is-active"{% endif %}>
+                <span>{{ lang.name }}</span>
+                <small>{{ lang.code|upper }}</small>
+              </a>
+            </li>
+            {% endfor %}
+          </ul>
+        </div>
+      </details>
+
       <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
          class="sf-btn sf-btn--lime sf-header__book"
-         data-sf-track="whatsapp_direct_clicked" data-sf-loc="header">Book a Ride</a>
+         data-sf-track="whatsapp_direct_clicked" data-sf-loc="header">{% trans 'Book a Ride' %}</a>
 
       <details class="sf-mobile-menu">
-        <summary aria-controls="mobile-nav-panel">Menu</summary>
+        <summary aria-controls="mobile-nav-panel">{% trans 'Menu' %}</summary>
         <nav id="mobile-nav-panel" class="sf-mobile-menu__panel" aria-label="Mobile navigation">
           <ul class="sf-mobile-menu__links">
-            <li><a href="{% url 'catalogue:experience_list' %}">Boat Rides &amp; Experiences</a></li>
-            <li><a href="{% url 'core:crescent_island' %}">Crescent Island</a></li>
-            <li><a href="{% url 'core:prices' %}">Prices &amp; Estimator</a></li>
-            <li><a href="{% url 'pickup:pickup_list' %}">Hotel Pickup Directory</a></li>
-            <li><a href="{% url 'core:lake_guide' %}">Lake Guide</a></li>
-            <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a></li>
-            <li><a href="{% url 'editorial:captain_list' %}">Meet the Captains</a></li>
-            <li><a href="{% url 'core:about' %}">About {{ business.public_name }}</a></li>
-            <li><a href="{% url 'core:contact' %}">Contact &amp; Directions</a></li>
+            <li><a href="{% url 'catalogue:experience_list' %}">{% trans 'Boat Rides' %}</a></li>
+            <li><a href="{% url 'core:crescent_island' %}">{% trans 'Crescent Island' %}</a></li>
+            <li><a href="{% url 'core:prices' %}">{% trans 'Prices' %}</a></li>
+            <li><a href="{% url 'pickup:pickup_list' %}">{% trans 'Hotel Pickup Directory' %}</a></li>
+            <li><a href="{% url 'core:lake_guide' %}">{% trans 'Lake Guide' %}</a></li>
+            <li><a href="{% url 'editorial:journal_list' %}">{% trans "Captain's Journal" %}</a></li>
+            <li><a href="{% url 'editorial:captain_list' %}">Captains Peter &amp; James</a></li>
+            <li><a href="{% url 'core:about' %}">{% trans 'About' %} {{ business.public_name }}</a></li>
+            <li><a href="{% url 'core:contact' %}">{% trans 'Contact' %}</a></li>
             {% if features.B2B_AGENCY_PAGE %}
-            <li><a href="{% url 'partners:agency_landing' %}">Travel Agency Partnerships</a></li>
+            <li><a href="{% url 'partners:agency_landing' %}">{% trans 'Travel Agency Partnerships' %}</a></li>
             {% endif %}
           </ul>
           <div class="sf-mobile-menu__ctas">
             <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
-               class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_menu">Chat on WhatsApp</a>
-            <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--white">Plan Your Ride</a>
+               class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_menu">{% trans 'WhatsApp to Book' %}</a>
+            <a href="{% url 'bookings:plan_your_ride' %}" class="sf-btn sf-btn--white">{% trans 'Plan your ride' %}</a>
           </div>
         </nav>
       </details>
@@ -103,7 +126,7 @@
         </a>
         <p style="margin:14px 0 8px;font-weight:700;color:#FFFFFF;">{{ business.public_name }}</p>
         <p style="margin:0 0 10px;color:rgba(255,255,255,0.78);font-size:0.9rem;">
-          Specialist Lake Naivasha boat safaris, Crescent Island crossings, private charters &amp; wildlife outings with local captains.
+          Specialist Lake Naivasha boat safaris, Crescent Island crossings, private whole-boat charters &amp; wildlife outings with local captains Peter and James.
         </p>
         <p style="margin:0;color:rgba(255,255,255,0.68);font-size:0.84rem;">
           Lake Naivasha, Nakuru County, Kenya &middot; Africa/Nairobi (EAT)
@@ -111,36 +134,36 @@
       </div>
 
       <div>
-        <h2>Experiences</h2>
+        <h2>{% trans 'Boat Rides' %}</h2>
         <ul>
-          <li><a href="{% url 'catalogue:experience_list' %}">All Boat Rides</a></li>
-          <li><a href="{% url 'core:crescent_island' %}">Crescent Island Hub</a></li>
-          <li><a href="{% url 'core:prices' %}">Prices &amp; Trip Estimator</a></li>
-          <li><a href="{% url 'bookings:plan_your_ride' %}">Plan Your Ride</a></li>
-          <li><a href="{% url 'pickup:pickup_list' %}">Hotel Pickup Directory</a></li>
+          <li><a href="{% url 'catalogue:experience_list' %}">{% trans 'View all experiences' %}</a></li>
+          <li><a href="{% url 'core:crescent_island' %}">{% trans 'Crescent Island' %}</a></li>
+          <li><a href="{% url 'core:prices' %}">{% trans 'Prices' %}</a></li>
+          <li><a href="{% url 'bookings:plan_your_ride' %}">{% trans 'Plan your ride' %}</a></li>
+          <li><a href="{% url 'pickup:pickup_list' %}">{% trans 'Hotel Pickup Directory' %}</a></li>
         </ul>
       </div>
 
       <div>
-        <h2>Discover &amp; Team</h2>
+        <h2>{% trans 'Lake Guide' %}</h2>
         <ul>
-          <li><a href="{% url 'core:lake_guide' %}">Lake Guide</a></li>
-          <li><a href="{% url 'editorial:journal_list' %}">Captain's Journal</a></li>
+          <li><a href="{% url 'core:lake_guide' %}">{% trans 'Lake Guide' %}</a></li>
+          <li><a href="{% url 'editorial:journal_list' %}">{% trans "Captain's Journal" %}</a></li>
           <li><a href="{% url 'editorial:captain_list' %}">Captains Peter &amp; James</a></li>
           <li><a href="{% url 'core:gallery' %}">Gallery</a></li>
-          <li><a href="{% url 'core:faqs' %}">FAQs</a></li>
-          <li><a href="{% url 'core:about' %}">About Sunfish</a></li>
+          <li><a href="{% url 'core:faqs' %}">{% trans 'Frequently Asked Questions' %}</a></li>
+          <li><a href="{% url 'core:about' %}">{% trans 'About' %} {{ business.public_name }}</a></li>
         </ul>
       </div>
 
       <div>
-        <h2>Contact &amp; Trade</h2>
+        <h2>{% trans 'Contact' %}</h2>
         <ul>
-          <li><a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" data-sf-track="whatsapp_direct_clicked" data-sf-loc="footer" style="color:#C8F04A;font-weight:700;">WhatsApp Reservations &rarr;</a></li>
+          <li><a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener" data-sf-track="whatsapp_direct_clicked" data-sf-loc="footer" style="color:#C8F04A;font-weight:700;">{% trans 'WhatsApp to Book' %} &rarr;</a></li>
           <li><a href="{{ business.tel_url }}" data-sf-track="phone_clicked" data-sf-loc="footer">{{ business.phone_display }}</a></li>
-          <li><a href="{% url 'core:contact' %}">Directions &amp; Contact</a></li>
+          <li><a href="{% url 'core:contact' %}">{% trans 'Contact' %} &amp; Directions</a></li>
           {% if features.B2B_AGENCY_PAGE %}
-          <li><a href="{% url 'partners:agency_landing' %}">Travel Agency Partnerships</a></li>
+          <li><a href="{% url 'partners:agency_landing' %}">{% trans 'Travel Agency Partnerships' %}</a></li>
           {% endif %}
           <li><a href="{% url 'sitemap' %}">XML Sitemap</a></li>
         </ul>
@@ -148,7 +171,7 @@
     </div>
 
     <div class="sf-footer__bottom">
-      <p style="margin:0;">&copy; {% now 'Y' %} {{ business.public_name }}. Availability, exact jetty &amp; final rates confirmed directly before departure.</p>
+      <p style="margin:0;">&copy; 2027 {{ business.public_name }}. All rights reserved. Availability, exact jetty &amp; final 2027 rates confirmed directly before departure.</p>
       <div style="display:flex;gap:18px;flex-wrap:wrap;">
         <a href="{% url 'core:privacy' %}">Privacy Notice</a>
         <a href="{% url 'core:terms' %}">Terms</a>
@@ -159,9 +182,9 @@
 </footer>
 
 <aside class="sf-sticky-bar" data-sf-sticky-bar aria-label="Quick booking actions">
-  <a href="{% url 'core:prices' %}" class="sf-btn sf-btn--white">Check prices</a>
+  <a href="{% url 'core:prices' %}" class="sf-btn sf-btn--white">{% trans 'Check prices' %}</a>
   <a href="{{ direct_whatsapp_url }}" target="_blank" rel="noopener"
-     class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_sticky">WhatsApp / Book</a>
+     class="sf-btn sf-btn--lime" data-sf-track="whatsapp_direct_clicked" data-sf-loc="mobile_sticky">{% trans 'WhatsApp / Book' %}</a>
 </aside>
 
 <script src="{% static 'js/sunfish-bundle.min.js' %}?v={{ asset_version }}" defer></script>

@@ -14,6 +14,7 @@ from apps.catalogue.models import (
 )
 from apps.core.models import BusinessProfile, LaunchPoint
 from apps.editorial.models import ArticleSource, Captain, EditorialArticle, FAQ
+from apps.editorial.sunfish_guides_data import SUNFISH_FAQS, SUNFISH_GUIDES
 from apps.pricing.models import FeeComponent, Tariff
 
 
@@ -441,93 +442,23 @@ class Command(BaseCommand):
                 },
             )
 
-        # 6. 10 Original Fact-Checked Sunfish Launch Guides (PRD §13)
-        guides = [
-            (
-                'lake-naivasha-boat-ride-prices-guide',
-                'How Lake Naivasha Boat Ride Pricing Works: Per Boat vs Per Person',
-                'PRICE_PLANNING', True, 'shoreline', 'S01',
-                'Lake Naivasha boat rides are priced either per whole private boat (typically covering up to 7 riders) or per person on shared departures. Third-party entry charges such as Crescent Island Game Sanctuary are always separate.',
-                'Choosing between a private whole-boat fare and per-person seats depends mainly on your party size and how flexible you want your pace to be. For three or more travellers, a private charter often works out lower per guest while giving your party dedicated time for hippo spotting and photography.\n\nAlways check three things before confirming any Lake Naivasha boat quote: whether the price is per boat or per person, exact boating and waiting minutes included, and which third-party sanctuary or park admission fees are paid directly at the gate.',
-            ),
-            (
-                'crescent-island-boat-transfer-and-walking-safari',
-                'Planning a Crescent Island Boat Transfer and Walking Safari',
-                'CRESCENT_ISLAND', True, 'giraffes', 'S04',
-                'Crescent Island Game Sanctuary is reached by a short boat ride across Lake Naivasha, followed by an unhurried guided walk among giraffes, zebras, waterbuck and wildebeest. Confirm boat waiting limits and separate sanctuary admission before departure.',
-                'Visitors generally choose between two boat arrangements for Crescent Island: a direct return boat transfer with an agreed waiting window, or a combined scenic wildlife cruise that adds hippo and birdlife viewing along the shoreline before landing.\n\nRemember that Crescent Island operates its own sanctuary entry schedule and admission fees in KES (citizens/residents) and USD (non-residents). Leave comfortable margin before late-afternoon gate and return-boarding cutoffs.',
-            ),
-            (
-                'best-time-for-a-lake-naivasha-boat-ride',
-                'Best Time of Day for a Lake Naivasha Boat Ride',
-                'TIME_OF_DAY', True, 'sunset', 'S05',
-                'Early morning (06:30 to 10:30 EAT) brings the calmest water and peak birdlife activity on Lake Naivasha. Midday works well for Crescent Island walks, while late afternoon offers warm golden-hour sunset cruises before dusk.',
-                'Lake Naivasha sits at high altitude in the Great Rift Valley, which gives it cool crisp mornings and occasional breezy afternoons. Starting early reduces choppy water, makes wildlife photography easier, and lets you pair a boat safari with a Crescent Island walk before afternoon clouds build.\n\nIf you prefer golden-hour sunset views, allow flexible departure timing so your captain can monitor wind conditions and ensure a safe return before dark.',
-            ),
-            (
-                'lake-naivasha-wildlife-hippos-and-birdwatching',
-                'Wildlife and Birdwatching on Lake Naivasha: What You May See',
-                'WILDLIFE', True, 'hippos', 'S02',
-                'Lake Naivasha supports resident hippo pods and hundreds of waterbird species including African fish eagles, pelicans, cormorants, malachite kingfishers and jacanas. Because wildlife is wild, responsible captains keep safe distances and never guarantee sightings.',
-                'Rather than chasing animals for close-up photos, experienced Lake Naivasha captains cut engine speed early and drift quietly along papyrus edges. This keeps hippo pods relaxed and creates far better observation opportunities for families and photographers.\n\nMorning hours are especially rewarding for watching African fish eagles swoop across open bays and spotting pelicans and herons feeding in shallow margins.',
-            ),
-            (
-                'getting-to-lake-naivasha-from-nairobi-boat-launch',
-                'Getting to Lake Naivasha From Nairobi for a Day Boat Trip',
-                'LOGISTICS', False, 'jetty', 'S01',
-                'Lake Naivasha lies roughly 90 to 100 km northwest of Nairobi along the escarpment highway—usually 2 to 2.5 hours by road depending on city traffic. Plan an early departure from Nairobi to catch calm morning water.',
-                'Day-trippers leaving Nairobi by 06:30–07:00 EAT typically reach Moi South Lake Road in time for a calm mid-morning boat safari and an optional Crescent Island walk before lunch.\n\nBecause jetty access varies by hotel and seasonal water levels, confirm your exact boarding point or lakeside hotel pickup arrangement with our team before you set off.',
-            ),
-            (
-                'private-vs-shared-boat-rides-lake-naivasha',
-                'Private Boat Charter vs Shared Boat Ride on Lake Naivasha',
-                'OCCASIONS', False, 'shoreline', 'S07',
-                'Private charters give couples, families and photographers exclusive use of the boat and flexible pacing. Shared seats can suit solo travellers or pairs when a confirmed shared departure meets minimum passenger numbers.',
-                'With a private whole-boat booking, you control departure timing, photography pauses, and whether to add a Crescent Island crossing—without waiting for other parties to assemble.\n\nShared seats are subject to minimum occupancy on your chosen date, so solo travellers should confirm availability early on WhatsApp.',
-            ),
-            (
-                'family-boat-rides-lake-naivasha-safety-guide',
-                'Family Boat Rides on Lake Naivasha: Safety, Children & Packing Tips',
-                'OCCASIONS', False, 'hippo-calf', 'S08',
-                'Lake Naivasha boat rides are family-friendly when operated in calm morning hours with properly fitted adult and child life jackets. Share children’s ages when enquiring so suitable safety gear is prepared before boarding.',
-                'A 60 to 75-minute morning cruise is usually the sweet spot for younger children—long enough to see hippos and waterbirds without midday heat or choppy wind.\n\nPack sun hats, lightweight layers for the cool morning breeze, drinking water, and binoculars. Every child and infant counts toward the boat’s safe passenger capacity.',
-            ),
-            (
-                'lake-naivasha-photography-and-sunrise-light',
-                'Lake Naivasha Photography Guide: Light, Lenses & Boat Seating',
-                'WILDLIFE', False, 'fish-eagle-flight', 'S10',
-                'For sharp bird and wildlife photography on Lake Naivasha, book an early-morning private boat capped at 4 riders with gear so everyone has unobstructed sightlines and room for long lenses.',
-                'Morning golden light between 06:30 and 09:00 EAT delivers soft contrast on waterbirds and clean reflections across the lake. Keeping boat occupancy low (up to 4 photographers) minimizes hull rocking while tracking African fish eagles in flight.\n\nBring a dry bag for spray protection, fast shutter settings for flying birds, and spare batteries for cool highland mornings.',
-            ),
-            (
-                'lake-naivasha-weather-safety-and-cancellation-guide',
-                'Lake Naivasha Weather, Wind Patterns & Safe Rescheduling',
-                'LOCAL_EXPERTISE', False, 'pelican', 'S06',
-                'Afternoon rain squalls and wind chop can build quickly over Lake Naivasha. Safety always comes first: if water conditions are unsafe, departures are delayed or rescheduled without penalty.',
-                'Highland weather around Naivasha can shift from sunny morning skies to sudden afternoon gusts, especially during rainy seasons. Captains assess wind speed and wave chop at the jetty before every departure.\n\nLife jackets are mandatory on open water, and flexible departure windows help ensure your trip remains smooth and enjoyable.',
-            ),
-            (
-                'planning-a-group-or-agency-boat-charter-naivasha',
-                'Planning a Group Charter or Travel Agency Boat Itinerary on Lake Naivasha',
-                'OCCASIONS', False, 'zebras', 'S12',
-                'Travel agencies, DMCs and group organizers should confirm private whole-boat counts, exact boating vs walking/waiting minutes, separate sanctuary admission payees, and overtime policies in writing before quoting clients.',
-                'When organizing multi-boat groups or inbound agency itineraries on Lake Naivasha, clarity prevents day-of surprises. Confirm whether quotes are net whole-boat fares, separate KES vs USD third-party attraction charges, and explicitly state whether an enquiry is quote-only (no hold) or a confirmed booking instruction.\n\nVisit our Travel Agency Partnerships page for direct supplier coordination and quote-only WhatsApp handoffs.',
-            ),
-        ]
-        for slug, title, cluster, feat, photo, exp_code, direct, body in guides:
+        # 6. 20 Original Fact-Checked Sunfish 2027 Guides (PRD §13 + full SERP depth)
+        for guide in SUNFISH_GUIDES:
+            title = guide['title']
+            direct = guide['direct_answer']
             art, _ = EditorialArticle.objects.update_or_create(
-                slug=slug,
+                slug=guide['slug'],
                 defaults={
                     'title': title,
-                    'cluster': cluster,
+                    'cluster': guide['cluster'],
                     'status': 'PUBLISHED',
                     'is_active': True,
-                    'is_featured': feat,
+                    'is_featured': guide['is_featured'],
                     'direct_answer': direct,
                     'excerpt': direct[:260],
-                    'body': body,
-                    'hero_photo_key': photo,
-                    'related_experience': created_exps.get(exp_code),
+                    'body': guide['body'].strip(),
+                    'hero_photo_key': guide['photo'],
+                    'related_experience': created_exps.get(guide['exp_code']),
                     'seo_title': f'{title[:52]} | Sunfish',
                     'meta_description': direct[:155],
                     'published_at': today,
@@ -537,29 +468,20 @@ class Command(BaseCommand):
             if not art.sources.exists():
                 ArticleSource.objects.create(
                     article=art,
-                    source_name='Sunfish Boat Rides Naivasha Operational Review',
-                    claim_supported='Lake safety, departure timing, and transparent fee separation guidance',
+                    source_name='Sunfish Boat Rides Naivasha Operational Review (2027)',
+                    claim_supported='Lake Naivasha timings, wildlife safety, and transparent fee separation guidance',
                     verified_at=today,
                 )
 
         # 7. Original Sunfish FAQs (Consumer + B2B Agency)
-        faq_items = [
-            ('PRICES', 'Are boat rides priced per boat or per person?', 'Both options exist depending on the experience. Private charters are priced per whole boat (covering up to the approved passenger limit), while shared departures are priced per person subject to minimum riders.'),
-            ('PRICES', 'Are Crescent Island or park entry fees included in the boat fare?', 'No. Lake Naivasha has no general lake entry fee, while third-party attractions such as Crescent Island Game Sanctuary charge separate admission fees paid directly to the sanctuary in KES or USD depending on visitor category.'),
-            ('BOOKING', 'Does submitting a website enquiry automatically reserve a boat?', 'No. Submitting a request creates a durable reference (SF-XXXXX) so our team can verify weather, captain availability, meeting point, and final pricing. No boat is reserved until you explicitly confirm.'),
-            ('BOOKING', 'Can I message Sunfish on WhatsApp without filling out a form?', 'Yes. Direct WhatsApp links work immediately with a single tap—no login, mandatory form, or contact capture is required before chatting with our team.'),
-            ('CRESCENT_ISLAND', 'What is the difference between a Crescent Island transfer and a combined wildlife safari?', 'A return transfer focuses on crossing directly to Crescent Island and waiting while you walk, whereas a combined safari adds scenic hippo and birdlife cruising along the shoreline before landing and returning to the same jetty.'),
-            ('SAFETY_WEATHER', 'What happens if Lake Naivasha gets windy or rainy before departure?', 'Safety comes first. If lake conditions exceed safe boating thresholds, our captain and reservations team will reschedule or adjust your departure window at no weather penalty.'),
-            ('LOGISTICS', 'Can Sunfish pick us up directly from our lakeside hotel jetty?', 'Hotel jetty boarding depends on current water levels and each property’s access permission. Check our Hotel Pickup directory or share your hotel name on WhatsApp so we can confirm the most convenient boarding option.'),
-            ('AGENCY_B2B', 'Can travel agencies request a quotation without holding or reserving a boat?', 'Yes. Every agency quote request defaults to QUOTE_ONLY with an explicit no-hold safeguard. No boat capacity is debited, and no reservation or deposit request is created until your agency sends explicit confirmation.'),
-            ('AGENCY_B2B', 'How are Crescent Island sanctuary admission, walking guides, and overtime handled for agency groups?', 'Operator whole-boat net fares and third-party sanctuary admission fees are itemized separately by currency and payee. Waiting limits, walking guide arrangements, taxes, jetty fees, and overtime rates are stated transparently—any unconfirmed term is marked pending rather than assumed free.'),
-            ('AGENCY_B2B', 'Do you return agency guests to the same boarding jetty?', 'Yes, standard private Crescent Island and wildlife itineraries return to the same agreed boarding jetty unless a different drop-off jetty is explicitly arranged and confirmed in advance.'),
-        ]
-        for idx, (cat, q, a) in enumerate(faq_items, start=1):
+        active_questions = []
+        for idx, (cat, q, a) in enumerate(SUNFISH_FAQS, start=1):
+            active_questions.append(q)
             FAQ.objects.update_or_create(
                 question=q,
                 defaults={'category': cat, 'answer': a, 'order': idx, 'is_active': True, 'last_reviewed_at': today},
             )
+        FAQ.objects.exclude(question__in=active_questions).update(is_active=False)
 
         # 8. Canonical GBP Services mapping
         for num, name, slug, cluster, code in [

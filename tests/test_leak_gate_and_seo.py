@@ -194,3 +194,66 @@ class LeakGateSeoAndCraftTests(TestCase):
     def test_debug_mode_homepage_renders_200_with_live_asset_version(self):
         resp = self.client.get('/')
         self.assertEqual(resp.status_code, 200)
+
+    def test_2027_footer_and_enriched_homepage_sections(self):
+        resp = self.client.get('/')
+        self.assertEqual(resp.status_code, 200)
+        html = resp.content.decode('utf-8')
+        self.assertIn('&copy; 2027 Sunfish Boat Rides Naivasha', html)
+        self.assertIn('Lake Naivasha Boat Ride Quick Facts (2027)', html)
+        self.assertIn('Staying at a Lake Naivasha hotel?', html)
+        self.assertIn('Crescent Island Game Sanctuary', html)
+        self.assertIn('Instant Server-Calculated Estimate', html)
+        self.assertIn('Crocodiles in Lake Naivasha?', html)
+        self.assertIn('Naivasha Malaria Risk', html)
+        self.assertIn('Lake Entrance Fee Myth', html)
+        self.assertIn('Nairobi Matatu', html)
+
+        soup = BeautifulSoup(html, 'html.parser')
+        self.assertEqual(len(soup.select('section[aria-labelledby="home-faq-heading"] .sf-faq-item')), 10)
+        self.assertGreaterEqual(len(soup.select('.sf-topic-pill')), 12)
+
+    def test_i18n_ten_languages_hreflang_and_arabic_rtl(self):
+        expected_phrases = {
+            '/': (False, 'Boat Rides'),
+            '/sw/': (False, 'Safari za Boti'),
+            '/de/': (False, 'Bootsfahrten'),
+            '/fr/': (False, 'Balades en bateau'),
+            '/es/': (False, 'Paseos en barco'),
+            '/it/': (False, 'Gite in barca'),
+            '/pt/': (False, 'Passeios de barco'),
+            '/nl/': (False, 'Boottochten'),
+            '/zh-hans/': (False, '游船行程'),
+            '/ar/': (True, 'رحلات القارب'),
+        }
+        for url, (is_rtl, phrase) in expected_phrases.items():
+            with self.subTest(locale_url=url):
+                resp = self.client.get(url)
+                self.assertEqual(resp.status_code, 200, f'Locale {url} returned {resp.status_code}')
+                text = resp.content.decode('utf-8')
+                self.assertIn(phrase, text, f'Expected translated phrase "{phrase}" on {url}')
+                self.assertIn('&copy; 2027 Sunfish Boat Rides Naivasha', text)
+                if is_rtl:
+                    self.assertIn('dir="rtl"', text)
+                else:
+                    self.assertNotIn('dir="rtl"', text)
+                self.assertIn('hreflang="x-default"', text)
+                self.assertIn('hreflang="sw"', text)
+                self.assertIn('hreflang="ar"', text)
+                for rx in FORBIDDEN_BRAND_PATTERNS:
+                    self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} found on {url}')
+
+    def test_all_20_original_journal_guides_render_200_with_structured_html_and_zero_leaks(self):
+        from apps.editorial.models import EditorialArticle
+
+        guides = list(EditorialArticle.objects.published())
+        self.assertGreaterEqual(len(guides), 20)
+        for art in guides:
+            with self.subTest(guide=art.slug):
+                resp = self.client.get(art.get_absolute_url())
+                self.assertEqual(resp.status_code, 200)
+                text = resp.content.decode('utf-8')
+                self.assertIn('<h2>', text)
+                self.assertIn('&copy; 2027 Sunfish Boat Rides Naivasha', text)
+                for rx in FORBIDDEN_BRAND_PATTERNS:
+                    self.assertIsNone(rx.search(text), f'LEAK: {rx.pattern} in guide {art.slug}')

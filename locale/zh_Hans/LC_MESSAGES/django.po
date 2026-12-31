@@ -1,0 +1,113 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Sunfish Boat Rides Naivasha 2027\n"
+"Language: zh_Hans\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boat Rides"
+msgstr "游船行程"
+
+msgid "Crescent Island"
+msgstr "新月岛"
+
+msgid "Prices"
+msgstr "价格"
+
+msgid "Lake Guide"
+msgstr "湖泊指南"
+
+msgid "About"
+msgstr "关于我们"
+
+msgid "Contact"
+msgstr "联系我们"
+
+msgid "Book a Ride"
+msgstr "预订游船"
+
+msgid "Menu"
+msgstr "菜单"
+
+msgid "Language"
+msgstr "语言"
+
+msgid "Skip to main content"
+msgstr "跳转到主要内容"
+
+msgid "WhatsApp to Book"
+msgstr "WhatsApp 立即预订"
+
+msgid "Explore boat rides"
+msgstr "探索游船体验"
+
+msgid "Plan your visit"
+msgstr "规划行程"
+
+msgid "Find a ride"
+msgstr "查找游船"
+
+msgid "Choose experience"
+msgstr "选择体验"
+
+msgid "Preferred date (optional)"
+msgstr "首选日期（可选）"
+
+msgid "Guests (optional)"
+msgstr "人数（可选）"
+
+msgid "Find your kind of lake escape"
+msgstr "寻找属于你的湖上之旅"
+
+msgid "View all experiences"
+msgstr "查看全部体验"
+
+msgid "View experience"
+msgstr "查看详情"
+
+msgid "Request a quote"
+msgstr "获取报价"
+
+msgid "The lake is yours to discover."
+msgstr "奈瓦沙湖待你探索。"
+
+msgid "Explore Lake Naivasha"
+msgstr "探索奈瓦沙湖"
+
+msgid "Beyond the boat ride"
+msgstr "超越游船本身"
+
+msgid "Plan your day on the lake"
+msgstr "规划你的湖上一日游"
+
+msgid "Ready for a Lake Naivasha boat ride?"
+msgstr "准备好体验奈瓦沙湖游船了吗？"
+
+msgid "Book your boat ride"
+msgstr "预订你的游船"
+
+msgid "Plan your ride"
+msgstr "规划你的行程"
+
+msgid "Check prices"
+msgstr "查看价格"
+
+msgid "WhatsApp / Book"
+msgstr "WhatsApp 预订"
+
+msgid "Travel Agency Partnerships"
+msgstr "旅行社合作"
+
+msgid "Captain's Journal"
+msgstr "船长手记"
+
+msgid "Hotel Pickup Directory"
+msgstr "酒店接船指南"
+
+msgid "What are the typical times for a boat ride at Lake Naivasha?"
+msgstr "奈瓦沙湖游船的发船时间是什么时候？"
+
+msgid "Frequently Asked Questions"
+msgstr "常见问题"

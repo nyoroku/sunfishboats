@@ -29,7 +29,7 @@
       {% sunfish_picture article.hero_photo_key 'editorial_16_10' '(max-width: 840px) 94vw, 800px' '' True %}
     </div>
 
-    <div style="font-size:1.05rem;line-height:1.75;white-space:pre-line;margin-bottom:28px;">{{ article.body }}</div>
+    <div class="sf-article-body" style="font-size:1.05rem;line-height:1.75;margin-bottom:28px;">{{ article.body|safe }}</div>
 
     {% if article.related_experience %}
     <div class="sf-panel" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">

@@ -1,5 +1,13 @@
 # Changelog — Sunfish Boat Rides Naivasha
 
+## [2.0.0-rc2] — 2026-12-31
+### Content Breadth, 2027 Footer & 10-Language Internationalization
+- Upgraded footer copyright and policy notes to **`© 2027 Sunfish Boat Rides Naivasha`** and reinforced `Sunfish Boat Rides Naivasha` branding across header, hero, body copy, and footer.
+- Enabled full **10-language Django internationalization (`i18n_patterns`)**: English (`en`, default without prefix), Swahili (`sw`), German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), Portuguese (`pt`), Dutch (`nl`), Simplified Chinese (`zh-hans`), and Arabic (`ar` with automatic `dir="rtl"`), complete with header language switcher, `hreflang` alternates + `x-default`, `LocalizedHomeSitemap`, and compiled `.mo` catalogs (`scripts/compile_i18n.py`).
+- Enriched homepage (`templates/core/home.html`) to 14 sections matching Vela/Nova's commercial and informational breadth in 100% original Sunfish copy inside the locked Electric design system (`sunfish-bundle.min.css` = `4.7 KB` gz): 2027 Quick Facts AEO/GEO box, collapsible HTMX Hotel Jetty Checker, 3-card timings section, Crescent Island fee table, live homepage HTMX Trip Cost Estimator, 6-photo gallery strip, 12 topic quick-navigation pills, 6 featured guides, and 10 homepage FAQs.
+- Authored **20 deep, structured HTML original Lake Naivasha guides** (`apps/editorial/sunfish_guides_data.py`) covering hourly cruise cost, zero general lake entrance fee, crocodiles, swimming/bilharzia, malaria altitude facts, Nairobi matatu & road access, Hell's Gate & Ol Njorowa Gorge, Great Rift Valley Viewpoint, operator comparison, photography, weather, family safety, and B2B agency charters—plus **17 comprehensive FAQs**.
+- Expanded automated test suite to **21 passing tests** verifying all 10 locales, Arabic RTL, `hreflang`, `© 2027` footer, enriched homepage sections, and all 20 original guides with zero sister-brand leaks.
+
 ## [2.0.0-rc1] — 2026-12-31
 ### Phase 0 — Discovery & Governance
 - Completed read-only inspection & isolated tests of Nova (`71b8de0a`, 57/57 OK) and Vela (`deab64bf`, 75/75 OK).

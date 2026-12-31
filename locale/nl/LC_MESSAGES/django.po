@@ -1,0 +1,113 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Sunfish Boat Rides Naivasha 2027\n"
+"Language: nl\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boat Rides"
+msgstr "Boottochten"
+
+msgid "Crescent Island"
+msgstr "Crescent Island"
+
+msgid "Prices"
+msgstr "Prijzen"
+
+msgid "Lake Guide"
+msgstr "Meergids"
+
+msgid "About"
+msgstr "Over ons"
+
+msgid "Contact"
+msgstr "Contact"
+
+msgid "Book a Ride"
+msgstr "Boek een tocht"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Language"
+msgstr "Taal"
+
+msgid "Skip to main content"
+msgstr "Naar hoofdinhoud"
+
+msgid "WhatsApp to Book"
+msgstr "Boek via WhatsApp"
+
+msgid "Explore boat rides"
+msgstr "Ontdek boottochten"
+
+msgid "Plan your visit"
+msgstr "Plan je bezoek"
+
+msgid "Find a ride"
+msgstr "Vind een tocht"
+
+msgid "Choose experience"
+msgstr "Kies ervaring"
+
+msgid "Preferred date (optional)"
+msgstr "Gewenste datum (optioneel)"
+
+msgid "Guests (optional)"
+msgstr "Gasten (optioneel)"
+
+msgid "Find your kind of lake escape"
+msgstr "Vind jouw ideale boottocht"
+
+msgid "View all experiences"
+msgstr "Bekijk alle ervaringen"
+
+msgid "View experience"
+msgstr "Bekijk ervaring"
+
+msgid "Request a quote"
+msgstr "Vraag offerte aan"
+
+msgid "The lake is yours to discover."
+msgstr "Het meer ligt voor je open."
+
+msgid "Explore Lake Naivasha"
+msgstr "Ontdek Lake Naivasha"
+
+msgid "Beyond the boat ride"
+msgstr "Meer dan alleen een boottocht"
+
+msgid "Plan your day on the lake"
+msgstr "Plan jouw dag op het meer"
+
+msgid "Ready for a Lake Naivasha boat ride?"
+msgstr "Klaar voor een boottocht op Lake Naivasha?"
+
+msgid "Book your boat ride"
+msgstr "Boek jouw boottocht"
+
+msgid "Plan your ride"
+msgstr "Plan je tocht"
+
+msgid "Check prices"
+msgstr "Bekijk prijzen"
+
+msgid "WhatsApp / Book"
+msgstr "WhatsApp / Boeken"
+
+msgid "Travel Agency Partnerships"
+msgstr "Samenwerking reisbureaus"
+
+msgid "Captain's Journal"
+msgstr "Kapiteinsjournaal"
+
+msgid "Hotel Pickup Directory"
+msgstr "Hotel-ophaalservice"
+
+msgid "What are the typical times for a boat ride at Lake Naivasha?"
+msgstr "Wat zijn de gebruikelijke tijden voor een boottocht op Lake Naivasha?"
+
+msgid "Frequently Asked Questions"
+msgstr "Veelgestelde vragen"

@@ -95,3 +95,14 @@ class PickupSitemap(BaseSunfishSitemap):
             public_page_enabled=True,
             last_reviewed_at__isnull=False,
         )
+
+
+class LocalizedHomeSitemap(BaseSunfishSitemap):
+    priority = 0.8
+    changefreq = 'monthly'
+
+    def items(self):
+        return [code for code, _ in settings.LANGUAGES if code != 'en']
+
+    def location(self, code):
+        return f'/{code}/'

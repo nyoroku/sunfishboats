@@ -1,0 +1,113 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Sunfish Boat Rides Naivasha 2027\n"
+"Language: it\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boat Rides"
+msgstr "Gite in barca"
+
+msgid "Crescent Island"
+msgstr "Crescent Island"
+
+msgid "Prices"
+msgstr "Prezzi"
+
+msgid "Lake Guide"
+msgstr "Guida al lago"
+
+msgid "About"
+msgstr "Chi siamo"
+
+msgid "Contact"
+msgstr "Contatti"
+
+msgid "Book a Ride"
+msgstr "Prenota"
+
+msgid "Menu"
+msgstr "Menu"
+
+msgid "Language"
+msgstr "Lingua"
+
+msgid "Skip to main content"
+msgstr "Vai al contenuto principale"
+
+msgid "WhatsApp to Book"
+msgstr "Prenota su WhatsApp"
+
+msgid "Explore boat rides"
+msgstr "Esplora le gite in barca"
+
+msgid "Plan your visit"
+msgstr "Organizza la visita"
+
+msgid "Find a ride"
+msgstr "Trova una gita"
+
+msgid "Choose experience"
+msgstr "Scegli esperienza"
+
+msgid "Preferred date (optional)"
+msgstr "Data preferita (opzionale)"
+
+msgid "Guests (optional)"
+msgstr "Ospiti (opzionale)"
+
+msgid "Find your kind of lake escape"
+msgstr "Trova la tua gita ideale sul lago"
+
+msgid "View all experiences"
+msgstr "Vedi tutte le esperienze"
+
+msgid "View experience"
+msgstr "Vedi esperienza"
+
+msgid "Request a quote"
+msgstr "Richiedi preventivo"
+
+msgid "The lake is yours to discover."
+msgstr "Il lago è tutto da scoprire."
+
+msgid "Explore Lake Naivasha"
+msgstr "Esplora il lago Naivasha"
+
+msgid "Beyond the boat ride"
+msgstr "Oltre la gita in barca"
+
+msgid "Plan your day on the lake"
+msgstr "Organizza la tua giornata sul lago"
+
+msgid "Ready for a Lake Naivasha boat ride?"
+msgstr "Pronto per una gita sul lago Naivasha?"
+
+msgid "Book your boat ride"
+msgstr "Prenota la tua barca"
+
+msgid "Plan your ride"
+msgstr "Pianifica la gita"
+
+msgid "Check prices"
+msgstr "Controlla i prezzi"
+
+msgid "WhatsApp / Book"
+msgstr "WhatsApp / Prenota"
+
+msgid "Travel Agency Partnerships"
+msgstr "Partnership agenzie di viaggio"
+
+msgid "Captain's Journal"
+msgstr "Diario del capitano"
+
+msgid "Hotel Pickup Directory"
+msgstr "Partenze dagli hotel"
+
+msgid "What are the typical times for a boat ride at Lake Naivasha?"
+msgstr "Quali sono gli orari tipici sul lago Naivasha?"
+
+msgid "Frequently Asked Questions"
+msgstr "Domande frequenti"

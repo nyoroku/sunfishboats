@@ -1,0 +1,113 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Sunfish Boat Rides Naivasha 2027\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Boat Rides"
+msgstr "Safari za Boti"
+
+msgid "Crescent Island"
+msgstr "Crescent Island"
+
+msgid "Prices"
+msgstr "Bei"
+
+msgid "Lake Guide"
+msgstr "Mwongozo wa Ziwa"
+
+msgid "About"
+msgstr "Kuhusu"
+
+msgid "Contact"
+msgstr "Wasiliana"
+
+msgid "Book a Ride"
+msgstr "Weka Nafasi"
+
+msgid "Menu"
+msgstr "Menyu"
+
+msgid "Language"
+msgstr "Lugha"
+
+msgid "Skip to main content"
+msgstr "Nenda kwenye maudhui makuu"
+
+msgid "WhatsApp to Book"
+msgstr "Weka Nafasi kwa WhatsApp"
+
+msgid "Explore boat rides"
+msgstr "Gundua safari za boti"
+
+msgid "Plan your visit"
+msgstr "Panga ziara yako"
+
+msgid "Find a ride"
+msgstr "Tafuta safari"
+
+msgid "Choose experience"
+msgstr "Chagua tukio"
+
+msgid "Preferred date (optional)"
+msgstr "Tarehe unayopendelea"
+
+msgid "Guests (optional)"
+msgstr "Wageni (hiari)"
+
+msgid "Find your kind of lake escape"
+msgstr "Pata safari yako ya ziwa"
+
+msgid "View all experiences"
+msgstr "Tazama matukio yote"
+
+msgid "View experience"
+msgstr "Tazama tukio"
+
+msgid "Request a quote"
+msgstr "Omba bei"
+
+msgid "The lake is yours to discover."
+msgstr "Ziwa ni lako kugundua."
+
+msgid "Explore Lake Naivasha"
+msgstr "Gundua Ziwa Naivasha"
+
+msgid "Beyond the boat ride"
+msgstr "Zaidi ya safari ya boti"
+
+msgid "Plan your day on the lake"
+msgstr "Panga siku yako ziwani"
+
+msgid "Ready for a Lake Naivasha boat ride?"
+msgstr "Uko tayari kwa safari ya boti Ziwa Naivasha?"
+
+msgid "Book your boat ride"
+msgstr "Weka nafasi ya boti yako"
+
+msgid "Plan your ride"
+msgstr "Panga safari yako"
+
+msgid "Check prices"
+msgstr "Angalia bei"
+
+msgid "WhatsApp / Book"
+msgstr "WhatsApp / Weka Nafasi"
+
+msgid "Travel Agency Partnerships"
+msgstr "Ushirikiano wa Mawakala wa Usafiri"
+
+msgid "Captain's Journal"
+msgstr "Jarida la Nahodha"
+
+msgid "Hotel Pickup Directory"
+msgstr "Mwongozo wa Kuchukuliwa Hotelini"
+
+msgid "What are the typical times for a boat ride at Lake Naivasha?"
+msgstr "Saa za kawaida za safari ya boti Ziwa Naivasha ni zipi?"
+
+msgid "Frequently Asked Questions"
+msgstr "Maswali Yanayoulizwa Mara kwa Mara"
